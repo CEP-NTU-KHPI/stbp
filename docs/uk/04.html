@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ін&#x27;єкції коду | СТБП · НТУ «ХПІ»</title>
+<meta name="description" content="Ін&#x27;єкції коду. Тема 4 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/uk/04.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/04.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/04.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/04.html">
+<meta property="og:title" content="Ін&#x27;єкції коду | СТБП · НТУ «ХПІ»"><meta property="og:description" content="Ін&#x27;єкції коду. Тема 4 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/uk/04.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-uk.png"><meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Ін'єкції коду", "description": "Ін'єкції коду. Тема 4 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».", "url": "https://cep-ntu-khpi.github.io/stbp/uk/04.html", "inLanguage": "uk", "isPartOf": {"@type": "Book", "name": "Сучасні технології безпечного програмування", "url": "https://cep-ntu-khpi.github.io/stbp/", "isbn": "978-617-05-0553-8"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/" class="brand" aria-label="Кафедра КІП НТУ «ХПІ» · На головну"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Зміст посібника</a>
+ <div class="langs" role="group" aria-label="Мова"><span aria-current="page" lang="uk">УКР</span><i></i><a href="../en/04.html" hreflang="en" lang="en" title="English" aria-label="English">EN</a></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-uk.pdf" aria-label="Завантажити PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-uk-04.svg" aria-label="QR-код і посилання · Відкрити на телефоні" title="QR-код і посилання · Відкрити на телефоні"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Відкрити на телефоні</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Зміст посібника<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Передмова</b></a></li>
+<li><a href="01.html"><span>01</span><b>Вступ до курсу</b></a></li>
+<li><a href="02.html"><span>02</span><b>Огляд методів безпечного програмування</b></a></li>
+<li><a href="03.html"><span>03</span><b>Пошкодження пам&#x27;яті та переповнення</b></a></li>
+<li><a href="04.html" aria-current="page"><span>04</span><b>Ін&#x27;єкції коду</b></a></li>
+<li><a href="05.html"><span>05</span><b>Проблема конкурентності (перегонів)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Шкідливе програмне забезпечення та соціальна інженерія</b></a></li>
+<li><a href="07.html"><span>07</span><b>Методи безпечного програмування у мовах програмування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Віртуалізація та хмарні застосунки</b></a></li>
+<li><a href="09.html"><span>09</span><b>Загальні питання безпеки вебзастосунків</b></a></li>
+<li><a href="10.html"><span>10</span><b>Безпека вебзастосунків – cookies, сесії та атаки</b></a></li>
+<li><a href="11.html"><span>11</span><b>Безпека програмного забезпечення мобільних пристроїв</b></a></li>
+<li><a href="12.html"><span>12</span><b>Життєвий цикл безпечної розробки програмного забезпечення</b></a></li>
+<li><a href="13.html"><span>13</span><b>Програмування безпеки на високому рівні</b></a></li>
+<li><a href="14.html"><span>14</span><b>Аналіз програмного забезпечення без доступу до вихідного коду програми</b></a></li>
+<li><a href="15.html"><span>15</span><b>Методи захисту програмного забезпечення та комп&#x27;ютерних ігор</b></a></li>
+<li><a href="16.html"><span>16</span><b>Захист програмного забезпечення на основі HMAC та електронного цифрового підпису</b></a></li>
+<li><a href="17.html"><span>§</span><b>Список використаних джерел</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="../index.html">СТБП</a> / Тема 4 з 16</div>
+  <h1>Ін&#x27;єкції коду</h1><div class="prose"><p class="workgoal"><em>Метою є</em> аналіз природи типових атак із використанням ін'єкції коду(<em>SQL</em>, <em>XSS</em> тощо) та методів їхнього запобігання, набуття практичних навичок виявлення ін’єкцій коду.</p>
+<h2 id="section-1">Завдання для самостійної роботи</h2>
+<ol>
+<li>
+<p><em>Напишіть SQL-запит з параметризованими даними</em> (<em>Prepared Statement</em>) для запобігання <em>SQL</em>-ін’єкціям.</p>
+</li>
+<li>
+<p><em>Проаналізуйте журнали вебсервера</em> (наприклад, Apache чи Nginx) та виявіть можливі спроби <em>SQL</em>-ін’єкцій.</p>
+</li>
+<li>
+<p><em>Виправте Python скрипт</em>, який вразливий до командних ін’єкцій (перевірте спосіб виконання системних команд і замініть його безпечнішим варіантом).</p>
+</li>
+<li>
+<p><em>Проведіть демонстрацію XSS-атаки</em> на тестовому вебзастосунку (створіть просту сторінку з формою, що відображає введені дані).</p>
+</li>
+<li>
+<p><em>Розробіть фільтр для вхідних даних</em>, який блокує підозрілі символи та перевіряє дані на валідність перед обробкою (регулярні вирази, whitelisting тощо).</p>
+</li></ol>
+<h3>Короткі теоретичні відомості</h3>
+<ol>
+<li>
+<p>Ін'єкції коду – загальний огляд.</p>
+</li>
+<li>
+<p><em>SQL</em>-ін'єкції.</p>
+</li>
+<li>
+<p>Безпека скриптових мов та командних оболонок.</p>
+</li></ol>
+<h2 id="section-2">Ін'єкції коду – загальний огляд</h2>
+<p><em>Ін'єкції коду</em> – це один із найбільш поширених і небезпечних видів атак на програмне забезпечення. Ці атаки відбуваються, коли зловмисник вносить шкідливий код у поле вводу, яке не було належно захищене, і цей код виконується системою. Найбільш поширеними прикладами таких атак є ін'єкції команд операційної системи та <em>SQL</em>-ін'єкції.</p>
+<p>Ін'єкції команд операційної системи (Рис. <a href="04.html#fig-4-1">4.1</a><sup id="note-ref-1"><a href="#note-1">1</a></sup>) дозволяють зловмиснику виконувати небажані команди безпосередньо в операційній системі, тоді як <em>SQL</em>-ін'єкції спрямовані у бази даних, де виконуються шкідливі SQL-запити.</p>
+<figure id="fig-4-1"><img alt="Ін'єкція команди ОС" src="../media/uk-CWE-78-Diagram.png"/><figcaption>Рисунок 4.1. Ін'єкція команди ОС</figcaption></figure>
+<p>Прикладом ін'єкції команд операційної системи може бути ситуація, коли вебзастосунок приймає введення користувача для виконання команди системи, наприклад, запиту на команду <code>ping</code>:</p>
+<pre tabindex="0"><code class="language-bash">    ping 127.0.0.1
+</code></pre>
+<p>Якщо введення не було коректно перевірено, зловмисник може додати до команди власний шкідливий код:</p>
+<pre tabindex="0"><code class="language-bash">    ping 127.0.0.1; rm -rf /
+</code></pre>
+<p>Це призведе до виконання команди видалення файлів на сервері.</p>
+<h2 id="section-3"><em>SQL</em>-ін'єкції</h2>
+<p><em>SQL-ін'єкція</em> – це техніка, при якій зловмисник додає або змінює <em>SQL</em>-запити через введення у вебформи або <em>URL</em>-параметри, що призводить до виконання небажаних дій на базі даних (Рис. <a href="04.html#fig-4-2">4.2</a><sup id="note-ref-2"><a href="#note-2">2</a></sup>).</p>
+<figure id="fig-4-2"><img alt="SQL-ін'єкція" src="../media/uk-exploits_of_a_mom_2x.png"/><figcaption>Рисунок 4.2. <em>SQL</em>-ін'єкція</figcaption></figure>
+<p>Наприклад, якщо <em>SQL</em>-запит виглядає так:</p>
+<pre tabindex="0"><code class="language-sql">    SELECT * FROM users WHERE username = '$username' AND password = '$password';
+</code></pre>
+<p>Зловмисник може вставити в поле вводу наступний код:</p>
+<pre tabindex="0"><code class="language-text">    ' OR '1'='1
+</code></pre>
+<p>Це перетворить запит у:</p>
+<pre tabindex="0"><code class="language-sql">    SELECT * FROM users WHERE username = '' OR '1'='1' AND password = '';
+</code></pre>
+<p>У такому випадку запит поверне всі записи з бази даних, оскільки умова завжди буде правдивою. Це дозволить зловмиснику обійти автентифікацію та отримати доступ до конфіденційних даних.</p>
+<p>Щоб запобігти <em>SQL</em>-ін'єкціям, необхідно використовувати параметризовані запити та уникати прямого включення введених користувачем даних у SQL-запити <sup id="note-ref-3"><a href="#note-3">3</a></sup>. Далі наведено приклад безпечного використання <em>SQL</em> у <em>PHP</em> з підготовленими виразами:</p>
+<pre tabindex="0"><code class="language-php">    $stmt = $pdo-&gt;prepare('SELECT * FROM users WHERE username = :username AND password = :password');
+    $stmt-&gt;execute(['username' =&gt; $username, 'password' =&gt; $password]);
+</code></pre>
+<p>Тепер ми можемо розглянути приклад, наведений на рис. <a href="04.html#fig-4-2">4.2</a>. Нехай для вставлення даних у таблицю використовується наступна команда:</p>
+<pre tabindex="0"><code class="language-sql">    INSERT INTO Students (firstname) VALUES ('Elaine');
+</code></pre>
+<p>Тоді, якщо ім'я буде <code>name = 'Robert'); DROP TABLE STUDENTS; --'</code> як на рис. <a href="04.html#fig-4-2">4.2</a>, буде виконано наступний запит:</p>
+<pre tabindex="0"><code class="language-sql">    INSERT INTO Students (firstname) VALUES ('Robert'); DROP TABLE STUDENTS; --'
+</code></pre>
+<p>Який трансформується у три команди SQL та призведе до видалення таблиці <code>Students</code>:</p>
+<pre tabindex="0"><code class="language-sql">    INSERT INTO Students (firstname) VALUES ('Robert');
+    DROP TABLE Students;
+    --';
+</code></pre>
+<p><em>ORM-фреймворк</em> (від англ. <em>Object-Relational Mapping</em>) – це бібліотека або інструмент, який дає змогу працювати з базами даних через об'єктно-орієнтований підхід. <em>ORM</em>-фреймворк <em>транслює</em> об’єкти та класи мови програмування у таблиці бази даних – і навпаки.</p>
+<pre tabindex="0"><code class="language-python">    from sqlalchemy import Column, Integer, String
+    from sqlalchemy.orm import declarative_base
+
+    Base = declarative_base()
+
+    class User(Base):
+        __tablename__ = 'users'
+
+        id = Column(Integer, primary_key=True)
+        name = Column(String)
+
+        ...
+    new_user = User(name="Volodymyr")
+</code></pre>
+<p>Популярні <em>ORM</em>-фреймворки:</p>
+<ul>
+<li>
+<p><em>Python</em>: <em>SQLAlchemy</em>, <em>Django ORM</em></p>
+</li>
+<li>
+<p><em>Java</em>: <em>Hibernate</em></p>
+</li>
+<li>
+<p><em>C#/.NET</em>: <em>Entity Framework</em></p>
+</li>
+<li>
+<p><em>PHP</em>: <em>Eloquent</em> (<em>Laravel</em>)</p>
+</li>
+<li>
+<p><em>JavaScript</em>: <em>Sequelize</em> (для <em>Node.js</em>)</p>
+</li></ul>
+<h2 id="section-4">Безпека скриптових мов та командних оболонок</h2>
+<p>Скриптові мови програмування, такі як <em>PHP</em>, <em>Python</em> і <em>JavaScript</em>, часто є мішенню для ін'єкцій коду через їхню гнучкість і широке застосування в вебзастосунках. Небезпека полягає у можливості виконання шкідливого коду при взаємодії зі сторонніми даними. Наприклад, вразливість до <em>XSS</em>, якщо на вебсторінці відображається неперевірений введений користувачем код.</p>
+<p>Також ін'єкції команд через командні оболонки, як-от <em>Bash</em> або <em>PowerShell</em>, можуть призвести до серйозних наслідків. Зловмисники можуть отримати доступ до системи, виконуючи небезпечні команди з використанням вразливих скриптів. Один зі способів захисту – це уникати прямого виконання зовнішніх команд, використовувати функції для ізоляції введених даних або повністю відмовитися від виконання команд на стороні сервера.</p>
+<h2 id="section-5">Контрольні запитання</h2>
+<ol>
+<li>
+<p>Що таке ін'єкція коду та як її використовують в атаках на програмне забезпечення?</p>
+</li>
+<li>
+<p>Як працюють ін'єкції команд операційної системи? Наведіть приклад.</p>
+</li>
+<li>
+<p>Які потенційні наслідки можуть мати <em>SQL</em>-ін'єкції для баз даних?</p>
+</li>
+<li>
+<p>Як можна захиститися від <em>SQL</em>-ін'єкцій? Які техніки є найбільш ефективними?</p>
+</li>
+<li>
+<p>Які ризики виникають при використанні скриптових мов програмування та командних оболонок?</p>
+</li>
+<li>
+<p>Що таке міжсайтові скриптові атаки (<em>XSS</em>) і як вони пов’язані з ін’єкціями коду?</p>
+</li>
+<li>
+<p>Як підготовлені (prepared) вирази в <em>SQL</em> допомагають запобігти ін’єкціям?</p>
+</li>
+<li>
+<p>Які загальні принципи безпеки слід застосовувати у скриптах, що обробляють введення користувача?</p>
+</li>
+<li>
+<p>Які методи можна використовувати для захисту командних оболонок від ін’єкцій?</p>
+</li>
+<li>
+<p>Як можна виявити ін’єкції коду за допомогою статичного та динамічного аналізу?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-6">Примітки</h2><ol>
+<li id="note-1"><a href="https://cwe.mitre.org/data/definitions/78.html">MITRE: CWE-78</a> <a href="#note-ref-1">↩</a></li>
+<li id="note-2"><a href="https://xkcd.com/327">xkcd: Exploits of a Mom</a> <a href="#note-ref-2">↩</a></li>
+<li id="note-3"><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">OWASP: SQL Injection Prevention Cheat Sheet</a> <a href="#note-ref-3">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Навігація між темами"><a href="03.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Попередня</span><b>Пошкодження пам&#x27;яті та переповнення</b></a><a href="05.html"><span>Наступна<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Проблема конкурентності (перегонів)</b></a></nav>
+  <div class="attribution">
+  <p>© В. М. Савченко, О. В. Мнушка, НТУ «ХПІ», 2025. ISBN 978-617-05-0553-8.</p>
+  <p>Вебверсія з авторських файлів зі зміненою версткою та навігацією.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89754">Запис у репозитарії ХПІ</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Завдання для самостійної роботи</a><a href="#section-2">Ін&#x27;єкції коду – загальний огляд</a><a href="#section-3">SQL-ін&#x27;єкції</a><a href="#section-4">Безпека скриптових мов та командних оболонок</a><a href="#section-5">Контрольні запитання</a><a href="#section-6">Примітки</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Угору</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br>Національний технічний університет «Харківський політехнічний інститут»</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Угору"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

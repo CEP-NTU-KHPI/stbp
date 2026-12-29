@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аналіз програмного забезпечення без доступу до вихідного коду програми | СТБП · НТУ «ХПІ»</title>
+<meta name="description" content="Аналіз програмного забезпечення без доступу до вихідного коду програми. Тема 14 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/uk/14.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/14.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/14.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/14.html">
+<meta property="og:title" content="Аналіз програмного забезпечення без доступу до вихідного коду програми | СТБП · НТУ «ХПІ»"><meta property="og:description" content="Аналіз програмного забезпечення без доступу до вихідного коду програми. Тема 14 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/uk/14.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-uk.png"><meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Аналіз програмного забезпечення без доступу до вихідного коду програми", "description": "Аналіз програмного забезпечення без доступу до вихідного коду програми. Тема 14 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».", "url": "https://cep-ntu-khpi.github.io/stbp/uk/14.html", "inLanguage": "uk", "isPartOf": {"@type": "Book", "name": "Сучасні технології безпечного програмування", "url": "https://cep-ntu-khpi.github.io/stbp/", "isbn": "978-617-05-0553-8"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/" class="brand" aria-label="Кафедра КІП НТУ «ХПІ» · На головну"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Зміст посібника</a>
+ <div class="langs" role="group" aria-label="Мова"><span aria-current="page" lang="uk">УКР</span><i></i><a href="../en/14.html" hreflang="en" lang="en" title="English" aria-label="English">EN</a></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-uk.pdf" aria-label="Завантажити PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-uk-14.svg" aria-label="QR-код і посилання · Відкрити на телефоні" title="QR-код і посилання · Відкрити на телефоні"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Відкрити на телефоні</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Зміст посібника<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Передмова</b></a></li>
+<li><a href="01.html"><span>01</span><b>Вступ до курсу</b></a></li>
+<li><a href="02.html"><span>02</span><b>Огляд методів безпечного програмування</b></a></li>
+<li><a href="03.html"><span>03</span><b>Пошкодження пам&#x27;яті та переповнення</b></a></li>
+<li><a href="04.html"><span>04</span><b>Ін&#x27;єкції коду</b></a></li>
+<li><a href="05.html"><span>05</span><b>Проблема конкурентності (перегонів)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Шкідливе програмне забезпечення та соціальна інженерія</b></a></li>
+<li><a href="07.html"><span>07</span><b>Методи безпечного програмування у мовах програмування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Віртуалізація та хмарні застосунки</b></a></li>
+<li><a href="09.html"><span>09</span><b>Загальні питання безпеки вебзастосунків</b></a></li>
+<li><a href="10.html"><span>10</span><b>Безпека вебзастосунків – cookies, сесії та атаки</b></a></li>
+<li><a href="11.html"><span>11</span><b>Безпека програмного забезпечення мобільних пристроїв</b></a></li>
+<li><a href="12.html"><span>12</span><b>Життєвий цикл безпечної розробки програмного забезпечення</b></a></li>
+<li><a href="13.html"><span>13</span><b>Програмування безпеки на високому рівні</b></a></li>
+<li><a href="14.html" aria-current="page"><span>14</span><b>Аналіз програмного забезпечення без доступу до вихідного коду програми</b></a></li>
+<li><a href="15.html"><span>15</span><b>Методи захисту програмного забезпечення та комп&#x27;ютерних ігор</b></a></li>
+<li><a href="16.html"><span>16</span><b>Захист програмного забезпечення на основі HMAC та електронного цифрового підпису</b></a></li>
+<li><a href="17.html"><span>§</span><b>Список використаних джерел</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="../index.html">СТБП</a> / Тема 14 з 16</div>
+  <h1>Аналіз програмного забезпечення без доступу до вихідного коду програми</h1><div class="prose"><p class="workgoal"><em>Метою є</em> ознайомлення з принципами реверс-інжинірингу та його застосуванням у сфері безпеки, набуття навичок роботи з інструментами зворотної розробки.</p>
+<h2 id="section-1">Завдання для самостійної роботи</h2>
+<ol>
+<li>
+<p><em>Проаналізуйте бінарний файл</em> за допомогою <em>IDA Pro</em> або <em>Ghidra</em> (знайдіть точки входу, основні функції).</p>
+</li>
+<li>
+<p><em>Виявіть функції шифрування</em> у зворотно розробленому коді та спробуйте зрозуміти їх алгоритм.</p>
+</li>
+<li>
+<p><em>Напишіть код (patch)</em> для модифікації поведінки програми (наприклад, змініть перевірку ключа активації).</p>
+</li>
+<li>
+<p><em>Дослідіть техніки обфускації коду</em> (<em>пакувальники</em>, <em>шифрування рядків</em>, <em>віртуалізація коду</em>) для захисту від <em>зворотної розробки</em>.</p>
+</li>
+<li>
+<p><em>Проведіть аналіз шкідливого ПЗ</em> з використанням <em>Debugger</em> (<em>OllyDbg</em>, <em>x64dbg</em>), зосереджуючись на ключових точках виконання.</p>
+</li></ol>
+<h3>Короткі теоретичні відомості</h3>
+<ol>
+<li>
+<p>Визначення та важливість зворотної розробки.</p>
+</li>
+<li>
+<p>Основні методи аналізу програмного забезпечення без вихідного коду.</p>
+</li>
+<li>
+<p>Інструменти для зворотної розробки.</p>
+</li>
+<li>
+<p>Етичні та правові аспекти зворотної розробки.</p>
+</li></ol>
+<h2 id="section-2">Методи зворотної розробки</h2>
+<p>Зворотна розробка (<em>reverse engineering</em>) – це процес аналізу програмного забезпечення для виявлення його структури та функціональності без доступу до вихідного коду. Цей метод використовується для аналізу підозрілого програмного забезпечення, виявлення вразливостей та виправлення помилок у скомпільованих програмах.</p>
+<p>Основні методи зворотної розробки включають:</p>
+<ul>
+<li>
+<p><em>декомпіляція</em> – перетворення виконуваного коду назад у код високого рівня, що дозволяє дослідникам зрозуміти логіку програми;</p>
+</li>
+<li>
+<p><em>дизасемблювання</em> – перетворення виконуваного коду у низькорівневий асемблерний код, який дозволяє аналізувати роботу програми на машинному рівні;</p>
+</li>
+<li>
+<p><em>аналіз бінарних файлів</em> – дослідження скомпільованих бінарних файлів для виявлення прихованих функцій або вразливостей.</p>
+</li></ul>
+<h3>Приклад використання декомпілятора <em>Java</em>.</h3>
+<pre tabindex="0"><code class="language-text">    javap -c MyClass.class
+</code></pre>
+<p>Цей приклад демонструє використання інструменту <code>javap</code> для декомпіляції байт-коду <em>Java</em>, що дозволяє досліджувати методи класу.</p>
+<h2 id="section-3">Пакування та його аналіз</h2>
+<p>Пакування (<em>packing</em>) – це процес, який застосовується для стискання або шифрування виконуваних файлів з метою приховування їх справжнього коду. Паковані програми часто використовуються для приховування шкідливого програмного забезпечення або для захисту коду від зворотної розробки. Розпакування таких файлів є ключовим кроком для проведення аналізу.</p>
+<h3>Приклад інструменту для аналізу упакованих файлів (<em>UPX</em>).</h3>
+<pre tabindex="0"><code class="language-text">    upx -d packed_binary
+</code></pre>
+<p>Цей приклад показує використання <em>UPX</em> для розпакування виконуваного файлу, що дозволяє аналізувати його оригінальний код.</p>
+<h2 id="section-4">Декомпіляція</h2>
+<p><em>Декомпіляція</em> – це процес перетворення виконуваного коду у код високого рівня. Цей метод допомагає відновити логіку програми та досліджувати її поведінку. Для різних мов програмування існують декомпілятори, що дозволяють аналізувати програми без доступу до вихідного коду.</p>
+<h3>Приклад використання декомпілятора для <em>.NET</em>.</h3>
+<pre tabindex="0"><code class="language-text">    ildasm MyProgram.exe
+</code></pre>
+<pre tabindex="0"><code class="language-text">
+  //  Microsoft (R) .NET Framework IL Disassembler.  Version 4.8.3928.0
+  //  Copyright (c) Microsoft Corporation.  All rights reserved.
+  // Metadata version: v4.0.30319
+  .assembly extern System.Runtime
+  {
+    .publickeytoken = (B0 3F 5F 7F 11 D5 0A 3A )                         // .?_....:
+    .ver 9:0:0:0
+  }
+  .assembly extern System.Console
+  {
+    .publickeytoken = (B0 3F 5F 7F 11 D5 0A 3A )                         // .?_....:
+    .ver 9:0:0:0
+  }
+  .assembly HelloIldasm
+  {
+    ...
+  }
+  .module HelloIldasm.dll
+  // MVID: {8FFEB72D-1EED-43DF-A9A2-FB2113C5FD7D}
+  .custom instance void [System.Runtime]System.Runtime.CompilerServices.RefSafetyRulesAttribute::.ctor(int32) = ( 01 00 0B 00 00 00 00 00 ) 
+  .imagebase 0x00400000
+  .file alignment 0x00000200
+  .stackreserve 0x00100000
+  .subsystem 0x0003       // WINDOWS_CUI
+  .corflags 0x00000001    //  ILONLY
+  // Image base: 0x00000197D5C60000
+  
+  
+  // =============== CLASS MEMBERS DECLARATION ===================
+  
+  .class private auto ansi beforefieldinit HelloIldasm.Program
+         extends [System.Runtime]System.Object
+  {
+    .method private hidebysig static void  Main(string[] args) cil managed
+    {
+      .entrypoint
+      .custom instance void [System.Runtime]System.Runtime.CompilerServices.NullableContextAttribute::.ctor(uint8) = ( 01 00 01 00 00 ) 
+      // Code size       11 (0xb)
+      .maxstack  8
+      IL_0000:  ldstr      "Hello from ILDASM!"
+      IL_0005:  call       void [System.Console]System.Console::WriteLine(string)
+      IL_000a:  ret
+    } // end of method Program::Main
+  
+    .method public hidebysig specialname rtspecialname 
+            instance void  .ctor() cil managed
+    {
+      // Code size       7 (0x7)
+      .maxstack  8
+      IL_0000:  ldarg.0
+      IL_0001:  call       instance void [System.Runtime]System.Object::.ctor()
+      IL_0006:  ret
+    } // end of method Program::.ctor
+  
+  } // end of class HelloIldasm.Program
+  
+...
+  
+</code></pre>
+<p>Цей приклад показує використання інструменту <code>ildasm</code> для декомпіляції .NET-застосунків, що дозволяє переглядати структуру коду і методи програми.</p>
+<h2 id="section-5">Аналіз мережевого трафіку</h2>
+<p>Аналіз мережевого трафіку дозволяє дослідити, як програма взаємодіє з мережею, а також виявити можливі вразливості або небезпечні дії. Наприклад, можна визначити, чи передаються конфіденційні дані через незахищені з'єднання або чи встановлює програма зв’язок із підозрілими серверами. Однією з найбільш поширених утиліт для такого аналізу є <em>Wireshark</em> (рис. <a href="14.html#fig-14-1">14.1</a>).</p>
+<figure id="fig-14-1"><img alt="Wireshark" src="../media/uk-wireshark.png"/><figcaption>Рисунок 14.1. <em>Wireshark</em></figcaption></figure>
+<h3>Приклад аналізу трафіку за допомогою <em>Wireshark</em>.</h3>
+<pre tabindex="0"><code class="language-text">    wireshark -i eth0 -k
+</code></pre>
+<p>Цей приклад демонструє, як можна використати Wireshark для моніторингу трафіку мережевого інтерфейсу, дозволяючи вивчити пакети, які передає або отримує програма.</p>
+<h2 id="section-6">Спроби підміни вебсервера та методи їх виявлення</h2>
+<p>Зловмисники можуть спробувати підмінити вебсервер для викрадення даних користувачів або впровадження шкідливого коду. Такі атаки можуть бути реалізовані за допомогою <em>DNS</em>-спуфінгу або атак типу «людина посередині» (<em>Man-in-the-Middle, MitM</em>). Виявлення спроб підміни вебсервера включає аналіз <em>SSL/TLS</em>-сертифікатів та перевірку відповідності <em>IP</em>-адрес оригінальному серверу.</p>
+<h3>Приклад перевірки <em>SSL</em>-сертифіката за допомогою <code>openssl</code></h3>
+<pre tabindex="0"><code class="language-text">    openssl s_client -connect example.com:443
+</code></pre>
+<p>Ця команда відкриває <em>SSL</em>-з'єднання з вебсервером і виводить інформацію про його сертифікат. Це дозволяє перевірити, чи відповідає сертифікат очікуваному.</p>
+<h3>Методи виявлення підміни вебсервера.</h3>
+<p>Для виявлення підміни вебсервера можна використовувати різні методи, такі як:</p>
+<ul>
+<li>
+<p>перевірку <em>SSL/TLS</em>-сертифікатів;</p>
+</li>
+<li>
+<p>використання інструментів моніторингу мережі для виявлення змін у <em>DNS</em>-записах;</p>
+</li>
+<li>
+<p>аналіз <em>IP-адрес</em> і маршрутів для виявлення відхилень від нормальних параметрів мережі.</p>
+</li></ul>
+<h2 id="section-7">Контрольні запитання</h2>
+<ol>
+<li>
+<p>Що таке зворотна розробка і які її основні методи?</p>
+</li>
+<li>
+<p>Як працює декомпіляція і які інструменти використовуються для цього процесу?</p>
+</li>
+<li>
+<p>Що таке пакування програм і як можна провести аналіз пакованого файлу?</p>
+</li>
+<li>
+<p>Як можна використовувати <em>Wireshark</em> для аналізу мережевого трафіку і виявлення загроз?</p>
+</li>
+<li>
+<p>Що таке <em>DNS</em>-спуфінг і як він використовується для підміни вебсервера?</p>
+</li>
+<li>
+<p>Як перевірка <em>SSL</em>-сертифікатів допомагає виявити підміну вебсервера?</p>
+</li>
+<li>
+<p>Які методи виявлення підміни вебсервера можна використовувати для захисту системи?</p>
+</li>
+<li>
+<p>Що таке дизасемблювання і як воно допомагає в процесі зворотної розробки?</p>
+</li>
+<li>
+<p>Які основні ознаки можуть свідчити про можливу підміну вебсервера?</p>
+</li>
+<li>
+<p>Як аналіз бінарних файлів може допомогти виявити шкідливе програмне забезпечення?</p>
+</li></ol></div></article>
+  <nav class="step" aria-label="Навігація між темами"><a href="13.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Попередня</span><b>Програмування безпеки на високому рівні</b></a><a href="15.html"><span>Наступна<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Методи захисту програмного забезпечення та комп&#x27;ютерних ігор</b></a></nav>
+  <div class="attribution">
+  <p>© В. М. Савченко, О. В. Мнушка, НТУ «ХПІ», 2025. ISBN 978-617-05-0553-8.</p>
+  <p>Вебверсія з авторських файлів зі зміненою версткою та навігацією.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89754">Запис у репозитарії ХПІ</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Завдання для самостійної роботи</a><a href="#section-2">Методи зворотної розробки</a><a href="#section-3">Пакування та його аналіз</a><a href="#section-4">Декомпіляція</a><a href="#section-5">Аналіз мережевого трафіку</a><a href="#section-6">Спроби підміни вебсервера та методи їх виявлення</a><a href="#section-7">Контрольні запитання</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Угору</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br>Національний технічний університет «Харківський політехнічний інститут»</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Угору"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

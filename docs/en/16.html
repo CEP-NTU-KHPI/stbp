@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Protection Based on HMAC and Digital Signatures | MSPT · NTU KhPI</title>
+<meta name="description" content="Software Protection Based on HMAC and Digital Signatures. Topic 16 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/en/16.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/16.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/16.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/16.html">
+<meta property="og:title" content="Software Protection Based on HMAC and Digital Signatures | MSPT · NTU KhPI"><meta property="og:description" content="Software Protection Based on HMAC and Digital Signatures. Topic 16 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/en/16.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-en.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Software Protection Based on HMAC and Digital Signatures", "description": "Software Protection Based on HMAC and Digital Signatures. Topic 16 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.", "url": "https://cep-ntu-khpi.github.io/stbp/en/16.html", "inLanguage": "en", "isPartOf": {"@type": "Book", "name": "Modern Technologies of Secure Programming", "url": "https://cep-ntu-khpi.github.io/stbp/en/", "isbn": "978-617-05-0554-5"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/en/" class="brand" aria-label="CEP Department, NTU “KhPI” · Home"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>CEP Department<small>NTU “KhPI”</small></span></a> <a class="crumb" href="index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Guide contents</a>
+ <div class="langs" role="group" aria-label="Language"><a href="../uk/16.html" hreflang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</a><i></i><span aria-current="page" lang="en">EN</span></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-en.pdf" aria-label="Download PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-en-16.svg" aria-label="QR code and link · Open on your phone" title="QR code and link · Open on your phone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Open on your phone</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Contents<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Contents"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Introduction</b></a></li>
+<li><a href="01.html"><span>01</span><b>Introduction to the Course</b></a></li>
+<li><a href="02.html"><span>02</span><b>Overview of Secure Programming Methods</b></a></li>
+<li><a href="03.html"><span>03</span><b>Memory Corruption and Buffer Overflows</b></a></li>
+<li><a href="04.html"><span>04</span><b>Code Injections</b></a></li>
+<li><a href="05.html"><span>05</span><b>Concurrency Issues (Race Conditions)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Malware and Social Engineering</b></a></li>
+<li><a href="07.html"><span>07</span><b>Secure Programming Methods in Programming Languages</b></a></li>
+<li><a href="08.html"><span>08</span><b>Virtualization and Cloud Applications</b></a></li>
+<li><a href="09.html"><span>09</span><b>General Issues in Web Application Security</b></a></li>
+<li><a href="10.html"><span>10</span><b>Web Application Security: Cookies, Sessions, and Attacks</b></a></li>
+<li><a href="11.html"><span>11</span><b>Mobile Application Security</b></a></li>
+<li><a href="12.html"><span>12</span><b>Secure Software Development Lifecycle (SSDLC)</b></a></li>
+<li><a href="13.html"><span>13</span><b>High-Level Security Programming</b></a></li>
+<li><a href="14.html"><span>14</span><b>Analyzing Software Without Access to Source Code</b></a></li>
+<li><a href="15.html"><span>15</span><b>Software and Video Game Protection Methods</b></a></li>
+<li><a href="16.html" aria-current="page"><span>16</span><b>Software Protection Based on HMAC and Digital Signatures</b></a></li>
+<li><a href="17.html"><span>§</span><b>List of References</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="index.html">MSPT</a> / Topic 16 of 16</div>
+  <h1>Software Protection Based on HMAC and Digital Signatures</h1><div class="prose"><p class="workgoal"><em>The objective is</em> to become familiar with <em>HMAC</em> and <em>digital signature</em> mechanisms for ensuring data integrity and authenticity, and to gain practical skills in working with digital signatures in programming languages.</p>
+<h2 id="section-1">Tasks for Independent Study</h2>
+<ol>
+<li>
+<p><em>Implement <em>HMAC</em> (Hash-Based Message Authentication Code)</em> in a programming language of your choice (e.g., <em>Python</em>). Explain the principle behind <em>HMAC</em>, focusing on key usage and the signature generation process.</p>
+</li>
+<li>
+<p><em>Generate a digital signature for a file using <em>OpenSSL</em></em>:</p>
+<ul>
+<li>
+<p>Create a key pair (private and public keys);</p>
+</li>
+<li>
+<p>Sign a selected file using the private key;</p>
+</li>
+<li>
+<p>Verify the signature using the public key;</p>
+</li>
+<li>
+<p>Document all commands and options used.</p>
+</li></ul>
+</li>
+<li>
+<p><em>Implement a simple digital signature mechanism in Python</em> (using the <code>cryptography</code> or <em>PyOpenSSL</em> library). Demonstrate the process of signing and verifying (e.g., for a text file).</p>
+</li>
+<li>
+<p><em>Compare digital signature algorithms  –  RSA, ECDSA, EdDSA</em>  –  focusing on:</p>
+<ul>
+<li>
+<p>Performance (signing and verification speed);</p>
+</li>
+<li>
+<p>Key and signature sizes;</p>
+</li>
+<li>
+<p>Security level (resistance to cryptanalysis).</p>
+</li></ul>
+<p>Summarize the suitability of each algorithm for different scenarios.</p>
+</li>
+<li>
+<p><em>Explain the difference between HMAC and digital signatures</em>, focusing on:</p>
+<ul>
+<li>
+<p>Method of signature creation (symmetric vs. asymmetric);</p>
+</li>
+<li>
+<p>Security advantages and limitations;</p>
+</li>
+<li>
+<p>Common application areas (e.g., securing web requests, document signing).</p>
+</li></ul>
+<p>Provide examples of when to choose <em>HMAC</em> or a digital signature.</p>
+</li></ol>
+<h3>Brief Theoretical Background</h3>
+<ol>
+<li>
+<p>Overview of <em>HMAC</em> (hash code with secret key).</p>
+</li>
+<li>
+<p>Using <em>HMAC</em> to ensure integrity and authenticity.</p>
+</li>
+<li>
+<p>Overview of <em>digital signatures</em>.</p>
+</li>
+<li>
+<p>Using digital signatures to protect software.</p>
+</li>
+<li>
+<p>Comparison of <em>HMAC</em> and digital signatures for different application types.</p>
+</li></ol>
+<h2 id="section-2">HMAC: Ensuring Data Integrity and Authenticity</h2>
+<p><em>HMAC</em> (<em>Hashed Message Authentication Code</em>) is a message authentication method that uses a hash function along with a secret key to ensure data integrity and authenticity. <em>HMAC</em> guarantees that the message has not been altered during transmission and that the sender is authenticated (Fig. <a href="16.html#fig-16-1">16.1</a><sup id="note-ref-1"><a href="#note-1">1</a></sup>).</p>
+<p>Key properties of <em>HMAC</em>:</p>
+<ul>
+<li>
+<p><em>Data integrity</em> – <em>HMAC</em> ensures the detection of any changes to the data during transmission.</p>
+</li>
+<li>
+<p><em>Authenticity</em> – only parties that share the secret key can create or verify the <em>HMAC</em>.</p>
+</li></ul>
+<p><em>HMAC</em> works by combining the message with a secret key and applying a hash function such as <em>SHA-256</em> or <em>MD5</em> to generate a unique authentication code for the message.</p>
+<p><em>HMAC</em> is widely used for securing API requests, message authentication in protocols (e.g., <em>TLS</em>), and protecting sensitive data from tampering.</p>
+<figure id="fig-16-1"><img alt="HMAC" src="../media/en-hmac-vs-hash.png"/><figcaption>Figure 16.1. <em>HMAC</em></figcaption></figure>
+<h3>Example of HMAC with SHA-256</h3>
+<pre tabindex="0"><code class="language-c">    #include &lt;openssl/hmac.h&gt;
+
+    unsigned char *result;
+    unsigned int len = 32;
+    result = HMAC(EVP_sha256(), key, strlen(key), data, strlen(data), NULL, NULL);
+</code></pre>
+<p>This code demonstrates the use of <em>HMAC</em> with the <em>SHA-256</em> algorithm to compute a hash of the message using a secret key.</p>
+<p><em>HMAC</em> is widely used for securing <em>API</em> requests, message authentication in protocols (e.g., <em>TLS</em>), and protecting sensitive data from tampering.</p>
+<h2 id="section-3">Digital Signatures: Authenticity and Non-Repudiation of Messages</h2>
+<p>A Digital Signature is a cryptographic method that ensures the authenticity, integrity, and non-repudiation of electronic documents or messages (Fig. <a href="16.html#fig-16-2">16.2</a><sup id="note-ref-2"><a href="#note-2">2</a></sup>). This method uses a pair of keys: a private key to sign the document and a public key to verify the signature.</p>
+<figure id="fig-16-2"><img alt="Digital Signature" src="../media/en-digital-signature.jpg"/><figcaption>Figure 16.2. Digital Signature</figcaption></figure>
+<p>Key properties of Digital Signatures:</p>
+<ul>
+<li>
+<p><em>Authenticity</em>  –  the signature verifies that the document was signed by the owner of the private key.</p>
+</li>
+<li>
+<p><em>Integrity</em>  –  the signature also ensures that the document has not been altered since it was signed.</p>
+</li>
+<li>
+<p><em>Non-repudiation</em>  –  the sender cannot deny having signed the document, as the signature is unique and tied to the sender's private key.</p>
+</li></ul>
+<p>The process of creating a <em>digital signature</em> involves computing a hash of the message and encrypting this hash with the sender's private key. The recipient can verify the signature by decrypting it with the sender's public key and comparing the obtained hash with the hash of the message itself.</p>
+<h3>Example of Creating a Digital Signature with OpenSSL</h3>
+<pre tabindex="0"><code class="language-c">    EVP_MD_CTX *mdctx = EVP_MD_CTX_new();
+    EVP_PKEY *private_key = load_private_key("private_key.pem");
+
+    EVP_SignInit(mdctx, EVP_sha256());
+    EVP_SignUpdate(mdctx, message, strlen(message));
+    EVP_SignFinal(mdctx, signature, &amp;sig_len, private_key);
+    EVP_MD_CTX_free(mdctx);
+</code></pre>
+<p>Digital signatures are widely used in areas such as <em>e-commerce</em>, <em>legal documents</em>, and <em>software protection</em> to prevent unauthorized modifications. For example, software can be signed by a developer, and users can verify the signature before installation to ensure its <em>authenticity</em> and <em>integrity</em>.</p>
+<p>This code demonstrates how to create a <em>digital signature</em> for a message using <em>SHA-256</em> and a private key.</p>
+<p>Digital signatures are widely used in areas such as e-commerce, legal documents, and software protection to prevent unauthorized modifications. For example, software can be signed by a developer, and users can verify the signature before installation to ensure its authenticity and integrity.</p>
+<h2 id="section-4">The Role of Digital Signatures and HMAC in Security</h2>
+<p>Both <em>HMAC</em> and <em>digital signatures</em> are tools for ensuring software and data security. <em>HMAC</em> is effective in scenarios where both parties share a secret key and need to ensure the <em>authenticity</em> and <em>integrity</em> of messages without requiring <em>asymmetric encryption</em>. On the other hand, <em>digital signatures</em> provide guarantees of <em>non-repudiation</em> and <em>authenticity</em> through the use of <em>asymmetric keys</em>.</p>
+<p><em>HMAC</em> and digital signatures are used in different scenarios:</p>
+<ul>
+<li>
+<p><em>HMAC</em>  –  suitable for message <em>authentication</em> in secure communication channels (e.g., VPN or TLS, see Fig. <a href="16.html#fig-16-3">16.3</a><sup id="note-ref-3"><a href="#note-3">3</a></sup>).</p>
+</li>
+<li>
+<p><em>Digital Signatures</em>  –  suitable for document and <em>software authentication</em> and <em>long-term authenticity</em> assurance.</p>
+</li></ul>
+<figure id="fig-16-3"><img alt="IPSec" src="../media/en-IPSec-VPN.png"/><figcaption>Figure 16.3. <em>IPSec</em></figcaption></figure>
+<h2 id="section-5">Review Questions</h2>
+<ol>
+<li>
+<p>What is <em>HMAC</em>, and how does it ensure <em>data integrity</em> and <em>authenticity</em>?</p>
+</li>
+<li>
+<p>How is <em>HMAC</em> used in secure communications such as <em>TLS</em> or <em>VPN</em>?</p>
+</li>
+<li>
+<p>What is a <em>digital signature</em>, and how does it ensure <em>authenticity</em> and <em>non-repudiation</em> of messages?</p>
+</li>
+<li>
+<p>What is the difference between <em>HMAC</em> and <em>digital signatures</em>?</p>
+</li>
+<li>
+<p>How does <em>asymmetric encryption</em> work in the context of a <em>digital signature</em>?</p>
+</li>
+<li>
+<p>How is the integrity of a signed message or document verified?</p>
+</li>
+<li>
+<p>What hashing algorithms can be used in <em>HMAC</em> and <em>digital signatures</em>?</p>
+</li>
+<li>
+<p>In what scenarios is <em>HMAC</em> more appropriate than a digital signature?</p>
+</li>
+<li>
+<p>How does <em>OpenSSL</em> assist in creating <em>HMACs</em> and <em>digital signatures</em>?</p>
+</li>
+<li>
+<p>What are the advantages and disadvantages of using <em>digital signatures</em> compared to other authentication methods?</p>
+</li>
+<li>
+<p>How does key management differ between <em>HMAC</em> and <em>digital signature</em> systems?</p>
+</li>
+<li>
+<p>What role do certificate authorities (<em>CAs</em>) play in the validation of <em>digital signatures</em>?</p>
+</li>
+<li>
+<p>What are common vulnerabilities or implementation mistakes with <em>HMAC</em> or <em>digital signatures</em>?</p>
+</li>
+<li>
+<p>How can timestamps or counters be used to prevent replay attacks with <em>digital signatures</em> or <em>HMAC</em>?</p>
+</li>
+<li>
+<p>What libraries or <em>APIs</em> are commonly used in programming languages like <em>Python</em> or <em>Java</em> to implement <em>HMAC</em> and <em>digital signatures</em>?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-6">Notes</h2><ol>
+<li id="note-1"><a href="https://community.cisco.com/t5/networking-knowledge-base/configuring-amp-understanding-ospf-hmac-authentication/ta-p/4483275">Configuring &amp; Understanding OSPF HMAC Authentication (community.cisco.com)</a> <a href="#note-ref-1">↩</a></li>
+<li id="note-2"><a href="https://comodosslstore.com/blog/what-is-digital-signature-how-does-it-work.html">Comodo: What is Digital Signature? How does it Work? (comodosslstore.com)</a> <a href="#note-ref-2">↩</a></li>
+<li id="note-3"><a href="http://www.unixwiz.net/techtips/iguide-ipsec.html">An Illustrated Guide to IPsec (www.unixwiz.net)</a> <a href="#note-ref-3">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Topic navigation"><a href="15.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span><b>Software and Video Game Protection Methods</b></a><a href="17.html"><span>Next<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>List of References</b></a></nav>
+  <div class="attribution">
+  <p>© V. M. Savchenko, O. V. Mnushka, NTU “KhPI”, 2025. ISBN 978-617-05-0554-5.</p>
+  <p>Web edition prepared from the authors’ files with adapted layout and navigation.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89755">KhPI repository record</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>On this page</p><a href="#section-1">Tasks for Independent Study</a><a href="#section-2">HMAC: Ensuring Data Integrity and Authenticity</a><a href="#section-3">Digital Signatures: Authenticity and Non-Repudiation of Messages</a><a href="#section-4">The Role of Digital Signatures and HMAC in Security</a><a href="#section-5">Review Questions</a><a href="#section-6">Notes</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Back to top</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Department of Computer Engineering and Programming</strong><br>National Technical University “Kharkiv Polytechnic Institute”</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Department website <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проблема конкурентності (перегонів) | СТБП · НТУ «ХПІ»</title>
+<meta name="description" content="Проблема конкурентності (перегонів). Тема 5 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/uk/05.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/05.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/05.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/05.html">
+<meta property="og:title" content="Проблема конкурентності (перегонів) | СТБП · НТУ «ХПІ»"><meta property="og:description" content="Проблема конкурентності (перегонів). Тема 5 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/uk/05.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-uk.png"><meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Проблема конкурентності (перегонів)", "description": "Проблема конкурентності (перегонів). Тема 5 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».", "url": "https://cep-ntu-khpi.github.io/stbp/uk/05.html", "inLanguage": "uk", "isPartOf": {"@type": "Book", "name": "Сучасні технології безпечного програмування", "url": "https://cep-ntu-khpi.github.io/stbp/", "isbn": "978-617-05-0553-8"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/" class="brand" aria-label="Кафедра КІП НТУ «ХПІ» · На головну"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Зміст посібника</a>
+ <div class="langs" role="group" aria-label="Мова"><span aria-current="page" lang="uk">УКР</span><i></i><a href="../en/05.html" hreflang="en" lang="en" title="English" aria-label="English">EN</a></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-uk.pdf" aria-label="Завантажити PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-uk-05.svg" aria-label="QR-код і посилання · Відкрити на телефоні" title="QR-код і посилання · Відкрити на телефоні"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Відкрити на телефоні</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Зміст посібника<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Передмова</b></a></li>
+<li><a href="01.html"><span>01</span><b>Вступ до курсу</b></a></li>
+<li><a href="02.html"><span>02</span><b>Огляд методів безпечного програмування</b></a></li>
+<li><a href="03.html"><span>03</span><b>Пошкодження пам&#x27;яті та переповнення</b></a></li>
+<li><a href="04.html"><span>04</span><b>Ін&#x27;єкції коду</b></a></li>
+<li><a href="05.html" aria-current="page"><span>05</span><b>Проблема конкурентності (перегонів)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Шкідливе програмне забезпечення та соціальна інженерія</b></a></li>
+<li><a href="07.html"><span>07</span><b>Методи безпечного програмування у мовах програмування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Віртуалізація та хмарні застосунки</b></a></li>
+<li><a href="09.html"><span>09</span><b>Загальні питання безпеки вебзастосунків</b></a></li>
+<li><a href="10.html"><span>10</span><b>Безпека вебзастосунків – cookies, сесії та атаки</b></a></li>
+<li><a href="11.html"><span>11</span><b>Безпека програмного забезпечення мобільних пристроїв</b></a></li>
+<li><a href="12.html"><span>12</span><b>Життєвий цикл безпечної розробки програмного забезпечення</b></a></li>
+<li><a href="13.html"><span>13</span><b>Програмування безпеки на високому рівні</b></a></li>
+<li><a href="14.html"><span>14</span><b>Аналіз програмного забезпечення без доступу до вихідного коду програми</b></a></li>
+<li><a href="15.html"><span>15</span><b>Методи захисту програмного забезпечення та комп&#x27;ютерних ігор</b></a></li>
+<li><a href="16.html"><span>16</span><b>Захист програмного забезпечення на основі HMAC та електронного цифрового підпису</b></a></li>
+<li><a href="17.html"><span>§</span><b>Список використаних джерел</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="../index.html">СТБП</a> / Тема 5 з 16</div>
+  <h1>Проблема конкурентності (перегонів)</h1><div class="prose"><p class="workgoal"><em>Метою є</em> вивчення загроз, пов’язаних з умовами перегонів, та способів їх уникнення у багатопотокових програмах, набуття практичних навичок аналізу багатопотокових програм.</p>
+<h2 id="section-1">Завдання для самостійної роботи</h2>
+<ol>
+<li>
+<p><em>Знайдіть race condition у коді мовою Java</em> та усуньте його за допомогою ключового слова <code>synchronized</code> або інших механізмів синхронізації.</p>
+</li>
+<li>
+<p><em>Напишіть приклад коду з використанням м’ютексів</em> (mutex) у <em>C</em> і <em>C++</em> або <em>Python</em> для керування доступом до спільного ресурсу.</p>
+</li>
+<li>
+<p><em>Протестуйте багатопотоковий застосунок</em> (написаний мовою <em>C</em> і <em>C++</em> або <em>Java</em>) за допомогою інструменту <em>ThreadSanitizer</em><sup id="note-ref-1"><a href="#note-1">1</a></sup> та проаналізуйте результати.</p>
+</li>
+<li>
+<p><em>Порівняйте рішення для уникнення race condition у мовах C++ та <em>Python</em></em>, пояснюючи особливості підходів (синхронізація, <em>GIL</em> у <em>Python</em> тощо).</p>
+</li>
+<li>
+<p><em>Створіть схему взаємодії потоків</em> для складного багатопотокового сценарію (наприклад, взаємодія між чергою завдань та робочими потоками).</p>
+</li></ol>
+<h3>Короткі теоретичні відомості</h3>
+<ol>
+<li>
+<p>Загальний огляд проблеми конкурентності.</p>
+</li>
+<li>
+<p>Методи запобігання перегонам.</p>
+</li>
+<li>
+<p>Наслідки проблеми конкурентності.</p>
+</li></ol>
+<h2 id="section-2">Загальний огляд проблеми конкурентності</h2>
+<p>Проблема конкурентності виникає, коли кілька потоків або процесів одночасно звертаються до одного й того ж ресурсу (наприклад, пам'яті або файлу) без належної синхронізації. Це може призвести до некоректної поведінки програми та серйозних вразливостей, таких як пошкодження даних або витік конфіденційної інформації (Табл. <a href="05.html#tab-5-1">5.1</a>).</p>
+<div aria-label="Таблиця 5.1. Основні типи вразливостей, пов'язані з конкурентними умовами" class="wide" role="region" tabindex="0"><table id="tab-5-1"><caption>Таблиця 5.1. Основні типи вразливостей, пов'язані з конкурентними умовами</caption><thead><tr><th>Тип вразливості</th><th>Опис</th><th><em>CWE</em></th></tr></thead><tbody><tr><td><em>Race Conditions</em> (Конкурентні умови)</td><td>Декілька потоків чи процесів одночасно намагаються змінити або отримати доступ до спільного ресурсу (пам'ять, файли, змінні) без належної синхронізації.</td><td><em>CWE-362</em></td></tr><tr><td><em>Data Races</em> Перегони даних)</td><td>Декілька потоків одночасно змінюють одну й ту ж змінну або область пам'яті без належної синхронізації, що призводить до непередбачуваних результатів.</td><td><em>CWE-367</em></td></tr><tr><td><em>Deadlocks</em> (Взаємні блокування)</td><td>Декілька потоків чи процесів блокують ресурси, які вони чекають один від одного, що призводить до повної зупинки їхньої роботи.</td><td><em>CWE-833</em></td></tr><tr><td><em>Live Locks</em> (Живі блокування)</td><td>Ситуація, коли процеси продовжують виконувати дії, що блокують один одного, без можливості завершення.</td><td><em>CWE-667</em></td></tr><tr><td><em>Priority Inversion</em> (Інверсія пріоритетів)</td><td>Процес із нижчим пріоритетом утримує ресурс, необхідний процесу з вищим пріоритетом, що призводить до затримок у роботі системи.</td><td><em>CWE-410</em></td></tr><tr><td><em>Double-Fetch</em> (Подвійне отримання)</td><td>Дані з ресурсу читаються двічі, й між цими операціями зловмисник може змінити ці дані, що призводить до непередбачуваних результатів.</td><td><em>CWE-367</em></td></tr><tr><td><em>Lock Contention</em> (Конкуренція за блокування)</td><td>Конкуренція за блокування відбувається, коли кілька потоків змагаються за один й той самий ресурс, що спричиняє затримки й зниження продуктивності.</td><td><em>CWE-667</em></td></tr><tr><td><em>Permission Races</em> (Перегони прав доступу)</td><td>Декілька процесів намагаються змінити чи використовувати ресурси без відповідних прав доступу.</td><td><em>CWE-275</em></td></tr><tr><td><em>Races with Temporary Files</em> (Перегони тимчасових файлів)</td><td>Вразливості виникають, коли тимчасові файли створюються і використовуються без належної синхронізації.</td><td><em>CWE-377</em></td></tr><tr><td><em>Directory Position Race</em> (Перегони при обробці каталогів)</td><td>Перегони виникають при змінах у каталогах між моментами перевірки та використання.</td><td><em>CWE-346</em></td></tr></tbody></table></div>
+<h3>Атака <em>TOCTOU</em></h3>
+<p><em>TOCTOU</em> (<em>Time-of-Check to Time-of-Use</em>) – це клас вразливостей, які виникають у багатозадачних і багатопотокових системах через вікно між перевіркою ресурсу (<em>time of check</em>) та його використанням (<em>time of use</em>). Це дозволяє зловмиснику змінити стан ресурсу в проміжок між перевіркою та його використанням, що може призвести до небажаних наслідків.</p>
+<h3>Основна ідея <em>TOCTOU</em>:</h3>
+<p><em>Time of Check</em> – це момент часу, коли програма перевіряє доступність або стан ресурсу (файл, пам'ять, мережеве з'єднання тощо) і приймає рішення на основі цієї перевірки.
+<em>Time of Use</em> – це момент часу, коли програма виконує операцію на ресурсі, вважаючи, що його стан не змінився після перевірки.
+<em>Проблема</em> – між цими двома моментами часу інший процес або потік може змінити стан ресурсу, що призведе до виконання небажаних або небезпечних дій.</p>
+<p>Уявімо програму, яка перевіряє, чи існує файл, а потім відкриває його для запису:</p>
+<pre tabindex="0"><code class="language-text">    if (access("somefile.txt", W_OK) == 0) {
+        // файл існує і можна записувати
+    }
+    fd = open("somefile.txt", O_WRONLY);
+</code></pre>
+<p>Між цими операціями (перевіркою та відкриттям) інший процес може замінити файл на символьне посилання до іншого файлу, до якого програма не повинна мати доступ, що може призвести до некоректного запису даних.</p>
+<p><em>TOCTOU</em>-вразливості можуть призвести до таких наслідків:</p>
+<ul>
+<li>
+<p>некоректний доступ до даних;</p>
+</li>
+<li>
+<p>експлуатація системи через зміну стану ресурсів;</p>
+</li>
+<li>
+<p>потенційна ескалація привілеїв.</p>
+</li></ul>
+<h3>Способи запобігання <em>TOCTOU</em></h3>
+<ol>
+<li>
+<p><em>атомарні операції</em>. Потрібно використовувати системні виклики, які виконують перевірку та використання ресурсу в одній операції. Наприклад, можна гарантувати, що файл буде створений лише якщо він не існує, уникаючи <em>TOCTOU</em>-атаки:</p>
+<pre tabindex="0"><code class="language-text">    fd = open("somefile.txt", O_WRONLY | O_CREAT | O_EXCL);
+    </code></pre>
+</li>
+<li>
+<p><em>принцип найменших привілеїв</em> шляхом обмеження доступу до файлів і ресурсів;</p>
+</li>
+<li>
+<p><em>міжпроцесна синхронізація</em> шляхом блокування ресурсів (<em>locking</em>), щоб уникнути некоректного доступу між процесами чи потоками;</p>
+</li>
+<li>
+<p><em>фіксація шляху файлів</em> шляхом безпосереднього визначення шляхів до файлів (<code>fdstat()</code> безпечніший за <code>stat()</code>).</p>
+</li></ol>
+<p>До цієї ж групи вразливостей відносять <em>Permission Races</em> (перегони прав доступу), <em>Races with temporary files</em> (перегони тимчасових файлів), <em>Directory position race</em> (перегони при обробці каталогів) та ін. (Табл. <a href="05.html#tab-5-2">5.2</a>).</p>
+<div aria-label="Таблиця 5.2. Основні вразливості, пов'язані з конкурентними умовами" class="wide" role="region" tabindex="0"><table id="tab-5-2"><caption>Таблиця 5.2. Основні вразливості, пов'язані з конкурентними умовами</caption><thead><tr><th>Вразливість</th><th>Опис</th></tr></thead><tbody><tr><td>CWE-367: <em>Time-of-check Time-of-use (TOCTOU)</em></td><td>Файл або ресурс перевіряється перед використанням, але змінюється до операції використання.</td></tr><tr><td>CWE-362: <em>Concurrent Execution using Shared Resource</em></td><td>Ресурси одночасно використовуються кількома потоками без належної синхронізації.</td></tr><tr><td>CWE-364: <em>Signal Handler Race Condition</em></td><td>Обробник сигналів викликається під час зміни глобального стану, що може призвести до корупції даних або збоїв.</td></tr><tr><td>CWE-363: <em>Race Condition Enabling Link Following</em></td><td>Стан файлу чи каталогу перевіряється до його доступу, але ресурс може бути замінений посиланням перед використанням.</td></tr><tr><td>CWE-368: <em>Context Switching Race Condition</em></td><td>Виникає під час перемикання контексту між потоками, коли можливі атаки на цілісність або конфіденційність даних.</td></tr></tbody></table></div>
+<h3>Перегони даних</h3>
+<p>Одним із найбільш поширених сценаріїв конкурентності є умови перегонів (<em>race conditions</em>). Вони виникають, коли два або більше потоків одночасно змінюють спільний ресурс, і результат їхньої роботи залежить від порядку виконання цих потоків. Оскільки порядок виконання не завжди передбачуваний, це може призвести до непередбачуваних результатів.</p>
+<p>Доступ до спільної змінної декількома потоками може призвести до виникнення стану перегонів даних якщо:</p>
+<ul>
+<li>
+<p>здійснюється (потенційно) одночасно;</p>
+</li>
+<li>
+<p>принаймні один із доступів є записом.</p>
+</li></ul>
+<p>Стан перегонів даних є умовою перегонів на рівні атомарних операцій з пам’яттю. Він є основною причиною багатьох складних помилок у багатопотокових програмах.</p>
+<p>Перегони даних зазвичай є випадковими помилками:</p>
+<ul>
+<li>
+<p>призводять до недетермінованої поведінки програми</p>
+</li>
+<li>
+<p>помилкова поведінка може бути дуже рідкісною (навіть у тестах);</p>
+</li>
+<li>
+<p>відтворення помилки може бути складною задачею.</p>
+</li></ul>
+<p>Ці підходи зазвичай застосовуються лише в експертному коді бібліотек або при розробці ядра ОС. Звичайні розробники застосунків повинні прагнути писати програми, вільні від перегонів даних.</p>
+<h3>Приклад умови перегонів</h3>
+<p>Розглянемо приклад на мові C++, де дві функції одночасно працюють з однією змінною:</p>
+<pre tabindex="0"><code class="language-c">    int shared_resource = 0;
+
+    void increment() {
+            shared_resource++;
+        }
+
+    void decrement() {
+            shared_resource--;
+        }
+
+    int main() {
+            std::thread t1(increment);
+            std::thread t2(decrement);
+            t1.join();
+            t2.join();
+            printf("%d\n", shared_resource);
+        }
+</code></pre>
+<p>У прикладі потоки одночасно звертаються до змінної <code>shared_resource</code>. Через відсутність синхронізації результат може бути непередбачуваним – значення змінної може бути 0, 1 або -1, залежно від порядку виконання потоків.</p>
+<p>У разі виникнення стану перегонів в операційній системі з'являються потенційні можливості їх використання зловмисниками для спричинення помилкового розрахунку або непослідовного значення шляхом:</p>
+<ul>
+<li>
+<p>впливу на планування потоків;</p>
+</li>
+<li>
+<p>багаторазового виконання певної дії.</p>
+</li></ul>
+<h2 id="section-3">Методи запобігання перегонам</h2>
+<p>Для запобігання умовам перегонів використовуються різні методи синхронізації, такі як м'ютекси (<em>mutex</em>), семафори або блокування. М'ютекси дозволяють гарантувати, що лише один потік може працювати з ресурсом у певний момент часу, тоді як інші потоки чекають свого доступу.</p>
+<h3>Приклад використання м'ютекса для запобігання перегонам.</h3>
+<p>Розглянемо той самий приклад, але з використанням м'ютекса для синхронізації доступу до спільного ресурсу:</p>
+<pre tabindex="0"><code class="language-c">    #include &lt;mutex&gt;
+
+    int shared_resource = 0;
+    std::mutex mtx;
+
+    void increment() {
+            mtx.lock();
+            shared_resource++;
+            mtx.unlock();
+        }
+
+    void decrement() {
+            mtx.lock();
+            shared_resource--;
+            mtx.unlock();
+        }
+
+    int main() {
+            std::thread t1(increment);
+            std::thread t2(decrement);
+            t1.join();
+            t2.join();
+            printf("%d\n", shared_resource);
+        }
+</code></pre>
+<p>У цьому прикладі м'ютекс (<code>mtx</code>) гарантує, що лише один потік може змінювати <code>shared_resource</code> в один і той самий час. Це дозволяє уникнути умов перегонів і забезпечує правильний результат.</p>
+<p>Інші методи, такі як семафори та блокування читання/запису, також можуть бути використані для розв'язання проблеми конкурентності, залежно від конкретної ситуації. Семафори забезпечують обмежений доступ до ресурсів, тоді як блокування читання/запису дозволяє кільком потокам одночасно читати дані, але тільки одному потоку записувати їх.</p>
+<h2 id="section-4">Наслідки проблеми конкурентності</h2>
+<p>Якщо проблема конкурентності не вирішена належним чином, це може призвести до серйозних вразливостей у програмному забезпеченні. Наприклад, у багатопотокових вебсерверах чи базах даних відсутність синхронізації може призвести до некоректної обробки запитів, втрати даних або витоку конфіденційної інформації. Зловмисники можуть використовувати ці вразливості для запуску атак або доступу до неавторизованих ресурсів.</p>
+<h3>Приклад атаки на умови перегонів.</h3>
+<p>Зловмисник може намагатися використати вразливість у доступі до файлів, де два потоки одночасно намагаються змінити один і той самий файл:</p>
+<pre tabindex="0"><code class="language-text">    open("/tmp/file", O_CREAT | O_WRONLY, S_IRUSR | S_IWUSR);
+    write(fd, buffer, sizeof(buffer));
+    close(fd);
+</code></pre>
+<p>Якщо зловмисник зуміє змінити файл під час обробки операцій, він може змусити програму працювати з іншим файлом, що призведе до втрати або викрадення даних.</p>
+<h2 id="section-5">Контрольні запитання</h2>
+<ol>
+<li>
+<p>Що таке умови перегонів і як вони виникають у програмному забезпеченні?</p>
+</li>
+<li>
+<p>Як проблема конкурентності може призвести до некоректної роботи програми?</p>
+</li>
+<li>
+<p>Які методи можна використовувати для запобігання умовам перегонів?</p>
+</li>
+<li>
+<p>Що таке м'ютекси і як вони допомагають розв'язувати проблему умов перегонів?</p>
+</li>
+<li>
+<p>Як семафори можуть використовуватися для синхронізації доступу до ресурсів?</p>
+</li>
+<li>
+<p>Які є наслідки для безпеки при неправильному управлінні конкурентними потоками?</p>
+</li>
+<li>
+<p>Як умови перегонів можуть бути використані зловмисниками для атак на програмне забезпечення?</p>
+</li>
+<li>
+<p>Які інші методи синхронізації потоків можуть бути використані для запобігання перегонам?</p>
+</li>
+<li>
+<p>Які проблеми можуть виникати в багатопотокових програмах через відсутність належної синхронізації?</p>
+</li>
+<li>
+<p>Які інструменти аналізу можна використовувати для виявлення умов перегонів у програмному забезпеченні?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-6">Примітки</h2><ol>
+<li id="note-1"><a href="https://github.com/google/sanitizers/wiki/threadsanitizercppmanual">https://github.com/google/sanitizers/wiki/threadsanitizercppmanual</a> <a href="#note-ref-1">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Навігація між темами"><a href="04.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Попередня</span><b>Ін&#x27;єкції коду</b></a><a href="06.html"><span>Наступна<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Шкідливе програмне забезпечення та соціальна інженерія</b></a></nav>
+  <div class="attribution">
+  <p>© В. М. Савченко, О. В. Мнушка, НТУ «ХПІ», 2025. ISBN 978-617-05-0553-8.</p>
+  <p>Вебверсія з авторських файлів зі зміненою версткою та навігацією.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89754">Запис у репозитарії ХПІ</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Завдання для самостійної роботи</a><a href="#section-2">Загальний огляд проблеми конкурентності</a><a href="#section-3">Методи запобігання перегонам</a><a href="#section-4">Наслідки проблеми конкурентності</a><a href="#section-5">Контрольні запитання</a><a href="#section-6">Примітки</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Угору</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br>Національний технічний університет «Харківський політехнічний інститут»</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Угору"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

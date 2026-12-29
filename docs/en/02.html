@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview of Secure Programming Methods | MSPT · NTU KhPI</title>
+<meta name="description" content="Overview of Secure Programming Methods. Topic 2 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/en/02.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/02.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/02.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/02.html">
+<meta property="og:title" content="Overview of Secure Programming Methods | MSPT · NTU KhPI"><meta property="og:description" content="Overview of Secure Programming Methods. Topic 2 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/en/02.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-en.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Overview of Secure Programming Methods", "description": "Overview of Secure Programming Methods. Topic 2 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.", "url": "https://cep-ntu-khpi.github.io/stbp/en/02.html", "inLanguage": "en", "isPartOf": {"@type": "Book", "name": "Modern Technologies of Secure Programming", "url": "https://cep-ntu-khpi.github.io/stbp/en/", "isbn": "978-617-05-0554-5"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/en/" class="brand" aria-label="CEP Department, NTU “KhPI” · Home"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>CEP Department<small>NTU “KhPI”</small></span></a> <a class="crumb" href="index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Guide contents</a>
+ <div class="langs" role="group" aria-label="Language"><a href="../uk/02.html" hreflang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</a><i></i><span aria-current="page" lang="en">EN</span></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-en.pdf" aria-label="Download PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-en-02.svg" aria-label="QR code and link · Open on your phone" title="QR code and link · Open on your phone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Open on your phone</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Contents<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Contents"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Introduction</b></a></li>
+<li><a href="01.html"><span>01</span><b>Introduction to the Course</b></a></li>
+<li><a href="02.html" aria-current="page"><span>02</span><b>Overview of Secure Programming Methods</b></a></li>
+<li><a href="03.html"><span>03</span><b>Memory Corruption and Buffer Overflows</b></a></li>
+<li><a href="04.html"><span>04</span><b>Code Injections</b></a></li>
+<li><a href="05.html"><span>05</span><b>Concurrency Issues (Race Conditions)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Malware and Social Engineering</b></a></li>
+<li><a href="07.html"><span>07</span><b>Secure Programming Methods in Programming Languages</b></a></li>
+<li><a href="08.html"><span>08</span><b>Virtualization and Cloud Applications</b></a></li>
+<li><a href="09.html"><span>09</span><b>General Issues in Web Application Security</b></a></li>
+<li><a href="10.html"><span>10</span><b>Web Application Security: Cookies, Sessions, and Attacks</b></a></li>
+<li><a href="11.html"><span>11</span><b>Mobile Application Security</b></a></li>
+<li><a href="12.html"><span>12</span><b>Secure Software Development Lifecycle (SSDLC)</b></a></li>
+<li><a href="13.html"><span>13</span><b>High-Level Security Programming</b></a></li>
+<li><a href="14.html"><span>14</span><b>Analyzing Software Without Access to Source Code</b></a></li>
+<li><a href="15.html"><span>15</span><b>Software and Video Game Protection Methods</b></a></li>
+<li><a href="16.html"><span>16</span><b>Software Protection Based on HMAC and Digital Signatures</b></a></li>
+<li><a href="17.html"><span>§</span><b>List of References</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="index.html">MSPT</a> / Topic 2 of 16</div>
+  <h1>Overview of Secure Programming Methods</h1><div class="prose"><p class="workgoal"><em>The objective is</em> to study the main approaches, methods, and principles of secure programming, as well as gain skills in source code analysis.</p>
+<h2 id="section-1">Tasks for Independent Study</h2>
+<ol>
+<li>
+<p><em>Analyze two open-source projects</em> and identify which secure programming methods are used (refer to <em>GitHub</em> repositories and examine security practices described in the <code>README</code> or <code>CONTRIBUTING</code> files).</p>
+</li>
+<li>
+<p><em>Write a short security guide with five key practices</em> for beginners (e.g., principle of least privilege, regularly updating dependencies, etc.).</p>
+</li>
+<li>
+<p><em>Compare static and dynamic code analysis</em> in the form of a summary table (consider tools, advantages, and disadvantages of both approaches).</p>
+</li>
+<li>
+<p><em>Develop a training scenario for a developer team</em> on implementing security methods (training plan, topics, code examples).</p>
+</li>
+<li>
+<p><em>Create a checklist for code security auditing</em> that can be used before each release (availability, presence of tests, use of linters, etc.).</p>
+</li></ol>
+<h3>Brief Theoretical Background</h3>
+<ol>
+<li>
+<p>Secure programming methods.</p>
+</li>
+<li>
+<p>Data protection principles and standards.</p>
+</li>
+<li>
+<p>Legal and ethical aspects.</p>
+</li></ol>
+<h2 id="section-2">Secure Programming Methods</h2>
+<p><em>Secure programming</em> includes several approaches and methods that help reduce the risks of vulnerabilities and attacks on software. One of the key principles of secure programming is input validation. All external data must be thoroughly checked to prevent code injections, such as <em>SQL injections</em>, or other types of attacks. It is important to consider the possibility of embedding code into commands or queries, especially for web applications where user input can become a source of malicious code, and data processing takes place, particularly on the server side.</p>
+<p>Another important method is output data filtering. Correct encoding of data before its use or transmission to external systems reduces the risk of <em>XSS</em> (<em>Cross-Site Scripting</em>) attacks and other vulnerabilities related to unsafe output data.</p>
+<p>The use of <em>cryptography</em> is also a fundamental element of secure programming. <em>Data encryption</em> ensures its confidentiality and integrity, especially during transmission over the network, provided that modern and reliable encryption algorithms, such as <em>AES</em> or <em>RSA</em>, are used [<a href="17.html#ref-18">18</a>].</p>
+<p>In general, the following key secure programming methods are essential for specialists in the field of computer engineering:</p>
+<ul>
+<li>
+<p>Input validation;</p>
+</li>
+<li>
+<p>Output data encoding;</p>
+</li>
+<li>
+<p>Authentication and password management;</p>
+</li>
+<li>
+<p>Session management;</p>
+</li>
+<li>
+<p>Access control and resource management;</p>
+</li>
+<li>
+<p>Use of cryptographic methods, algorithms, and protocols;</p>
+</li>
+<li>
+<p>Error handling and logging;</p>
+</li>
+<li>
+<p>Data protection;</p>
+</li>
+<li>
+<p>Data transmission security;</p>
+</li>
+<li>
+<p>Code review and static analysis;</p>
+</li>
+<li>
+<p>Code testing, including security testing (<em>pen-testing</em>).</p>
+</li></ul>
+<h2 id="section-3">Data Protection Principles and Standards</h2>
+<p>Secure programming must adhere to clearly defined principles and standards. For example, the <em>OWASP</em> (<em>Open Web Application Security Project</em>) standard provides developers with practical recommendations for identifying and mitigating the most common vulnerabilities in web applications. The <em>OWASP Top 10 list</em> (Table <a href="02.html#tab-2-1">2.1</a>) contains the most common threats, such as <em>SQL injections</em> and <em>XSS</em>, and offers recommendations to prevent them [<a href="17.html#ref-18">18</a>].</p>
+<div aria-label="Table 2.1. Comparison ofOWASP Top 10for 2017 and 2021" class="wide" role="region" tabindex="0"><table id="tab-2-1"><caption>Table 2.1. Comparison of <em>OWASP Top 10</em> for 2017 and 2021</caption><thead><tr><th>OWASP Top 10 2017</th><th>OWASP Top 10 2021</th></tr></thead><tbody><tr><td>A01. Injections</td><td>A01. Access Control Failures</td></tr><tr><td>A02. Authentication Failures</td><td>A02. Cryptographic Failures</td></tr><tr><td>A03. Sensitive Data Exposure</td><td>A03. Injections</td></tr><tr><td>A04. XML External Entities (XXE)</td><td>A04. Insecure Design</td></tr><tr><td>A05. Broken Access Control</td><td>A05. Security Misconfiguration</td></tr><tr><td>A06. Security Misconfiguration</td><td>A06. Vulnerable and Outdated Components</td></tr><tr><td>A07. Cross-Site Scripting (XSS)</td><td>A07. Identification and Authentication</td></tr><tr><td>A08. Insecure Deserialization</td><td>A08. Software and Data Integrity</td></tr><tr><td>A09. Using Components with Known Vulnerabilities</td><td>A09. Security Logging and Monitoring Failures</td></tr><tr><td>A10. Insufficient Logging and Monitoring</td><td>A10. Server-Side Request Forgery (SSRF)</td></tr></tbody></table></div>
+<p><em>OWASP Top 10</em> introduced some changes in the 2021 edition (Fig. <a href="02.html#fig-2-1">2.1</a><sup id="note-ref-1"><a href="#note-1">1</a></sup>). The 2025 Top 10 is expected to be published in the first half of 2025.</p>
+<figure id="fig-2-1"><img alt="Mapping of OWASP Top 10 Categories (2021)" src="../media/en-owasp_10_mapping.png"/><figcaption>Figure 2.1. Mapping of <em>OWASP Top 10</em> Categories (2021)</figcaption></figure>
+<p>In addition to <em>OWASP</em>, the <em>SEI CERT</em> (<em>Software Engineering Institute’s Computer Emergency Response Team</em>) provides guidelines for secure coding. <em>SEI CERT</em> develops standards for secure programming in various languages, such as <em>C</em>, <em>C++</em>, and <em>Java</em>, including the <em>SEI CERT C Coding Standard</em> [<a href="17.html#ref-19">19</a>], <em>SEI CERT C++ Coding Standard</em> [<a href="17.html#ref-20">20</a>], and <em>SEI CERT Oracle Coding Standard for Java</em> [<a href="17.html#ref-21">21</a>], which provide rules and recommendations for avoiding common security errors during code development. These standards cover issues such as memory management, buffer overflow prevention, file and process handling, exception handling, and more. The latest versions of these standards can be found on the <em>SEI</em> website [<a href="17.html#ref-22">22</a>].</p>
+<p>These rules and recommendations, along with other standards such as <em>MITRE</em> and <em>ISO/IEC TS 17961:2013</em>, are used in static code analyzers like <em>Cppcheck</em> or <em>clang-tidy</em>, enabling the detection of potential issues at early stages of development.</p>
+<p>The implementation of secure coding standards improves code quality, system security, and reduces the number of vulnerabilities in software [<a href="17.html#ref-23">23</a>].</p>
+<p>Other important standards include <em>ISO/IEC 27001</em>, which sets requirements for information security management systems, and <em>PCI DSS</em> (<em>Payment Card Industry Data Security Standard</em>), which regulates the security of payment card data [<a href="17.html#ref-24">24</a>].</p>
+<h2 id="section-4">Legal and Ethical Aspects</h2>
+<p>Secure programming also involves important legal and ethical aspects. Laws in various countries, such as the <em>General Data Protection Regulation (GDPR)</em> in the European Union, require developers to adhere to strict requirements for protecting users' personal data [<a href="17.html#ref-23">23</a>].</p>
+<p>Developers must not only comply with these laws but also act ethically. Responsible behavior includes promptly fixing vulnerabilities and responsibly disclosing information about them. For example, ethical hacking (or white-hat hacking) helps improve software security by identifying vulnerabilities before they are exploited.</p>
+<h2 id="section-5">Review Questions</h2>
+<ol>
+<li>
+<p>What are the key methods of <em>secure programming</em>?</p>
+</li>
+<li>
+<p>Why is <em>input validation</em> necessary, and how does it affect security?</p>
+</li>
+<li>
+<p>What is <em>output data filtering</em>, and what attacks does it help prevent?</p>
+</li>
+<li>
+<p>What role does <em>cryptography</em> play in ensuring data security?</p>
+</li>
+<li>
+<p>What is the <em>OWASP Top 10</em>, and what threats does it include?</p>
+</li>
+<li>
+<p>What are the main recommendations of <em>SEI CERT</em> for <em>secure programming</em>?</p>
+</li>
+<li>
+<p>How do legal regulations like <em>GDPR</em> affect <em>secure programming</em>?</p>
+</li>
+<li>
+<p>Why are ethical principles important in the context of <em>secure programming</em>?</p>
+</li>
+<li>
+<p>What are the main legal requirements for <em>data protection</em> in different jurisdictions?</p>
+</li>
+<li>
+<p>How should developers act responsibly when vulnerabilities are discovered?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-6">Notes</h2><ol>
+<li id="note-1"><a href="https://owasp.org/Top10/assets/mapping.png">https://owasp.org/Top10/assets/mapping.png</a> <a href="#note-ref-1">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Topic navigation"><a href="01.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span><b>Introduction to the Course</b></a><a href="03.html"><span>Next<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Memory Corruption and Buffer Overflows</b></a></nav>
+  <div class="attribution">
+  <p>© V. M. Savchenko, O. V. Mnushka, NTU “KhPI”, 2025. ISBN 978-617-05-0554-5.</p>
+  <p>Web edition prepared from the authors’ files with adapted layout and navigation.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89755">KhPI repository record</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>On this page</p><a href="#section-1">Tasks for Independent Study</a><a href="#section-2">Secure Programming Methods</a><a href="#section-3">Data Protection Principles and Standards</a><a href="#section-4">Legal and Ethical Aspects</a><a href="#section-5">Review Questions</a><a href="#section-6">Notes</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Back to top</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Department of Computer Engineering and Programming</strong><br>National Technical University “Kharkiv Polytechnic Institute”</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Department website <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

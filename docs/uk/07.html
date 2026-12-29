@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Методи безпечного програмування у мовах програмування | СТБП · НТУ «ХПІ»</title>
+<meta name="description" content="Методи безпечного програмування у мовах програмування. Тема 7 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/uk/07.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/07.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/07.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/07.html">
+<meta property="og:title" content="Методи безпечного програмування у мовах програмування | СТБП · НТУ «ХПІ»"><meta property="og:description" content="Методи безпечного програмування у мовах програмування. Тема 7 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/uk/07.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-uk.png"><meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Методи безпечного програмування у мовах програмування", "description": "Методи безпечного програмування у мовах програмування. Тема 7 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».", "url": "https://cep-ntu-khpi.github.io/stbp/uk/07.html", "inLanguage": "uk", "isPartOf": {"@type": "Book", "name": "Сучасні технології безпечного програмування", "url": "https://cep-ntu-khpi.github.io/stbp/", "isbn": "978-617-05-0553-8"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/" class="brand" aria-label="Кафедра КІП НТУ «ХПІ» · На головну"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Зміст посібника</a>
+ <div class="langs" role="group" aria-label="Мова"><span aria-current="page" lang="uk">УКР</span><i></i><a href="../en/07.html" hreflang="en" lang="en" title="English" aria-label="English">EN</a></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-uk.pdf" aria-label="Завантажити PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-uk-07.svg" aria-label="QR-код і посилання · Відкрити на телефоні" title="QR-код і посилання · Відкрити на телефоні"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Відкрити на телефоні</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Зміст посібника<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Передмова</b></a></li>
+<li><a href="01.html"><span>01</span><b>Вступ до курсу</b></a></li>
+<li><a href="02.html"><span>02</span><b>Огляд методів безпечного програмування</b></a></li>
+<li><a href="03.html"><span>03</span><b>Пошкодження пам&#x27;яті та переповнення</b></a></li>
+<li><a href="04.html"><span>04</span><b>Ін&#x27;єкції коду</b></a></li>
+<li><a href="05.html"><span>05</span><b>Проблема конкурентності (перегонів)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Шкідливе програмне забезпечення та соціальна інженерія</b></a></li>
+<li><a href="07.html" aria-current="page"><span>07</span><b>Методи безпечного програмування у мовах програмування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Віртуалізація та хмарні застосунки</b></a></li>
+<li><a href="09.html"><span>09</span><b>Загальні питання безпеки вебзастосунків</b></a></li>
+<li><a href="10.html"><span>10</span><b>Безпека вебзастосунків – cookies, сесії та атаки</b></a></li>
+<li><a href="11.html"><span>11</span><b>Безпека програмного забезпечення мобільних пристроїв</b></a></li>
+<li><a href="12.html"><span>12</span><b>Життєвий цикл безпечної розробки програмного забезпечення</b></a></li>
+<li><a href="13.html"><span>13</span><b>Програмування безпеки на високому рівні</b></a></li>
+<li><a href="14.html"><span>14</span><b>Аналіз програмного забезпечення без доступу до вихідного коду програми</b></a></li>
+<li><a href="15.html"><span>15</span><b>Методи захисту програмного забезпечення та комп&#x27;ютерних ігор</b></a></li>
+<li><a href="16.html"><span>16</span><b>Захист програмного забезпечення на основі HMAC та електронного цифрового підпису</b></a></li>
+<li><a href="17.html"><span>§</span><b>Список використаних джерел</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="../index.html">СТБП</a> / Тема 7 з 16</div>
+  <h1>Методи безпечного програмування у мовах програмування</h1><div class="prose"><p class="workgoal"><em>Метою є</em> вивчення особливостей забезпечення безпеки в різних мовах програмування, набуття навичок аналізу методів безпечного програмування у цих мовах.</p>
+<h2 id="section-1">Завдання для самостійної роботи</h2>
+<ol>
+<li>
+<p><em>Порівняйте вбудовані механізми безпеки в Rust та C++</em> (borrow checker у Rust, виключення у C++ тощо).</p>
+</li>
+<li>
+<p><em>Напишіть код на <em>Java</em> з використанням SecurityManager</em> та поясніть, як він обмежує доступ до системних ресурсів.</p>
+</li>
+<li>
+<p><em>Використайте статичний аналізатор (наприклад, ESLint)</em> для перевірки коду <em>Java</em>Script на поширені помилки та вразливості.</p>
+</li>
+<li>
+<p><em>Реалізуйте обробку помилок у <em>Python</em></em> з використанням блоків <code>try-except</code>, перевіривши, як це впливає на стабільність програми.</p>
+</li>
+<li>
+<p><em>Дослідіть, як мова Go запобігає переповненням буфера</em>, звернувши увагу на особливості управління пам’яттю.</p>
+</li></ol>
+<h3>Короткі теоретичні відомості</h3>
+<ol>
+<li>
+<p>Методи безпечного програмування у мовах програмування:</p>
+<ul>
+<li>
+<p><em>C</em> і <em>C++</em>.</p>
+</li>
+<li>
+<p><em>Java</em>.</p>
+</li>
+<li>
+<p><em>Python</em>.</p>
+</li>
+<li>
+<p><em>Java</em>Script.</p>
+</li></ul>
+</li>
+<li>
+<p>Порівняння підходів до забезпечення безпечного коду.</p>
+</li></ol>
+<h2 id="section-2">Методи безпечного програмування у мовах програмування</h2>
+<p>Кожна мова програмування має свої особливості та вразливості, через що підходи до забезпечення безпеки можуть відрізнятися. У цьому розділі ми розглянемо методи безпечного програмування для таких мов як C, C++, <em>Java</em>, <em>Python</em> та <em>Java</em>Script. Порівняння цих методів допоможе краще зрозуміти специфіку кожної мови та найефективніші підходи до запобігання вразливостям.</p>
+<h2 id="section-3"><em>C</em> і <em>C++</em>: управління пам'яттю та захист від переповнення буфера</h2>
+<p>Мови <em>C</em> і <em>C++</em> забезпечують програмістам низькорівневий доступ до пам'яті, що робить їх потужними, але водночас вразливими до помилок у керуванні пам'яттю. Однією з найбільших проблем у цих мовах є переповнення буфера, яке може призвести до пошкодження пам'яті або навіть до виконання шкідливого коду.</p>
+<p>Оновними документами, що визначають методи безпечного програмування у цих мовах є <em>SEI CERT C Coding Standard</em> [<a href="17.html#ref-19">19</a>], <em>SEI CERT C++ Coding Standard</em> [<a href="17.html#ref-20">20</a>]. Як зазначено у [<a href="17.html#ref-20">20</a>], «метою … є розробка безпечних, надійних та захищених систем, наприклад, шляхом усунення невизначених поведінок, які можуть призвести до непередбачуваних дій програми та вразливостей, що можуть бути використані зловмисниками.»</p>
+<p><em>SEI CERT C++ Coding Standard</em> містить наступні групи правил, що відносяться для певних особливостей мови програмування <em>C++</em>:</p>
+<ol>
+<li>
+<p><em>DCL</em> – оголошення та ініціалізація;</p>
+</li>
+<li>
+<p><em>EXP</em> – вирази;</p>
+</li>
+<li>
+<p><em>INT</em> – цілі числа;</p>
+</li>
+<li>
+<p><em>FLP</em> – числа з рухомою крапкою (комою);</p>
+</li>
+<li>
+<p><em>ARR</em> – масиви;</p>
+</li>
+<li>
+<p><em>STR</em> – рядки;</p>
+</li>
+<li>
+<p><em>MEM</em> – управління пам'яттю;</p>
+</li>
+<li>
+<p><em>FIO</em> – введення/виведення;</p>
+</li>
+<li>
+<p><em>ENV</em> – оточення;</p>
+</li>
+<li>
+<p><em>SIG</em> – сигнали;</p>
+</li>
+<li>
+<p><em>ERR</em> – обробка помилок;</p>
+</li>
+<li>
+<p><em>OBJ</em> – об'єктноорієнтоване програмування;</p>
+</li>
+<li>
+<p><em>CON</em> – паралелізм;</p>
+</li>
+<li>
+<p><em>MSC</em> – різне;</p>
+</li>
+<li>
+<p><em>API</em> – інтерфейс програмування застосунків;</p>
+</li></ol>
+<p>Розглянемо приклад вимоги <em>SEI CERT C++ Coding Standard</em> із розділу керування пам'яттю.</p>
+<p><em>MEM53-CPP.</em> Явно створюйте та знищуйте об'єкти при ручному управлінні життєвим циклом об'єктів. Створення динамічно виділених об'єктів у <em>C++</em> відбувається у два етапи. Перший етап відповідає за виділення достатньої кількості пам'яті для зберігання об'єкта, а другий етап  – за ініціалізацію нововиділеного блоку пам'яті залежно від типу об'єкта, що створюється.</p>
+<p>Цей тип помилок є одним із найпоширеніших, коли об'єкт містить поля даних, ресурси під які виділяються за допомогою <code>new()</code>.</p>
+<h2 id="section-4">Оцінка ризиків для <em>MEM53-CPP</em>[<a href="17.html#ref-20">20</a>]</h2>
+<ul>
+<li>
+<p>Правило: <em>MEM53-CPP</em>.</p>
+</li>
+<li>
+<p>Серйозність: Висока.</p>
+</li>
+<li>
+<p>Ймовірність: Ймовірна.</p>
+</li>
+<li>
+<p>Вартість виправлення: Середня.</p>
+</li>
+<li>
+<p>Пріоритет: <em>18</em>.</p>
+</li>
+<li>
+<p>Рівень: <em>L1</em>.</p>
+</li></ul>
+<p>Особливо цікавими для розробників є приклади, які поділяються на два типи: такі, що задовольняють вимоги <em>compliant</em>, та такі, що не задовольняють вимоги <em>noncompliant</em>, що допомагає краще зрозуміти сутність правила.</p>
+<p><em>SEI CERT C Coding Standard</em> містить правила та рекомендації, в іншому він схожий на варіант для <em>C++</em>:</p>
+<ul>
+<li>
+<p><em>правила</em> – це обов'язкові вимоги, яких <em>необхідно</em> дотримуватися для уникнення вразливостей та невизначеної поведінки програми. Вони зазвичай можуть бути автоматично перевірені за допомогою інструментів, і порушення правила призводить до серйозних наслідків для безпеки та стабільності програми;</p>
+</li>
+<li>
+<p><em>рекомендації</em> – це <em>рекомендовані</em> практики, які покращують якість і безпеку коду, але не завжди є обов'язковими. Вони менш суворі, і їх порушення може призвести до погіршення якості коду, але не становить такої критичної загрози, як порушення правил.</p>
+</li></ul>
+<p>Обидва стандарти для мов <em>C</em> і <em>C++</em> є у вільному доступі (версія 2016 року є найновішою).</p>
+<h2 id="section-5">Java</h2>
+<p><em>Java</em> є мовою з керованим середовищем виконання (<em>JVM</em>), що забезпечує підвищений захист у контексті управління пам'яттю, оскільки автоматичне прибирання сміття (<em>garbage collection</em>) запобігає витокам пам'яті. <em>Java</em> є однією з основних мов програмування бізнес-застосунків, тому помилки в програмах на <em>Java</em> можуть мати критичні наслідки для користувачів. Саме тому існує версія стандарту <em>SEI CERT Oracle Coding Standard for Java</em> [<a href="17.html#ref-21">21</a>].</p>
+<p>Оригінальна версія була оприлюднена у 2011 році, а актуальна присутня на сайті <em>SEI CERT</em> [<a href="17.html#ref-22">22</a>]. Його структура близька до структури <em>SEI CERT C Coding Standard</em>. Правила також поділяються на різні категорії, кожна з яких відображає окремий аспект програмування. Ці категорії охоплюють теми від управління ресурсами та пам'яттю до контролю за потоком виконання та безпечної роботи з даними. Правила є обов'язковими для виконання. Їх порушення може призвести до серйозних вразливостей, які зловмисники можуть використати для атаки на програму або систему</p>
+<p><em>Java</em> також має специфічні виклики безпеки, зумовлені її використанням.</p>
+<p>Розглянемо приклад правила із розділу <em>Input Validation and Data Sanitization (IDS)</em><sup id="note-ref-1"><a href="#note-1">1</a></sup>.</p>
+<p><em>IDS00-J. Запобігайте SQL-ін'єкціям</em>. Уразливості <em>SQL</em>-ін'єкцій виникають у програмах, де елементи <em>SQL</em>-запиту надходять із ненадійного джерела. Без належних заходів безпеки ненадійні дані можуть зловмисно змінити запит, що призведе до витоку інформації або модифікації даних. Основними засобами запобігання <em>SQL</em>-ін'єкціям є <em>санітизація</em> (<em>sanitization</em>) і <em>валідація</em> (<em>validation</em>) даних, які зазвичай реалізуються через <em>параметризовані запити</em> (<em>parameterized queries</em>) та <em>збережені процедури</em> (<em>stored procedures</em>).</p>
+<p>Фрагмент прикладу коду із <em>SEI CERT Oracle Coding Standard for Java</em>, який показує, як запобігати <em>SQL</em>-ін'єкціям. Його особливістю є використання методів <code>set*()</code> класу <code>PreparedStatement</code> для забезпечення жорсткої перевірки типів. Це зменшує ризик <em>SQL</em>-ін'єкцій, оскільки введені дані автоматично екрануються. <em>Підготовлені запити</em> (<em>prepared statements</em>) можна використовувати для вставлення даних у базу даних.</p>
+<pre tabindex="0"><code class="language-text">    ...
+    String pwd = hashPassword(password);
+    // Validate username length
+    if (username.length() &gt; 8) {
+            // Handle error
+        }
+    String sqlString =
+    "select * from db_user where username=? and password=?";
+    PreparedStatement stmt = connection.prepareStatement(sqlString);
+    stmt.setString(1, username);
+    stmt.setString(2, pwd);
+    ResultSet rs = stmt.executeQuery();
+    if (!rs.next()) {
+            throw new SecurityException("User name or password incorrect");
+        }
+    ...
+</code></pre>
+<p>Оцінка ризиків для IDS00-J [<a href="17.html#ref-22">22</a>]:</p>
+<ul>
+<li>
+<p><em>правило</em>: IDS00-J;</p>
+</li>
+<li>
+<p><em>серйозність</em>: висока;</p>
+</li>
+<li>
+<p><em>ймовірність</em>: ймовірна;</p>
+</li>
+<li>
+<p><em>вартість виправлення</em>: середня;</p>
+</li>
+<li>
+<p><em>пріоритет</em>: <em>P18</em>;</p>
+</li>
+<li>
+<p><em>рівень</em>: <em>L1</em>.</p>
+</li></ul>
+<h2 id="section-6"><em>Python</em></h2>
+<p>Аналогічно до <em>C</em>, <em>C++</em> та <em>Java</em>, <em>Python</em> та програми на його основі через свою популярність, можуть бути об'єктами атаки.</p>
+<p>Для <em>Python</em> також створено стандарт безпечного програмування [<a href="17.html#ref-25">25</a>], але під егідою <em>Open Source Security Foundation (OpenSSF)</em>, яка продовжила розробку, започатковану за ініціативою компанії <em>Ericsson</em> для покращення безпечного кодування на <em>Python</em>. Структура стандарту безпосередньо базується на <em>CWE Pillar Weakness</em> [<a href="17.html#ref-26">26</a>]. Проєкт перебуває на стадії розробки та наразі містить лише приклади коду.</p>
+<p>Розглянемо приклад<sup id="note-ref-2"><a href="#note-2">2</a></sup>.</p>
+<p><em>CWE-197. <em>Numeric Truncation Error</em> (Помилка числового усічення)</em>. Забезпечуйте передбачувані результати в циклах, використовуючи змінні типу <code>int</code> замість <code>float</code> як лічильники. Арифметика з рухомою комою може представляти лише скінченну підмножину дійсних чисел за стандартом <em>IEEE 754</em>, наприклад, число 0.5̅ може представлятись як <code>0.5555555555555556</code>, що також обговорюється в <em>CWE-1339: <em>Precision Loss or Inaccuracy of Real Number</em> (Недостатня точність або похибка дійсного числа)</em>.</p>
+<p>Ця помилка також актуальна для <em>Java</em> (<em>NUM09-J</em>) та <em>C</em> (<em>FLP30-C</em>).</p>
+<p>Нижче наведено фрагменти коду, що показують правильний та хибний підходи при використанні циклів.</p>
+<pre tabindex="0"><code class="language-text">    """ Non-compliant Code Example """
+    counter = 0.0
+    while counter &lt;= 1.0:
+    if counter == 0.8:
+    print("we reached 0.8")
+    break  # never going to reach this
+    counter += 0.1
+</code></pre>
+<pre tabindex="0"><code class="language-text">    """ Compliant Code Example """
+    counter = 0
+    while counter &lt;= 10:
+    value = counter/10
+    if value == 0.8:
+    print("we reached 0.8")
+    break
+    counter += 1
+</code></pre>
+<h2 id="section-7"><em>JavaScript</em></h2>
+<p><em>JavaScript</em> широко використовується у вебзастосунках, що робить його мішенню для атак, зокрема <em>міжсайтових скриптових атак</em> (<em>cross-site scripting</em>, <em>XSS</em>). <em>XSS</em> виникає, коли зловмисник вставляє шкідливий код у вебсторінку, який виконується у браузері користувача.</p>
+<p>На сьогодні існує стандарт безпечного програмування на <em>JavaScript</em> від <em>Checkmarx</em> [<a href="17.html#ref-27">27</a>]. Стандарт <em>JavaScript Web Application Secure Coding Practices</em> організований у розділи, що охоплюють критичні аспекти безпеки у веброзробці за допомогою <em>JavaScript</em>. До цих розділів входять <em>валідація введених даних</em> (<em>input validation</em>), <em>кодування вихідних даних</em> (<em>output encoding</em>), <em>управління автентифікацією</em> (<em>authentication management</em>), <em>робота з сесіями</em> (<em>session handling</em>) та <em>обробка помилок</em> (<em>error handling</em>). Стандарт пропонує логічний підхід до забезпечення безпеки: починаючи з перевірки вхідних даних і закінчуючи безпечними шаблонами кодування для роботи з чутливою інформацією та зовнішніми системами.</p>
+<p>Одним із ключових акцентів стандарту є <em>валідація введених даних</em>, що передбачає обробку всіх введених даних як ненадійних за замовчуванням. Підкреслюється важливість розділення даних за джерелом – на надійні та ненадійні, а також надаються рекомендації щодо безпечних практик валідації. Цей розділ охоплює захист від таких поширених вразливостей, як <em>SQL</em>-інʼєкції та <em>міжсайтовий скриптинг</em> (<em>XSS</em>), пропонуючи правильні методи валідації та кодування.</p>
+<p>Стандарт описує основні типи вразливостей, які виникають у вебзастосунках:</p>
+<ul>
+<li>
+<p><em>SQL-ін'єкції</em> (<em>SQL injection</em>): ризик виникає через включення ненадійних даних у <em>SQL</em>-запити. Для запобігання цьому рекомендується використовувати <em>параметризовані запити</em> (<em>parameterized queries</em>) та <em>збережені процедури</em> (<em>stored procedures</em>);</p>
+</li>
+<li>
+<p><em>Міжсайтовий скриптинг (XSS)</em> (<em>Cross-Site Scripting</em>): для запобігання <em>XSS</em>-вразливостям слід застосовувати <em>кодування вихідних даних</em> (<em>output encoding</em>), щоб дані безпечно відображалися на сторінках без виконання шкідливих скриптів;</p>
+</li>
+<li>
+<p><em>NoSQL-ін'єкції</em> (<em>NoSQL injection</em>): для захисту <em>NoSQL</em>-баз даних наводяться найкращі практики безпечного формування запитів до бази даних.</p>
+</li></ul>
+<p>Окремий розділ присвячений <em>автентифікації</em> та правильному управлінню сесіями. Наголошується на важливості безпечного зберігання облікових даних і дотримання політики безпечних паролів. Також детально описуються методи управління сесіями, такі як безпечна обробка cookie та завершення сесій для захисту від захоплення сесії.</p>
+<p>У стандарті також розглядаються <em>криптографічні практики</em>, що стосуються використання безпечних алгоритмів та управління ключами для захисту чутливої інформації. Крім того, стандарт наголошує на правильній обробці помилок, а саме, необхідності уникнення виведення системних даних через повідомлення про помилки та застосовання надійних механізмів логування.</p>
+<h2 id="section-8">Порівняння підходів до забезпечення безпечного коду</h2>
+<ul>
+<li>
+<p>мови <em>C</em> і <em>C++</em> надають найбільше можливостей для низькорівневого доступу до пам'яті, але це також робить їх найбільш вразливими до проблем управління пам'яттю (переповнення буфера, витоки пам'яті). Використання сучасних функцій для роботи з пам'яттю та перевірка введених користувачами даних є критично важливими;</p>
+</li>
+<li>
+<p><em>Java</em> менш вразлива до проблем пам'яті завдяки автоматичному керуванню пам'яттю, але вимагає обережної обробки виключень та серіалізації, щоб уникнути витоків інформації та несанкціонованого доступу;</p>
+</li>
+<li>
+<p><em>Python</em> зі своєю динамічною типізацією є зручною, але вимагає додаткової обережності при роботі з бібліотеками для запобігання вразливостей;</p>
+</li>
+<li>
+<p><em>JavaScript</em> особливо вразливий до <em>XSS</em>-атак, тому розробники повинні забезпечити правильне екранування введених користувачами даних і уникати небезпечних конструкцій, що дозволяють виконання неперевіреного коду.</p>
+</li></ul>
+<h2 id="section-9">Контрольні запитання</h2>
+<ol>
+<li>
+<p>Які основні проблеми безпеки виникають при роботі з <em>C</em> і <em>C++</em>?</p>
+</li>
+<li>
+<p>Як <em>Java</em> обробляє пам'ять і які методи безпеки потрібно враховувати?</p>
+</li>
+<li>
+<p>Чому використання <code>eval</code> у <em>Python</em> є небезпечним і як цього уникнути?</p>
+</li>
+<li>
+<p>Що таке <em>XSS</em>-атаки у <em>JavaScript</em> і як їх можна запобігти?</p>
+</li>
+<li>
+<p>Як <em>параметризовані запити</em> (<em>parameterized queries</em>) можуть допомогти уникнути ін'єкцій у <em>SQL</em>-запитах?</p>
+</li>
+<li>
+<p>Як серіалізація в <em>Java</em> може призвести до вразливостей і як цього уникнути?</p>
+</li>
+<li>
+<p>Чому управління пам'яттю є важливим у <em>C</em> і <em>C++</em> і які методи можна використовувати для запобігання витокам пам'яті?</p>
+</li>
+<li>
+<p>Які переваги й недоліки використання автоматичного прибирання сміття (<em>garbage collection</em>) у <em>Java</em>?</p>
+</li>
+<li>
+<p>Як можна забезпечити безпеку під час роботи з введеними користувачами даними в <em>Python</em>?</p>
+</li>
+<li>
+<p>Які методи автентифікації та авторизації можуть використовуватися для захисту хмарних застосунків?</p>
+</li>
+<li>
+<p>Які ризики виникають при використанні небезпечних функцій у <em>JavaScript</em> і як їх можна уникнути?</p>
+</li>
+<li>
+<p>Які уразливості можуть виникнути при використанні сторонніх бібліотек і пакетів у <em>Python</em>, <em>Java</em> або <em>C++</em>?</p>
+</li>
+<li>
+<p>Як працює механізм перевірки типів у <em>TypeScript</em> і як це підвищує безпеку?</p>
+</li>
+<li>
+<p>Чому важливо обмежувати доступ до середовищ виконання (<em>runtime environments</em>) у мовах типу <em>JavaScript</em> або <em>Node.js</em>?</p>
+</li>
+<li>
+<p>Які кращі практики варто застосовувати для зберігання та перевірки паролів у багатомовних програмних системах?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-10">Примітки</h2><ol>
+<li id="note-1"><a href="https://wiki.sei.cmu.edu/confluence/display/java/IDS00-J.+Prevent+SQL+injection">SEI: IDS00-J. Prevent SQL injection</a> <a href="#note-ref-1">↩</a></li>
+<li id="note-2"><a href="https://github.com/ossf/wg-best-practices-os-developers/tree/main/docs/Secure-Coding-Guide-for-Python/CWE-664/CWE-197">OpenSSF: CWE-197: Numeric Truncation Error</a> <a href="#note-ref-2">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Навігація між темами"><a href="06.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Попередня</span><b>Шкідливе програмне забезпечення та соціальна інженерія</b></a><a href="08.html"><span>Наступна<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Віртуалізація та хмарні застосунки</b></a></nav>
+  <div class="attribution">
+  <p>© В. М. Савченко, О. В. Мнушка, НТУ «ХПІ», 2025. ISBN 978-617-05-0553-8.</p>
+  <p>Вебверсія з авторських файлів зі зміненою версткою та навігацією.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89754">Запис у репозитарії ХПІ</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Завдання для самостійної роботи</a><a href="#section-2">Методи безпечного програмування у мовах програмування</a><a href="#section-3">C і C++: управління пам&#x27;яттю та захист від переповнення буфера</a><a href="#section-4">Оцінка ризиків для MEM53-CPP[20]</a><a href="#section-5">Java</a><a href="#section-6">Python</a><a href="#section-7">JavaScript</a><a href="#section-8">Порівняння підходів до забезпечення безпечного коду</a><a href="#section-9">Контрольні запитання</a><a href="#section-10">Примітки</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Угору</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br>Національний технічний університет «Харківський політехнічний інститут»</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Угору"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

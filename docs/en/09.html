@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Issues in Web Application Security | MSPT · NTU KhPI</title>
+<meta name="description" content="General Issues in Web Application Security. Topic 9 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/en/09.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/09.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/09.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/09.html">
+<meta property="og:title" content="General Issues in Web Application Security | MSPT · NTU KhPI"><meta property="og:description" content="General Issues in Web Application Security. Topic 9 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/en/09.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-en.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "General Issues in Web Application Security", "description": "General Issues in Web Application Security. Topic 9 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.", "url": "https://cep-ntu-khpi.github.io/stbp/en/09.html", "inLanguage": "en", "isPartOf": {"@type": "Book", "name": "Modern Technologies of Secure Programming", "url": "https://cep-ntu-khpi.github.io/stbp/en/", "isbn": "978-617-05-0554-5"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/en/" class="brand" aria-label="CEP Department, NTU “KhPI” · Home"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>CEP Department<small>NTU “KhPI”</small></span></a> <a class="crumb" href="index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Guide contents</a>
+ <div class="langs" role="group" aria-label="Language"><a href="../uk/09.html" hreflang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</a><i></i><span aria-current="page" lang="en">EN</span></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-en.pdf" aria-label="Download PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-en-09.svg" aria-label="QR code and link · Open on your phone" title="QR code and link · Open on your phone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Open on your phone</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Contents<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Contents"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Introduction</b></a></li>
+<li><a href="01.html"><span>01</span><b>Introduction to the Course</b></a></li>
+<li><a href="02.html"><span>02</span><b>Overview of Secure Programming Methods</b></a></li>
+<li><a href="03.html"><span>03</span><b>Memory Corruption and Buffer Overflows</b></a></li>
+<li><a href="04.html"><span>04</span><b>Code Injections</b></a></li>
+<li><a href="05.html"><span>05</span><b>Concurrency Issues (Race Conditions)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Malware and Social Engineering</b></a></li>
+<li><a href="07.html"><span>07</span><b>Secure Programming Methods in Programming Languages</b></a></li>
+<li><a href="08.html"><span>08</span><b>Virtualization and Cloud Applications</b></a></li>
+<li><a href="09.html" aria-current="page"><span>09</span><b>General Issues in Web Application Security</b></a></li>
+<li><a href="10.html"><span>10</span><b>Web Application Security: Cookies, Sessions, and Attacks</b></a></li>
+<li><a href="11.html"><span>11</span><b>Mobile Application Security</b></a></li>
+<li><a href="12.html"><span>12</span><b>Secure Software Development Lifecycle (SSDLC)</b></a></li>
+<li><a href="13.html"><span>13</span><b>High-Level Security Programming</b></a></li>
+<li><a href="14.html"><span>14</span><b>Analyzing Software Without Access to Source Code</b></a></li>
+<li><a href="15.html"><span>15</span><b>Software and Video Game Protection Methods</b></a></li>
+<li><a href="16.html"><span>16</span><b>Software Protection Based on HMAC and Digital Signatures</b></a></li>
+<li><a href="17.html"><span>§</span><b>List of References</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="index.html">MSPT</a> / Topic 9 of 16</div>
+  <h1>General Issues in Web Application Security</h1><div class="prose"><p class="workgoal"><em>The objective is</em> to study common web application vulnerabilities and methods for their mitigation, and to gain practical skills in analyzing web security issues.</p>
+<h2 id="section-1">Tasks for Independent Study</h2>
+<ol>
+<li>
+<p><em>Configure HTTPS</em> for a local web server using <em>Let's Encrypt</em>.  
+    For example, use the <em>Certbot</em> utility to automatically obtain and renew a <em>TLS</em> certificate.</p>
+</li>
+<li>
+<p><em>Test a web application for vulnerabilities</em> according to the <em>OWASP Top 10</em>.  
+    Perform testing for common threats such as <em>SQL</em> Injection (<em>SQLi</em>), Cross-Site Scripting (<em>XSS</em>), Cross-Site Request Forgery (<em>CSRF</em>), etc. Prepare a report with identified issues and mitigation recommendations.</p>
+</li>
+<li>
+<p><em>Implement CORS (Cross-Origin Resource Sharing) policies</em> for your <em>API</em>.  
+    Configure appropriate headers, including <em>Access-Control-Allow-Origin</em>, <em>Access-Control-Allow-Methods</em>, <em>Access-Control-Allow-Headers</em>, etc.</p>
+</li>
+<li>
+<p><em>Analyze the security headers</em> of a website.  
+    Check for the presence and correctness of headers such as <em>Content-Security-Policy</em>, <em>X-Frame-Options</em>, <em>X-Content-Type-Options</em>, and others. Suggest improvements based on current security best practices.</p>
+</li>
+<li>
+<p><em>Write a database backup script</em> for a web application.  
+    Automate the backup process using a <em>Bash</em> or <em>Python</em> script or a suitable tool. Ensure daily backups with integrity checks and recovery capability.</p>
+</li></ol>
+<h3>Brief Theoretical Background</h3>
+<ol>
+<li>
+<p>Web development platforms and their security features.</p>
+</li>
+<li>
+<p>The <em>HTTP</em> protocol and its secure use.</p>
+</li>
+<li>
+<p>Forms and protection against attacks.</p>
+</li>
+<li>
+<p>Client-side and server-side threats.</p>
+</li>
+<li>
+<p>Methods for preventing security risks.</p>
+</li></ol>
+<h2 id="section-2">Web Development Platforms and Methods for Securing Them</h2>
+<p>Web development involves using platforms and frameworks such as <em>Django</em> (<em>Python</em>), <em>Spring</em> (<em>Java</em>), <em>Express</em> (<em>Node.js</em>), and <em>Laravel</em> (<em>PHP</em>). Regardless of the platform chosen, the key elements of security include user authentication, data encryption, and protection against common attacks such as <em>SQL injections</em> and <em>XSS</em>. Most modern frameworks have built-in security features, such as automatic <em>CSRF</em> protection and support for parameterized <em>SQL</em> queries to prevent injections.</p>
+<p>The main sources of information on security threats are <em>OWASP Top 10</em> (Table <a href="02.html#tab-2-1">2.1</a>), <em>MITRE Common Weakness Enumeration (CWE)</em> [<a href="17.html#ref-29">29</a>], <em>MITRE CVE Program</em> [<a href="17.html#ref-30">30</a>], etc. Web applications are constantly under attack, as evidenced by the data in Table <a href="09.html#tab-9-1">9.1</a>, which lists some selected vulnerabilities.</p>
+<div aria-label="Table 9.1. Web Framework Vulnerabilities" class="wide" role="region" tabindex="0"><table id="tab-9-1"><caption>Table 9.1. Web Framework Vulnerabilities</caption><thead><tr><th>CVE</th><th>Framework</th><th>Description</th></tr></thead><tbody><tr><td><em>CVE-2023-37979</em></td><td><em>Ninja Forms (WordPress)</em></td><td>Cross-Site Scripting (<em>XSS</em>) vulnerability in the <em>Ninja Forms</em> plugin (≤ 3.6.26), allowing JavaScript injection in the frontend, potentially compromising the site.</td></tr><tr><td><em>CVE-2023-28708</em></td><td><em>Apache Tomcat</em></td><td>Session cookies may be exposed over insecure connections if the <code>secure</code> flag is not set while using the <code>X-Forwarded-Proto</code> header.</td></tr><tr><td><em>CVE-2023-29450</em></td><td><em>Zabbix</em></td><td><em>Zabbix</em> (≤ 6.4.1) allows unauthorized access to confidential information by processing JavaScript before authentication.</td></tr><tr><td><em>CVE-2022-47148</em></td><td><em>WooCommerce (WordPress)</em></td><td><em>CSRF</em> vulnerability in the <em>WooCommerce PDF Invoices &amp; Packing Slips</em> plugin (≤ 3.2.6), allowing unauthorized modification of user data.</td></tr><tr><td><em>CVE-2023-3247</em></td><td><em>PHP</em></td><td><em>SOAP Digest Authentication</em> in <em>PHP</em> (≤ 8.1.20) may leak uninitialized memory between the client and the server.</td></tr><tr><td><em>CVE-2023-3824</em></td><td><em>PHP</em></td><td>Buffer overflow when parsing <em>PHAR</em> files, which may lead to memory corruption or arbitrary code execution.</td></tr><tr><td><em>CVE-2022-41040</em></td><td><em>Microsoft Exchange</em></td><td><em>SSRF</em> vulnerability in <em>Microsoft Exchange</em> that can be chained to achieve remote <em>PowerShell</em> execution.</td></tr><tr><td><em>CVE-2022-41082</em></td><td><em>Microsoft Exchange</em></td><td><em>RCE</em> vulnerability in <em>Microsoft Exchange</em>, exploiting <em>ProxyNotShell</em> to execute <em>PowerShell</em> commands remotely.</td></tr><tr><td><em>CVE-2023-3823</em></td><td><em>PHP</em></td><td>Improper global state handling in <em>libxml</em> can cause leakage of configuration data across <em>PHP</em> modules in the same process.</td></tr></tbody></table></div>
+<p>The development process must account for known security issues and adhere to secure development and deployment practices throughout the entire software lifecycle, such as by following the <em>Secure Development Lifecycle (SDLC)</em>.</p>
+<p>Ensuring the security of web applications requires the use of tools to detect and eliminate vulnerabilities. <em>Static Application Security Testing (SAST)</em> tools analyze the source code to identify issues during development. Dynamic tools (<em>DAST</em>), such as <em>OWASP ZAP</em>, simulate real-world attacks to test applications in real-time. <em>Web Application Firewalls (WAF)</em>, such as <em>Cloudflare WAF</em>, provide protection against network threats, while tools for managing <em>SSL/TLS</em> certificates simplify traffic encryption, ensuring confidentiality.</p>
+<p>It is essential to regularly update software, including third-party libraries. Updates contain patches to fix known vulnerabilities.</p>
+<p>Using strong passwords and two-factor authentication is important for account protection. Server security should include firewalls, intrusion detection systems (<em>IDS</em>), and <em>Web Application Firewalls (WAF)</em>.</p>
+<p>To maintain security relevance, one should constantly monitor for new cyber threats and vulnerabilities using appropriate resources and tools.</p>
+<h2 id="section-3">The HTTP Protocol and Its Secure Use</h2>
+<p><em>HTTP</em> (Hypertext Transfer Protocol) is the basic protocol for data transmission in web applications. However, it does not provide data encryption. Using <em>HTTPS</em> (<em>HTTP Secure</em>) with <em>SSL/TLS</em> encryption is mandatory to protect sensitive information during transmission, preventing <em>Man-in-the-Middle</em> attacks.</p>
+<h2 id="section-4">HTTP GET and POST in Terms of Security</h2>
+<p><em>HTTP GET</em> and <em>POST</em> requests have important security differences. The <em>GET</em> request transmits data via the URL, making it insecure for sensitive information since the URL can be stored in the browser history or transmitted in referrers. <em>GET</em> requests also have limitations on the amount of data that can be sent. For example:</p>
+<pre tabindex="0"><code class="language-text">    GET /search?q=keyword HTTP/1.1
+</code></pre>
+<p>The <em>POST</em> request uses the request body to transmit data, making it more suitable for sensitive data such as passwords or user information, as the data does not appear in the URL. Here is an example of a POST request:</p>
+<pre tabindex="0"><code class="language-text">    POST /login HTTP/1.1
+    Host: example.com
+    Content-Type: application/x-www-form-urlencoded
+
+    username=user&amp;password=pass
+</code></pre>
+<p>Security issues with <em>GET</em>:</p>
+<ul>
+<li>
+<p>Data is transmitted via the URL and may be stored in the browser history.</p>
+</li>
+<li>
+<p>Data may be accessible through referrers or server logs.</p>
+</li>
+<li>
+<p>There are limitations on the size of the transmitted data.</p>
+</li></ul>
+<p>Security issues with <em>POST</em>:</p>
+<ul>
+<li>
+<p>Although data is not stored in the <em>URL</em>, it can still be intercepted if HTTPS is not used.</p>
+</li>
+<li>
+<p>CSRF attacks are possible, so CSRF tokens should be used for protection.</p>
+</li></ul>
+<p>It should be noted that using <em>HTTPS</em> for request encryption is mandatory for both methods. It is also important to implement input validation and <em>CSRF</em> protection.</p>
+<h3>Configuring HTTPS in Apache</h3>
+<pre tabindex="0"><code class="language-text">    &lt;VirtualHost *:443&gt;
+    ServerName example.com
+    SSLEngine on
+    SSLCertificateFile /etc/ssl/certs/example.com.crt
+    SSLCertificateKeyFile /etc/ssl/private/example.com.key
+    &lt;/VirtualHost&gt;
+</code></pre>
+<p><em>Base64 encoding</em> is widely used in web development and cybersecurity to convert binary data into a text format. This enables the safe transmission of data over text-based protocols such as <em>HTTP</em>. <em>Base64</em> is often used to encode images, files, and other binary information in formats like <em>JSON</em>, <em>HTML</em>, and emails to prevent data corruption during transmission.</p>
+<h3>Non-Latin Characters in URLs and Phishing</h3>
+<p>Encoding non-Latin characters in URLs using <em>UTF-8</em> and percent-encoding (for example, encoding the Cyrillic letter ``к'' as <code>%D0%BA</code>) allows the transmission of characters through systems that do not support them directly. However, this can also be exploited for phishing attacks. Attackers can create URLs with non-Latin characters that look similar to legitimate sites (e.g., using the Cyrillic letter ``а'' instead of the Latin letter ``a'') to deceive users and lure them to malicious resources. To protect against this, users should inspect URLs before clicking and use antivirus software.</p>
+<h2 id="section-5">Forms and Their Protection Against Attacks</h2>
+<p>Forms are a key element of user interaction with web applications, making their protection critical. The main threats are <em>SQL injection</em>, <em>XSS</em>, and <em>CSRF</em>. To ensure security, it is necessary to:</p>
+<ul>
+<li>
+<p>Validate all input data.</p>
+</li>
+<li>
+<p>Protect against <em>CSRF</em> using tokens.</p>
+</li>
+<li>
+<p>Escape input data to prevent <em>XSS</em>.</p>
+</li></ul>
+<h3>Protection Example in Django</h3>
+<p><em>Django</em> provides automatic <em>CSRF</em> protection through built-in mechanisms:</p>
+<pre tabindex="0"><code class="language-text">    from django.views.decorators.csrf import csrf_protect
+
+    @csrf_protect
+    def my_view(request):
+    return HttpResponse('Protected page')
+</code></pre>
+<h3>XSS Protection Example in PHP</h3>
+<pre tabindex="0"><code class="language-php">    &lt;?php
+    function escape($input) {
+                return htmlspecialchars($input, ENT_QUOTES, 'UTF-8');
+            }
+        ?&gt;
+        &lt;form method="post" action="submit.php"&gt;
+        &lt;input type="text" name="username" value="&lt;?php echo escape($_POST['username']); ?&gt;"&gt;
+    &lt;input type="submit" value="Submit"&gt;
+    &lt;/form&gt;
+</code></pre>
+<h2 id="section-6">Threats on the Client and Server Sides</h2>
+<p>The main threats on the client side are <em>XSS</em>, phishing, and untrusted scripts. To protect against these, use <em>Content Security Policies (CSP)</em> and avoid dynamically generating <em>HTML</em> without proper validation.</p>
+<p>The main threats on the server side include <em>SQL injection</em>, file attacks, and exploitation of database vulnerabilities. Parameterized queries and access control restrictions help protect servers.</p>
+<h3>Example of a Parameterized SQL Query in PHP</h3>
+<pre tabindex="0"><code class="language-php">    $stmt = $pdo-&gt;prepare('SELECT * FROM users WHERE username = :username');
+    $stmt-&gt;execute(['username' =&gt; $username]);
+</code></pre>
+<h2 id="section-7">Methods for Avoiding Threats</h2>
+<p>To avoid common threats on both the client and server sides, the following methods should be used:</p>
+<ul>
+<li>
+<p>Use <em>HTTPS</em> to encrypt transmitted data.</p>
+</li>
+<li>
+<p>Protect against <em>CSRF</em> using tokens.</p>
+</li>
+<li>
+<p>Use parameterized <em>SQL</em> queries to prevent <em>SQL injection</em>.</p>
+</li>
+<li>
+<p>Regularly update frameworks and libraries to eliminate vulnerabilities.</p>
+</li>
+<li>
+<p>Use password hashing (e.g., <em>bcrypt</em>, <em>Argon2</em>) and multi-factor authentication.</p>
+</li></ul>
+<h2 id="section-8">Review Questions</h2>
+<ol>
+<li>
+<p>What are the main security threats on web platforms like <em>Django</em> or <em>Spring</em>?</p>
+</li>
+<li>
+<p>How does <em>HTTPS</em> ensure data security in web applications?</p>
+</li>
+<li>
+<p>What are <em>CSRF</em> tokens, and how do they help protect web forms?</p>
+</li>
+<li>
+<p>How do <em>XSS</em> attacks work, and what client-side protection methods can be used?</p>
+</li>
+<li>
+<p>What methods can be applied to secure server databases from <em>SQL injection</em>?</p>
+</li>
+<li>
+<p>How can web forms be protected from malicious user inputs?</p>
+</li>
+<li>
+<p>What server security measures should be implemented to prevent unauthorized access?</p>
+</li>
+<li>
+<p>What authentication methods can help increase web application security?</p>
+</li>
+<li>
+<p>How does regular framework updating help ensure web application security?</p>
+</li>
+<li>
+<p>How does multi-factor authentication help prevent unauthorized access to web applications?</p>
+</li></ol></div></article>
+  <nav class="step" aria-label="Topic navigation"><a href="08.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span><b>Virtualization and Cloud Applications</b></a><a href="10.html"><span>Next<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Web Application Security: Cookies, Sessions, and Attacks</b></a></nav>
+  <div class="attribution">
+  <p>© V. M. Savchenko, O. V. Mnushka, NTU “KhPI”, 2025. ISBN 978-617-05-0554-5.</p>
+  <p>Web edition prepared from the authors’ files with adapted layout and navigation.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89755">KhPI repository record</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>On this page</p><a href="#section-1">Tasks for Independent Study</a><a href="#section-2">Web Development Platforms and Methods for Securing Them</a><a href="#section-3">The HTTP Protocol and Its Secure Use</a><a href="#section-4">HTTP GET and POST in Terms of Security</a><a href="#section-5">Forms and Their Protection Against Attacks</a><a href="#section-6">Threats on the Client and Server Sides</a><a href="#section-7">Methods for Avoiding Threats</a><a href="#section-8">Review Questions</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Back to top</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Department of Computer Engineering and Programming</strong><br>National Technical University “Kharkiv Polytechnic Institute”</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Department website <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

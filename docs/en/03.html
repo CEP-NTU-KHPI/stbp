@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Corruption and Buffer Overflows | MSPT · NTU KhPI</title>
+<meta name="description" content="Memory Corruption and Buffer Overflows. Topic 3 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/en/03.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/03.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/03.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/03.html">
+<meta property="og:title" content="Memory Corruption and Buffer Overflows | MSPT · NTU KhPI"><meta property="og:description" content="Memory Corruption and Buffer Overflows. Topic 3 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/en/03.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-en.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Memory Corruption and Buffer Overflows", "description": "Memory Corruption and Buffer Overflows. Topic 3 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.", "url": "https://cep-ntu-khpi.github.io/stbp/en/03.html", "inLanguage": "en", "isPartOf": {"@type": "Book", "name": "Modern Technologies of Secure Programming", "url": "https://cep-ntu-khpi.github.io/stbp/en/", "isbn": "978-617-05-0554-5"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/en/" class="brand" aria-label="CEP Department, NTU “KhPI” · Home"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>CEP Department<small>NTU “KhPI”</small></span></a> <a class="crumb" href="index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Guide contents</a>
+ <div class="langs" role="group" aria-label="Language"><a href="../uk/03.html" hreflang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</a><i></i><span aria-current="page" lang="en">EN</span></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-en.pdf" aria-label="Download PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-en-03.svg" aria-label="QR code and link · Open on your phone" title="QR code and link · Open on your phone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Open on your phone</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Contents<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Contents"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Introduction</b></a></li>
+<li><a href="01.html"><span>01</span><b>Introduction to the Course</b></a></li>
+<li><a href="02.html"><span>02</span><b>Overview of Secure Programming Methods</b></a></li>
+<li><a href="03.html" aria-current="page"><span>03</span><b>Memory Corruption and Buffer Overflows</b></a></li>
+<li><a href="04.html"><span>04</span><b>Code Injections</b></a></li>
+<li><a href="05.html"><span>05</span><b>Concurrency Issues (Race Conditions)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Malware and Social Engineering</b></a></li>
+<li><a href="07.html"><span>07</span><b>Secure Programming Methods in Programming Languages</b></a></li>
+<li><a href="08.html"><span>08</span><b>Virtualization and Cloud Applications</b></a></li>
+<li><a href="09.html"><span>09</span><b>General Issues in Web Application Security</b></a></li>
+<li><a href="10.html"><span>10</span><b>Web Application Security: Cookies, Sessions, and Attacks</b></a></li>
+<li><a href="11.html"><span>11</span><b>Mobile Application Security</b></a></li>
+<li><a href="12.html"><span>12</span><b>Secure Software Development Lifecycle (SSDLC)</b></a></li>
+<li><a href="13.html"><span>13</span><b>High-Level Security Programming</b></a></li>
+<li><a href="14.html"><span>14</span><b>Analyzing Software Without Access to Source Code</b></a></li>
+<li><a href="15.html"><span>15</span><b>Software and Video Game Protection Methods</b></a></li>
+<li><a href="16.html"><span>16</span><b>Software Protection Based on HMAC and Digital Signatures</b></a></li>
+<li><a href="17.html"><span>§</span><b>List of References</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="index.html">MSPT</a> / Topic 3 of 16</div>
+  <h1>Memory Corruption and Buffer Overflows</h1><div class="prose"><p class="workgoal"><em>The objective is</em> to study vulnerabilities related to buffer overflows and memory management errors, and to gain practical skills in analyzing software code for security flaws.</p>
+<h2 id="section-1">Tasks for Independent Study</h2>
+<ol>
+<li>
+<p><em>Find an example of buffer overflow code</em> (in <em>C</em> and <em>C++</em>) and fix it, explaining where the error was and how to prevent it.</p>
+</li>
+<li>
+<p><em>Write a program in C and C++</em> that demonstrates array bounds checking (use index validation when accessing array elements).</p>
+</li>
+<li>
+<p><em>Test your code using Valgrind</em> to detect <em>memory leaks</em> and <em>buffer overflows</em>.</p>
+</li>
+<li>
+<p><em>Explore how ASLR (Address Space Layout Randomization)</em> helps prevent buffer overflow exploitation (explain the mechanism and its advantages).</p>
+</li>
+<li>
+<p><em>Create a presentation on the most common memory management errors</em> and provide recommendations on how to avoid them.</p>
+</li></ol>
+<h3>Brief Theoretical Background</h3>
+<ol>
+<li>
+<p>Memory corruption.</p>
+</li>
+<li>
+<p>Buffer, stack, and heap overflows.</p>
+</li>
+<li>
+<p>Static and dynamic analysis methods.</p>
+</li></ol>
+<h2 id="section-2">Memory Corruption</h2>
+<p>Memory corruption is one of the most severe security vulnerabilities caused by improper memory management in software. Such vulnerabilities can lead to unpredictable program crashes or allow attackers to execute attacks, including arbitrary code execution or privilege escalation. Memory corruption commonly occurs due to access to memory that was either not correctly allocated or already freed. This leads to typical vulnerabilities such as <em>buffer overflow</em>, <em>stack overflow</em>, and <em>heap overflow</em>.</p>
+<p>These vulnerabilities can be exploited due to flaws in programming libraries or runtime libraries of operating systems, such as <em>libc</em> or <em>libc++</em>. For example, classic buffer overflow attacks allow attackers to overwrite memory data, which can result in the execution of malicious code at the operating system level. Attacks like <em>Return-Oriented Programming (ROP)</em> or <em>Jump-Oriented Programming (JOP)</em> manipulate the sequence of program instructions to carry out malicious actions, potentially giving full control over the system.</p>
+<p>Memory corruption attacks are among the most dangerous because they allow attackers to manipulate critical data or alter the program's execution flow. This makes the system vulnerable to exploits that can be used for executing privileged code or leaking confidential data. Many modern security systems, such as <em>Data Execution Prevention (DEP)</em> and <em>Address Space Layout Randomization (ASLR)</em>, were developed to prevent such attacks. However, bypassing these protections is possible in the case of complex exploits that combine multiple vulnerabilities.</p>
+<h2 id="section-3">Buffer, Stack, and Heap Overflow</h2>
+<p>When a function is called, the stack is used to store additional arguments that do not fit into the allocated registers (Fig. <a href="03.html#fig-3-1">3.1</a><sup id="note-ref-1"><a href="#note-1">1</a></sup>). The stack also always stores the <code>return address</code>, which allows the function to return to the point of the call after it completes. The stack is aligned to 16 bytes to ensure the correctness of function calls and data access.</p>
+<figure id="fig-3-1"><img alt="x86_64 Stack (Linux)" src="../media/en-x64_frame_nonleaf.png"/><figcaption>Figure 3.1. <em>x86_64 Stack</em> (<em>Linux</em>)</figcaption></figure>
+<p><em>Calling convention</em> defines how function arguments are passed and how functions return values at a low level in programming. In <em>Windows x64</em> (Microsoft <em>ABI</em>), the first 4 arguments are passed via the registers <code>RCX</code>, <code>RDX</code>, <code>R8</code>, <code>R9</code>, and the rest are passed via the stack. Additionally, 32 bytes of “shadow space” are allocated on the stack to store these registers, even if they are not used. Return values are passed via <code>RAX</code> for integers and <code>XMM0</code> for floating-point numbers. The stack is aligned to 16 bytes before a function call.</p>
+<h3>Windows x64 (Microsoft ABI)</h3>
+<ol>
+<li>
+<p>The first 4 integer or pointer arguments are passed via <code>RCX</code>, <code>RDX</code>, <code>R8</code>, <code>R9</code>;</p>
+</li>
+<li>
+<p>Arguments after the 4th are passed via the stack;</p>
+</li>
+<li>
+<p>32 bytes of “shadow space” are allocated on the stack for the first 4 arguments, even if they are not used;</p>
+</li>
+<li>
+<p>Return values: <code>RAX</code> for integers and <code>XMM0</code> for floating-point values;</p>
+</li>
+<li>
+<p>The stack is aligned to 16 bytes before a function call.</p>
+</li></ol>
+<h3>Linux x64 (System V ABI)</h3>
+<ol>
+<li>
+<p>The first 6 integer or pointer arguments are passed via <code>RDI</code>, <code>RSI</code>, <code>RDX</code>, <code>RCX</code>, <code>R8</code>, <code>R9</code>.</p>
+</li>
+<li>
+<p>Arguments after the 6th are passed via the stack.</p>
+</li>
+<li>
+<p>No “shadow space”.</p>
+</li>
+<li>
+<p>Return values: <code>RAX</code> for integers and <code>XMM0</code> for floating-point values.</p>
+</li>
+<li>
+<p>The stack is also aligned to 16 bytes.</p>
+</li>
+<li>
+<p>In Linux, a <em>128-bit red zone</em> is used below <code>RSP</code>, which can be utilized for temporary variables without modifying <code>RSP</code>. It is not used during function calls.</p>
+</li></ol>
+<p><em>Stack overflow</em> is a common type of vulnerability related to improper memory management, but it is not directly caused by <em>buffer overflow</em>. <em>Stack overflow</em> occurs when the amount of data or the number of functions stored in the stack exceeds its size, which can lead to logic execution errors or security attacks, particularly by overwriting return pointers (<em>return pointers</em>). This can allow attackers to gain control over the program's execution flow.</p>
+<p><em>Buffer overflow</em> is a vulnerability where data written to a buffer exceeds its size, causing an overwrite of memory outside the allocated space (Fig. <a href="03.html#fig-3-2">3.2</a><sup id="note-ref-2"><a href="#note-2">2</a></sup>). This can lead to changes in critical program structures such as variables, pointers, or return addresses, which can be exploited for attacks such as <em>arbitrary code execution</em>. Such vulnerabilities typically pose significant security threats, including <em>stack smashing</em> or <em>heap corruption</em> attacks.</p>
+<figure id="fig-3-2"><img alt="Stack Overflow" src="../media/en-stack-overflow.jpg"/><figcaption>Figure 3.2. Stack Overflow</figcaption></figure>
+<p><em>Heap overflow</em> occurs in programming languages like <em>C</em> and <em>C++</em>, which allow direct memory access. The heap is used for dynamic memory allocation during program execution, and improper memory management (e.g., failure to correctly allocate and free dynamic memory) can lead to vulnerabilities such as <em>use of uninitialized pointers</em> or <em>double free</em> (releasing memory more than once).</p>
+<p><em>Common types of attacks</em>:</p>
+<ul>
+<li>
+<p><em>Stack smashing</em>  –  a method where an attacker alters the stack content via buffer overflow, potentially leading to the execution of malicious code.</p>
+</li>
+<li>
+<p><em>Heap corruption</em>  –  the corruption of data integrity in the heap, typically due to improper dynamic memory management.</p>
+</li>
+<li>
+<p><em>ASLR</em> (Address Space Layout Randomization) and <em>Stack Canaries</em> are protection mechanisms that reduce the risk of successful stack and buffer overflow exploits.</p>
+</li></ul>
+<h3>Stack Overflow Example</h3>
+<p>Consider a simple <em>C function</em> example that causes a stack overflow because all local variables and return addresses are typically stored in the stack during function execution:</p>
+<pre tabindex="0"><code class="language-c">    void vulnerable_function() {
+            char buffer[10]; // C-string
+            gets(buffer);    // unsafe function
+        }
+</code></pre>
+<p>If the user inputs more than 10 characters, this will cause a buffer overflow, potentially allowing an attacker to overwrite the return pointer and execute malicious code.</p>
+<h3>Heap Overflow Example</h3>
+<p>In the case of heap overflow, an attacker can exploit improper dynamic memory allocation to alter critical data in the program. For example:</p>
+<pre tabindex="0"><code class="language-c">    void vulnerable_heap() {
+            char *buffer1 = (char *)malloc(10);
+            char *buffer2 = (char *)malloc(10);
+            strcpy(buffer1, "123456789012345");  // buffer1 overflow
+            free(buffer1);
+        }
+</code></pre>
+<p>Here, the <code>strcpy()</code> function writes more data into <code>buffer1</code> than was allocated, potentially corrupting other variables or pointers in the heap.</p>
+<p>Note that the <em>C</em> and <em>C++</em> language standards do not ignore the issue of buffer overflow. Some unsafe functions, such as <code>gets</code>, were removed in the <em>C11 standard</em> due to their inherent dangers. Other functions have “safe” variants with buffer size control. For example, instead of <code>strcpy</code>, it is recommended to use <code>strncpy</code>, and instead of <code>sprintf</code>, <code>snprintf</code>, which allow specifying the maximum buffer size and prevent memory overwrites beyond the buffer's boundaries (Table <a href="03.html#tab-3-1">3.1</a><sup id="note-ref-3"><a href="#note-3">3</a></sup>).</p>
+<p>Additionally, some functions have been marked as <em>deprecated</em>. For instance, in the <em>C++ standard</em>, <code>gets</code> was also marked as deprecated and removed due to the inability to control the input size. Functions like <code>strcat</code> can also be unsafe, and it is recommended to use their “safe” variants (<code>strncat</code>) to prevent buffer overflow.</p>
+<p>The <em>C11</em> and <em>C++11</em> standards significantly improved memory management security by introducing new safe functions and removing old, unsafe approaches to string handling.</p>
+<div aria-label="Table 3.1. Unsafe functions and their safe counterparts inCandC++" class="wide" role="region" tabindex="0"><table id="tab-3-1"><caption>Table 3.1. Unsafe functions and their safe counterparts in<em>C</em> and <em>C++</em></caption><thead><tr><th>Unsafe function</th><th>ANSI C and C++</th><th>Microsoft VS C and C++</th></tr></thead><tbody><tr><td><code>strcpy</code></td><td><code>strncpy</code></td><td><code>strcpy_s</code>, <code>strlcpy</code></td></tr><tr><td><code>strcat</code></td><td><code>strncat</code></td><td><code>strcat_s</code>, <code>strlcat</code></td></tr><tr><td><code>sprintf</code></td><td><code>snprintf</code></td><td>--</td></tr><tr><td><code>vsprintf</code></td><td><code>vsnprintf</code></td><td>--</td></tr><tr><td><code>gets</code></td><td><code>fgets</code></td><td><code>gets_s</code></td></tr><tr><td><code>makepath</code></td><td>--</td><td><code>_makepath_s</code></td></tr><tr><td><code>_splitpath</code></td><td>--</td><td><code>_splitpath_s</code></td></tr><tr><td><code>scanf</code></td><td>--</td><td><code>sscanf_s</code></td></tr><tr><td><code>sscanf</code></td><td>--</td><td><code>sscanf_s</code></td></tr><tr><td><code>snscanf</code></td><td>--</td><td><code>_snscanf_s</code></td></tr><tr><td><code>strlen</code></td><td>--</td><td><code>strnlen_s</code></td></tr></tbody></table></div>
+<h2 id="section-4">Static and Dynamic Analysis Methods</h2>
+<p>To detect and prevent memory corruption and overflows, both static and dynamic analysis methods are used. <em>Static analysis</em> involves inspecting the program's source code without executing it. Static analysis tools can identify potential issues such as unsafe memory management or the use of unchecked data. This allows errors to be corrected before they lead to vulnerabilities in real-world environments.</p>
+<p><em>Dynamic analysis</em>, unlike static analysis, is performed while the program is running. This method helps to identify issues in real-time, such as improper memory deallocation or the use of corrupted pointers. Tools like <em>Valgrind</em> or <em>AddressSanitizer</em> are widely used to detect memory corruption issues during software testing. Combining static and dynamic analysis is an effective approach to creating secure programs.</p>
+<h2 id="section-5">Review Questions</h2>
+<ol>
+<li>
+<p>What is <em>memory corruption</em>, and what are its primary causes?</p>
+</li>
+<li>
+<p>How can <em>memory corruption</em> be exploited by attackers to compromise software?</p>
+</li>
+<li>
+<p>What is the difference between <em>stack overflow</em> and <em>heap overflow</em>?</p>
+</li>
+<li>
+<p>How can <em>buffer overflow</em> lead to security breaches in a program?</p>
+</li>
+<li>
+<p>What safe <em>memory management</em> practices can prevent <em>memory corruption</em>?</p>
+</li>
+<li>
+<p>What is <em>static analysis</em>, and how does it help in identifying software vulnerabilities?</p>
+</li>
+<li>
+<p>What tools are used for <em>static code analysis</em>?</p>
+</li>
+<li>
+<p>What is <em>dynamic analysis</em>, and in what scenarios is it effective?</p>
+</li>
+<li>
+<p>What <em>dynamic analysis</em> tools help detect <em>memory management</em> issues?</p>
+</li>
+<li>
+<p>How does combining <em>static</em> and <em>dynamic analysis</em> enhance software security?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-6">Notes</h2><ol>
+<li id="note-1"><a href="https://eli.thegreenplace.net/2011/09/06/stack-frame-layout-on-x86-64">Eli Bendersky. Stack frame layout on x86-64</a> <a href="#note-ref-1">↩</a></li>
+<li id="note-2"><a href="https://www.wallarm.com/what/buffer-overflow-attack-definition-types-use-by-hackers-part-1">Wallarm: What is a Buffer Overflow Attack?</a> <a href="#note-ref-2">↩</a></li>
+<li id="note-3">List depends on standard and compiler version <a href="#note-ref-3">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Topic navigation"><a href="02.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span><b>Overview of Secure Programming Methods</b></a><a href="04.html"><span>Next<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Code Injections</b></a></nav>
+  <div class="attribution">
+  <p>© V. M. Savchenko, O. V. Mnushka, NTU “KhPI”, 2025. ISBN 978-617-05-0554-5.</p>
+  <p>Web edition prepared from the authors’ files with adapted layout and navigation.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89755">KhPI repository record</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>On this page</p><a href="#section-1">Tasks for Independent Study</a><a href="#section-2">Memory Corruption</a><a href="#section-3">Buffer, Stack, and Heap Overflow</a><a href="#section-4">Static and Dynamic Analysis Methods</a><a href="#section-5">Review Questions</a><a href="#section-6">Notes</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Back to top</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Department of Computer Engineering and Programming</strong><br>National Technical University “Kharkiv Polytechnic Institute”</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Department website <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

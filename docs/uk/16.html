@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Захист програмного забезпечення на основі HMAC та електронного цифрового підпису | СТБП · НТУ «ХПІ»</title>
+<meta name="description" content="Захист програмного забезпечення на основі HMAC та електронного цифрового підпису. Тема 16 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/uk/16.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/16.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/16.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/16.html">
+<meta property="og:title" content="Захист програмного забезпечення на основі HMAC та електронного цифрового підпису | СТБП · НТУ «ХПІ»"><meta property="og:description" content="Захист програмного забезпечення на основі HMAC та електронного цифрового підпису. Тема 16 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/uk/16.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-uk.png"><meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Захист програмного забезпечення на основі HMAC та електронного цифрового підпису", "description": "Захист програмного забезпечення на основі HMAC та електронного цифрового підпису. Тема 16 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».", "url": "https://cep-ntu-khpi.github.io/stbp/uk/16.html", "inLanguage": "uk", "isPartOf": {"@type": "Book", "name": "Сучасні технології безпечного програмування", "url": "https://cep-ntu-khpi.github.io/stbp/", "isbn": "978-617-05-0553-8"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/" class="brand" aria-label="Кафедра КІП НТУ «ХПІ» · На головну"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Зміст посібника</a>
+ <div class="langs" role="group" aria-label="Мова"><span aria-current="page" lang="uk">УКР</span><i></i><a href="../en/16.html" hreflang="en" lang="en" title="English" aria-label="English">EN</a></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-uk.pdf" aria-label="Завантажити PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-uk-16.svg" aria-label="QR-код і посилання · Відкрити на телефоні" title="QR-код і посилання · Відкрити на телефоні"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Відкрити на телефоні</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Зміст посібника<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Передмова</b></a></li>
+<li><a href="01.html"><span>01</span><b>Вступ до курсу</b></a></li>
+<li><a href="02.html"><span>02</span><b>Огляд методів безпечного програмування</b></a></li>
+<li><a href="03.html"><span>03</span><b>Пошкодження пам&#x27;яті та переповнення</b></a></li>
+<li><a href="04.html"><span>04</span><b>Ін&#x27;єкції коду</b></a></li>
+<li><a href="05.html"><span>05</span><b>Проблема конкурентності (перегонів)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Шкідливе програмне забезпечення та соціальна інженерія</b></a></li>
+<li><a href="07.html"><span>07</span><b>Методи безпечного програмування у мовах програмування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Віртуалізація та хмарні застосунки</b></a></li>
+<li><a href="09.html"><span>09</span><b>Загальні питання безпеки вебзастосунків</b></a></li>
+<li><a href="10.html"><span>10</span><b>Безпека вебзастосунків – cookies, сесії та атаки</b></a></li>
+<li><a href="11.html"><span>11</span><b>Безпека програмного забезпечення мобільних пристроїв</b></a></li>
+<li><a href="12.html"><span>12</span><b>Життєвий цикл безпечної розробки програмного забезпечення</b></a></li>
+<li><a href="13.html"><span>13</span><b>Програмування безпеки на високому рівні</b></a></li>
+<li><a href="14.html"><span>14</span><b>Аналіз програмного забезпечення без доступу до вихідного коду програми</b></a></li>
+<li><a href="15.html"><span>15</span><b>Методи захисту програмного забезпечення та комп&#x27;ютерних ігор</b></a></li>
+<li><a href="16.html" aria-current="page"><span>16</span><b>Захист програмного забезпечення на основі HMAC та електронного цифрового підпису</b></a></li>
+<li><a href="17.html"><span>§</span><b>Список використаних джерел</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="../index.html">СТБП</a> / Тема 16 з 16</div>
+  <h1>Захист програмного забезпечення на основі HMAC та електронного цифрового підпису</h1><div class="prose"><p class="workgoal"><em>Метою є</em> ознайомлення з механізмами <em>HMAC</em> і електронного цифрового підпису для забезпечення цілісності та автентичності даних, набуття навичок роботи з цифровим підписом у мовах програмування.</p>
+<h2 id="section-1">Завдання для самостійної роботи</h2>
+<ol>
+<li>
+<p><em>Реалізуйте <em>HMAC</em> (Hash-Based Message Authentication Code)</em> у вибраній мові програмування (наприклад, <em>Python</em>). Поясніть принцип роботи <em>HMAC</em>, зосередьтеся на механізмі ключа та способі формування підпису.</p>
+</li>
+<li>
+<p><em>Згенеруйте ЕЦП для файлу за допомогою <em>OpenSSL</em></em>:</p>
+<ul>
+<li>
+<p>Створіть пару ключів (приватний і публічний).</p>
+</li>
+<li>
+<p>Підпишіть обраний файл приватним ключем.</p>
+</li>
+<li>
+<p>Перевірте дійсність підпису публічним ключем.</p>
+</li>
+<li>
+<p>Задокументуйте всі команди та опції, які використовувалися.</p>
+</li></ul>
+</li>
+<li>
+<p><em>Реалізуйте простий механізм цифрового підпису на Python</em> (використовуючи бібліотеку <code>cryptography</code> або <em>PyOpenSSL</em>). Продемонструйте процес підпису та перевірки (наприклад, для текстового файлу).</p>
+</li>
+<li>
+<p><em>Порівняйте алгоритми ЕЦП – RSA, ECDSA, EdDSA</em> – звернувши увагу на:</p>
+<ul>
+<li>
+<p>Продуктивність (швидкість підпису та перевірки);</p>
+</li>
+<li>
+<p>Розмір ключів і підписів;</p>
+</li>
+<li>
+<p>Рівень безпеки (стійкість до криптоаналітичних атак).</p>
+</li></ul>
+<p>Зробіть висновки про доцільність використання кожного алгоритму в різних сценаріях.</p>
+</li>
+<li>
+<p><em>Поясніть різницю між HMAC та ЕЦП</em>, зверніть увагу на:</p>
+<ul>
+<li>
+<p>Спосіб створення підпису (симетричний або асиметричний);</p>
+</li>
+<li>
+<p>Безпекові переваги та обмеження;</p>
+</li>
+<li>
+<p>Типові області застосування (захист вебзапитів, підпис документів тощо).</p>
+</li></ul>
+<p>Наведіть приклади конкретних ситуацій, коли варто обрати <em>HMAC</em> або ЕЦП.</p>
+</li></ol>
+<h3>Короткі теоретичні відомості</h3>
+<ol>
+<li>
+<p>Огляд <em>HMAC</em> (<em>Хеш-код із використанням секретного ключа</em>).</p>
+</li>
+<li>
+<p>Використання <em>HMAC</em> для забезпечення цілісності та автентичності.</p>
+</li>
+<li>
+<p>Огляд електронного цифрового підпису (<em>ЕЦП</em>).</p>
+</li>
+<li>
+<p>Використання <em>ЕЦП</em> для захисту програмного забезпечення.</p>
+</li>
+<li>
+<p>Порівняння <em>HMAC</em> та <em>ЕЦП</em> для різних типів застосунків.</p>
+</li></ol>
+<h2 id="section-2"><em>HMAC</em>: забезпечення цілісності та автентичності даних</h2>
+<p><em>HMAC</em> (<em>Hashed Message Authentication Code</em>) – це метод автентифікації повідомлень, який використовує хеш-функцію разом із секретним ключем для забезпечення цілісності та автентичності даних. <em>HMAC</em> гарантує, що повідомлення не було змінено під час передачі, і що його відправник є автентичним (Рис. <a href="16.html#fig-16-1">16.1</a><sup id="note-ref-1"><a href="#note-1">1</a></sup>).</p>
+<p>Основні властивості <em>HMAC</em>:</p>
+<ul>
+<li>
+<p><em>цілісність даних</em> – <em>HMAC</em> забезпечує виявлення змін у даних під час їх передачі;</p>
+</li>
+<li>
+<p><em>автентичність</em> – лише сторони, що мають спільний секретний ключ, можуть створити або перевірити <em>HMAC</em>.</p>
+</li></ul>
+<p><em>HMAC</em> працює за принципом комбінування повідомлення з секретним ключем та обчислення хеш-функції, такої як <em>SHA-256</em> або <em>MD5</em>, для створення унікального коду автентифікації повідомлення.</p>
+<figure id="fig-16-1"><img alt="HMAC" src="../media/uk-hmac-vs-hash.png"/><figcaption>Рисунок 16.1. <em>HMAC</em></figcaption></figure>
+<h3>Приклад використання <em>HMAC</em> з <em>SHA-256</em>.</h3>
+<pre tabindex="0"><code class="language-c">    #include &lt;openssl/hmac.h&gt;
+
+    unsigned char *result;
+    unsigned int len = 32;
+    result = HMAC(EVP_sha256(), key, strlen(key), data, strlen(data), NULL, NULL);
+</code></pre>
+<p>Цей код демонструє використання <em>HMAC</em> з алгоритмом <em>SHA-256</em> для обчислення хешу повідомлення із секретним ключем.</p>
+<p><em>HMAC</em> широко використовується для забезпечення безпеки <em>API</em>-запитів, автентифікації повідомлень у протоколах (наприклад, <em>TLS</em>) та захисту конфіденційних даних від модифікацій.</p>
+<h2 id="section-3">Електронний цифровий підпис: автентичність та невідкличність повідомлень</h2>
+<p><em>Електронний цифровий підпис</em> (<em>Digital Signature</em>) – це криптографічний метод, що забезпечує автентичність, цілісність та невідкличність електронних документів або повідомлень (Рис. <a href="16.html#fig-16-2">16.2</a><sup id="note-ref-2"><a href="#note-2">2</a></sup>). Цей метод використовує пару ключів: приватний ключ, яким підписується документ, та публічний ключ, яким цей підпис можна перевірити.</p>
+<figure id="fig-16-2"><img alt="Цифровий підпис" src="../media/uk-digital-signature.jpg"/><figcaption>Рисунок 16.2. Цифровий підпис</figcaption></figure>
+<p>Основні властивості електронного цифрового підпису:</p>
+<ul>
+<li>
+<p><em>автентичність</em> – підпис підтверджує, що документ був підписаний власником приватного ключа;</p>
+</li>
+<li>
+<p><em>цілісність</em> – підпис також підтверджує, що документ не був змінений після його підписання;</p>
+</li>
+<li>
+<p><em>невідкличність</em> – відправник не може заперечувати факт підписання документа, оскільки підпис є унікальним і пов'язаний з приватним ключем відправника.</p>
+</li></ul>
+<p>Процес створення цифрового підпису включає обчислення хешу повідомлення та шифрування цього хешу приватним ключем відправника. Одержувач може перевірити підпис, розшифрувавши його публічним ключем відправника та порівнявши отриманий хеш з хешем самого
+повідомлення.</p>
+<h3>Приклад створення електронного підпису за допомогою <em>OpenSSL</em>.</h3>
+<pre tabindex="0"><code class="language-c">    EVP_MD_CTX *mdctx = EVP_MD_CTX_new();
+    EVP_PKEY *private_key = load_private_key("private_key.pem");
+
+    EVP_SignInit(mdctx, EVP_sha256());
+    EVP_SignUpdate(mdctx, message, strlen(message));
+    EVP_SignFinal(mdctx, signature, &amp;sig_len, private_key);
+    EVP_MD_CTX_free(mdctx);
+</code></pre>
+<p>Цей код демонструє, як створити електронний підпис повідомлення за допомогою <em>SHA-256</em> та приватного ключа.</p>
+<p>Цифровий підпис широко використовується у таких сферах, як електронна комерція, юридичні документи, та для захисту програмного забезпечення від несанкціонованої модифікації. Наприклад, програмне забезпечення може бути підписане розробником, і користувачі можуть перевіряти підпис перед встановленням, щоб переконатися в його автентичності та цілісності.</p>
+<h2 id="section-4">Роль цифрового підпису та <em>HMAC</em> у забезпеченні безпеки</h2>
+<p>Обидва методи – <em>HMAC</em> і цифровий підпис – є інструментами у забезпеченні безпеки програмного забезпечення та даних. <em>HMAC</em> ефективний у сценаріях, коли обидві сторони мають спільний секретний ключ і необхідно забезпечити автентичність і цілісність повідомлень без потреби в асиметричному шифруванні. Цифровий підпис, зі свого боку, надає гарантії невідкличності та автентичності за допомогою асиметричних ключів.</p>
+<p><em>HMAC</em> і цифровий підпис використовуються в різних сценаріях:</p>
+<ul>
+<li>
+<p><em>HMAC</em> – підходить для автентифікації повідомлень у захищених каналах зв'язку (наприклад, у <em>VPN</em> або <em>TLS</em> (Рис. <a href="16.html#fig-16-3">16.3</a><sup id="note-ref-3"><a href="#note-3">3</a></sup>));</p>
+</li>
+<li>
+<p><em>цифровий підпис</em> – підходить для автентифікації і захисту документів, програмного забезпечення, а також для довгострокової гарантії автентичності.</p>
+</li></ul>
+<figure id="fig-16-3"><img alt="IPSec" src="../media/uk-IPSec-VPN.png"/><figcaption>Рисунок 16.3. <em>IPSec</em></figcaption></figure>
+<h2 id="section-5">Контрольні запитання</h2>
+<ol>
+<li>
+<p>Що таке <em>HMAC</em> і як він забезпечує цілісність та автентичність даних?</p>
+</li>
+<li>
+<p>Як використовується <em>HMAC</em> у захищених комунікаціях, таких як <em>TLS</em> або <em>VPN</em>?</p>
+</li>
+<li>
+<p>Що таке електронний цифровий підпис і як він забезпечує автентичність та невідкличність повідомлень?</p>
+</li>
+<li>
+<p>У чому полягає різниця між <em>HMAC</em> і цифровим підписом?</p>
+</li>
+<li>
+<p>Як працює асиметричне шифрування в контексті електронного підпису?</p>
+</li>
+<li>
+<p>Як забезпечується перевірка цілісності підписаного повідомлення або документа?</p>
+</li>
+<li>
+<p>Які алгоритми хешування можуть використовуватися в <em>HMAC</em> та електронному підписі?</p>
+</li>
+<li>
+<p>У яких сценаріях <em>HMAC</em> є більш доцільним для використання, ніж цифровий підпис?</p>
+</li>
+<li>
+<p>Як <em>OpenSSL</em> допомагає у створенні <em>HMAC</em> та електронних підписів?</p>
+</li>
+<li>
+<p>Які переваги і недоліки використання електронного підпису в порівнянні з іншими методами автентифікації?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-6">Примітки</h2><ol>
+<li id="note-1"><a href="https://community.cisco.com/t5/networking-knowledge-base/configuring-amp-understanding-ospf-hmac-authentication/ta-p/4483275">CISCO Community: Configuring &amp; Understanding OSPF HMAC Authentication</a> <a href="#note-ref-1">↩</a></li>
+<li id="note-2"><a href="https://comodosslstore.com/blog/what-is-digital-signature-how-does-it-work.htmlURL">Comodo: What is Digital Signature? How does it Work?</a> <a href="#note-ref-2">↩</a></li>
+<li id="note-3"><a href="http://www.unixwiz.net/techtips/iguide-ipsec.html">An Illustrated Guide to IPsec (www.unixwiz.net)</a> <a href="#note-ref-3">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Навігація між темами"><a href="15.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Попередня</span><b>Методи захисту програмного забезпечення та комп&#x27;ютерних ігор</b></a><a href="17.html"><span>Наступна<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Список використаних джерел</b></a></nav>
+  <div class="attribution">
+  <p>© В. М. Савченко, О. В. Мнушка, НТУ «ХПІ», 2025. ISBN 978-617-05-0553-8.</p>
+  <p>Вебверсія з авторських файлів зі зміненою версткою та навігацією.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89754">Запис у репозитарії ХПІ</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Завдання для самостійної роботи</a><a href="#section-2">HMAC: забезпечення цілісності та автентичності даних</a><a href="#section-3">Електронний цифровий підпис: автентичність та невідкличність повідомлень</a><a href="#section-4">Роль цифрового підпису та HMAC у забезпеченні безпеки</a><a href="#section-5">Контрольні запитання</a><a href="#section-6">Примітки</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Угору</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br>Національний технічний університет «Харківський політехнічний інститут»</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Угору"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

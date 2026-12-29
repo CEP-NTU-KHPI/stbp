@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Загальні питання безпеки вебзастосунків | СТБП · НТУ «ХПІ»</title>
+<meta name="description" content="Загальні питання безпеки вебзастосунків. Тема 9 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/uk/09.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/09.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/09.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/09.html">
+<meta property="og:title" content="Загальні питання безпеки вебзастосунків | СТБП · НТУ «ХПІ»"><meta property="og:description" content="Загальні питання безпеки вебзастосунків. Тема 9 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/uk/09.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-uk.png"><meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Загальні питання безпеки вебзастосунків", "description": "Загальні питання безпеки вебзастосунків. Тема 9 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».", "url": "https://cep-ntu-khpi.github.io/stbp/uk/09.html", "inLanguage": "uk", "isPartOf": {"@type": "Book", "name": "Сучасні технології безпечного програмування", "url": "https://cep-ntu-khpi.github.io/stbp/", "isbn": "978-617-05-0553-8"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/" class="brand" aria-label="Кафедра КІП НТУ «ХПІ» · На головну"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Зміст посібника</a>
+ <div class="langs" role="group" aria-label="Мова"><span aria-current="page" lang="uk">УКР</span><i></i><a href="../en/09.html" hreflang="en" lang="en" title="English" aria-label="English">EN</a></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-uk.pdf" aria-label="Завантажити PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-uk-09.svg" aria-label="QR-код і посилання · Відкрити на телефоні" title="QR-код і посилання · Відкрити на телефоні"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Відкрити на телефоні</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Зміст посібника<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Передмова</b></a></li>
+<li><a href="01.html"><span>01</span><b>Вступ до курсу</b></a></li>
+<li><a href="02.html"><span>02</span><b>Огляд методів безпечного програмування</b></a></li>
+<li><a href="03.html"><span>03</span><b>Пошкодження пам&#x27;яті та переповнення</b></a></li>
+<li><a href="04.html"><span>04</span><b>Ін&#x27;єкції коду</b></a></li>
+<li><a href="05.html"><span>05</span><b>Проблема конкурентності (перегонів)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Шкідливе програмне забезпечення та соціальна інженерія</b></a></li>
+<li><a href="07.html"><span>07</span><b>Методи безпечного програмування у мовах програмування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Віртуалізація та хмарні застосунки</b></a></li>
+<li><a href="09.html" aria-current="page"><span>09</span><b>Загальні питання безпеки вебзастосунків</b></a></li>
+<li><a href="10.html"><span>10</span><b>Безпека вебзастосунків – cookies, сесії та атаки</b></a></li>
+<li><a href="11.html"><span>11</span><b>Безпека програмного забезпечення мобільних пристроїв</b></a></li>
+<li><a href="12.html"><span>12</span><b>Життєвий цикл безпечної розробки програмного забезпечення</b></a></li>
+<li><a href="13.html"><span>13</span><b>Програмування безпеки на високому рівні</b></a></li>
+<li><a href="14.html"><span>14</span><b>Аналіз програмного забезпечення без доступу до вихідного коду програми</b></a></li>
+<li><a href="15.html"><span>15</span><b>Методи захисту програмного забезпечення та комп&#x27;ютерних ігор</b></a></li>
+<li><a href="16.html"><span>16</span><b>Захист програмного забезпечення на основі HMAC та електронного цифрового підпису</b></a></li>
+<li><a href="17.html"><span>§</span><b>Список використаних джерел</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="../index.html">СТБП</a> / Тема 9 з 16</div>
+  <h1>Загальні питання безпеки вебзастосунків</h1><div class="prose"><p class="workgoal"><em>Метою є</em> вивчення типових вразливостей вебзастосунків та способів їх усунення, набуття практичних навичок аналізу вразливостей у сфері веббезпеки.</p>
+<h2 id="section-1">Завдання для самостійної роботи</h2>
+<ol>
+<li>
+<p><em>Налаштуйте HTTPS</em> для локального веб-сервера за допомогою <em>Let's Encrypt</em>.  
+    Наприклад, використайте утиліту <em>Certbot</em> для автоматичного отримання та оновлення <em>TLS</em>-сертифіката.</p>
+</li>
+<li>
+<p><em>Перевірте вебзастосунок на вразливості</em> згідно з <em>OWASP Top 10</em>.  
+    Проведіть тестування на такі типові загрози, як <em>SQL</em>-ін’єкції (<em>SQLi</em>), міжсайтове скриптування (<em>XSS</em>), підробка міжсайтових запитів (<em>CSRF</em>) тощо. Підготуйте звіт з виявленими вразливостями та рекомендаціями щодо їх усунення.</p>
+</li>
+<li>
+<p><em>Реалізуйте політики CORS</em> (<em>Cross-Origin Resource Sharing</em>) для вашого <em>API</em>.  
+    Налаштуйте відповідні заголовки, зокрема <em>Access-Control-Allow-Origin</em>, <em>Access-Control-Allow-Methods</em>, <em>Access-Control-Allow-Headers</em> тощо.</p>
+</li>
+<li>
+<p><em>Проаналізуйте заголовки безпеки</em> вебсайту.  
+    Перевірте наявність та коректність заголовків <em>Content-Security-Policy</em>, <em>X-Frame-Options</em>, <em>X-Content-Type-Options</em> та інших. Запропонуйте покращення відповідно до сучасних практик безпеки.</p>
+</li>
+<li>
+<p><em>Напишіть сценарій резервного копіювання бази даних</em> вебзастосунка. Автоматизуйте процес резервного копіювання за допомогою <em>Bash</em>/<em>Python</em>-скрипта або відповідного інструмента. Забезпечте щоденне збереження копій із контролем цілісності та можливістю відновлення.</p>
+</li></ol>
+<h3>Короткі теоретичні відомості</h3>
+<ol>
+<li>
+<p>Платформи вебпрограмування та методи забезпечення їх безпеки.</p>
+</li>
+<li>
+<p>Протокол <em>HTTP</em> та його безпечне використання.</p>
+</li>
+<li>
+<p>Форми і їх захист від атак.</p>
+</li>
+<li>
+<p>Загрози на стороні клієнта та серверу.</p>
+</li>
+<li>
+<p>Способи уникнення загроз.</p>
+</li></ol>
+<h2 id="section-2">Платформи вебпрограмування та методи забезпечення їх безпеки</h2>
+<p>Вебпрограмування включає використання платформ і фреймворків, таких як <em>Django</em> (<em>Python</em>), <em>Spring</em> (<em>Java</em>), <em>Express</em> (<em>Node.js</em>) та <em>Laravel</em> (<em>PHP</em>). Незалежно від вибору платформи, ключовими аспектами безпеки є автентифікація користувачів, шифрування даних і захист від поширених атак, таких як <em>SQL</em>-ін’єкції та <em>XSS</em>. Більшість сучасних фреймворків мають вбудовані механізми безпеки, зокрема автоматичний захист від <em>CSRF</em> та підтримку параметризованих <em>SQL</em>-запитів для запобігання ін’єкціям.</p>
+<p>Основними джерелами інформації про загрози безпеці є <em>OWASP Top 10</em> (табл. <a href="02.html#tab-2-1">2.1</a>), <em>MITRE Common Weakness Enumeration (CWE)</em> [<a href="17.html#ref-30">30</a>], <em>MITRE CVE Program</em> [<a href="17.html#ref-31">31</a>] тощо. Вебзастосунки постійно перебувають під атакою, що підтверджують дані таблиці <a href="09.html#tab-9-1">9.1</a>, яка містить приклади деяких обраних вразливостей.</p>
+<div aria-label="Таблиця 9.1. Вразливості вебфреймворків" class="wide" role="region" tabindex="0"><table id="tab-9-1"><caption>Таблиця 9.1. Вразливості вебфреймворків</caption><thead><tr><th><em>CVE</em></th><th>Фреймворк</th><th>Опис</th></tr></thead><tbody><tr><td><em>CVE-2023-37979</em></td><td><em>Ninja Forms</em> (<em>WordPress</em>)</td><td>Уразливість <em>XSS</em> (<em>Cross-Site Scripting</em>) у плагіні <em>Ninja Forms</em> до версії 3.6.26, що дозволяє виконання <em>JavaScript</em>-коду в контексті вебінтерфейсу, що може призвести до компрометації сайту.</td></tr><tr><td><em>CVE-2023-28708</em></td><td><em>Apache Tomcat</em></td><td>Уразливість у <em>Tomcat</em> дозволяє витік сесійних <em>cookie</em> через незахищений канал, якщо атрибут <em>secure</em> не встановлений при використанні заголовка <em>X-Forwarded-Proto</em>.</td></tr><tr><td><em>CVE-2023-29450</em></td><td><em>Zabbix</em></td><td>Уразливість у <em>Zabbix</em> дозволяє несанкціонованому користувачу отримати доступ до конфіденційної інформації через <em>JavaScript</em>-обробку перед початковим виконанням.</td></tr><tr><td><em>CVE-2022-47148</em></td><td><em>WooCommerce</em> (<em>WordPress</em>)</td><td>Уразливість <em>CSRF</em> (<em>Cross-Site Request Forgery</em>) у плагіні <em>WooCommerce PDF Invoice and Packing Slips</em> до версії 3.2.6, яка дозволяє зловмисникам модифікувати або видаляти конфіденційні дані користувача.</td></tr><tr><td><em>CVE-2023-3247</em></td><td><em>PHP</em></td><td>Уразливість у механізмі <em>SOAP Digest Authentication</em> у версіях <em>PHP</em> до 8.1.20, яка може призвести до витоку незаповненої пам'яті між клієнтом і сервером.</td></tr><tr><td><em>CVE-2023-3824</em></td><td><em>PHP</em></td><td>Уразливість у <em>PHP</em> дозволяє переповнення буфера при завантаженні файлів <em>PHAR</em>, що може призвести до виконання довільного коду або пошкодження пам'яті.</td></tr><tr><td><em>CVE-2022-41040</em></td><td><em>Microsoft Exchange</em></td><td>Уразливість <em>SSRF</em> (<em>Server-Side Request Forgery</em>) у <em>Microsoft Exchange</em>, яка дозволяє виконання довільного коду через <em>PowerShell</em>, використовуючи серію запитів на сервері.</td></tr><tr><td><em>CVE-2022-41082</em></td><td><em>Microsoft Exchange</em></td><td>Уразливість <em>Remote Code Execution (RCE)</em> у <em>Microsoft Exchange</em>, яка використовує уразливість <em>ProxyNotShell</em> для виконання атак з використанням <em>PowerShell</em>.</td></tr><tr><td><em>CVE-2023-3823</em></td><td><em>PHP</em></td><td>Уразливість у <em>PHP</em> через проблеми в глобальному стані <em>libxml</em>, що може призвести до витоку конфігураційних даних між модулями у процесах.</td></tr></tbody></table></div>
+<p>Процес розробки має враховувати відомі проблеми безпеки і дотримуватися методів безпечної розробки та розгортання протягом усього життєвого циклу програмного забезпечення, наприклад, шляхом застосування <em>Secure Development Lifecycle (SDLC)</em>.</p>
+<p>Забезпечення безпеки вебзастосунків вимагає використання інструментів для виявлення та усунення вразливостей. Статичні інструменти тестування безпеки (<em>SAST</em>) аналізують вихідний код для виявлення проблем на етапі розробки. Динамічні інструменти (<em>DAST</em>), такі як <em>OWASP ZAP</em>, моделюють реальні атаки для перевірки застосунків в реальному часі. Вебзастосункові міжмережеві екрани (<em>WAF</em>), такі як <em>Cloudflare WAF</em>, забезпечують захист від мережевих загроз, а інструменти для управління <em>SSL/TLS</em>-сертифікатами спрощують шифрування трафіку, забезпечуючи конфіденційність.</p>
+<p>Необхідно регулярно оновлювати програмне забезпечення, включаючи сторонні бібліотеки. Оновлення містять <em>патчі</em> для усунення відомих вразливостей.</p>
+<p>Важливо використовувати складні паролі та двофакторну автентифікацію для захисту облікових записів. Захист сервера повинен включати міжмережеві екрани (<em>firewalls</em>), системи виявлення вторгнень (<em>IDS</em>) та вебзастосункові міжмережеві екрани (<em>WAF</em>).</p>
+<p>Для забезпечення актуальності безпеки слід постійно стежити за новими кіберзагрозами та вразливостями, використовуючи відповідні ресурси та інструменти.</p>
+<figure id="fig-9-1"><img alt="HTTP протокол" src="../media/uk-ionos_http.png"/><figcaption>Рисунок 9.1. <em>HTTP</em> протокол</figcaption></figure>
+<h2 id="section-3">Протокол <em>HTTP</em> та його безпечне використання</h2>
+<p><em>HTTP</em> (<em>Hypertext Transfer Protocol</em>) є базовим протоколом для передачі даних у вебзастосунках (Рис. <a href="09.html#fig-9-1">9.1</a><sup id="note-ref-1"><a href="#note-1">1</a></sup>). Однак, він не забезпечує шифрування даних. Використання <em>HTTPS</em> (<em>HTTP Secure</em>) з <em>SSL/TLS</em>-шифруванням є обов'язковим для захисту конфіденційної інформації під час передачі, що запобігає атакам типу «людина посередині» (<em>Man-in-the-Middle</em>).</p>
+<h2 id="section-4"><em>HTTP GET</em> та <em>POST</em> з точки зору безпеки</h2>
+<p><em>HTTP</em>-запити <em>GET</em> та <em>POST</em> мають важливі відмінності щодо безпеки. Запит <em>GET</em> передає дані через <em>URL</em>, що робить його небезпечним для чутливої інформації, оскільки <em>URL</em> може бути збережено в історії браузера або передано в <em>referrer'ах</em>. <em>GET</em>-запити також мають обмеження на об'єм переданих даних. Наприклад:</p>
+<pre tabindex="0"><code class="language-text">    GET /search?q=keyword HTTP/1.1
+</code></pre>
+<p>Запит <em>POST</em> використовує тіло запиту для передачі даних, що робить його більш придатним для конфіденційних даних, таких як паролі або інформація про користувачів, оскільки дані не відображаються в <em>URL</em>. Ось приклад <em>POST</em>-запиту:</p>
+<pre tabindex="0"><code class="language-text">    POST /login HTTP/1.1
+    Host: example.com
+    Content-Type: application/x-www-form-urlencoded
+
+    username=user&amp;password=pass
+</code></pre>
+<p>Проблеми безпеки <em>GET</em>:</p>
+<ul>
+<li>
+<p>дані передаються через <code>URL</code> і можуть зберігатися в історії браузера;</p>
+</li>
+<li>
+<p>дані можуть ставати доступними через заголовок Referrer або журнали сервера;</p>
+</li>
+<li>
+<p>існують обмеження на розмір переданих даних.</p>
+</li></ul>
+<p>Проблеми безпеки <em>POST</em>:</p>
+<ul>
+<li>
+<p>хоча дані не зберігаються в <em>URL</em>, вони все ще можуть бути перехоплені, якщо не використовується <em>HTTPS</em>;</p>
+</li>
+<li>
+<p>можливі атаки <em>CSRF</em>, тому слід використовувати токени <em>CSRF</em> для захисту.</p>
+</li></ul>
+<p>Зазначимо, що використання <em>HTTPS</em> для шифрування запитів є обов’язковим для обох методів. Також важливо впроваджувати перевірку введених даних та захист від атак <em>CSRF</em>.</p>
+<h3>Налаштування <em>HTTPS</em> у <em>Apache</em></h3>
+<pre tabindex="0"><code class="language-text">    &lt;VirtualHost *:443&gt;
+    ServerName example.com
+    SSLEngine on
+    SSLCertificateFile /etc/ssl/certs/example.com.crt
+    SSLCertificateKeyFile /etc/ssl/private/example.com.key
+    &lt;/VirtualHost&gt;
+</code></pre>
+<h3><em>Base64</em> у вебпрограмуванні та кібербезпеці</h3>
+<p><em>Base64</em>-кодування широко використовується у вебпрограмуванні та кібербезпеці для перетворення бінарних даних у текстовий формат. Це забезпечує безпечну передачу даних через текстові протоколи, такі як <em>HTTP</em>. <em>Base64</em> часто застосовується для кодування зображень, файлів та іншої бінарної інформації у форматах <em>JSON</em>, <em>HTML</em> та електронній пошті, щоб уникнути пошкодження даних під час передачі.</p>
+<h3>Нелатинські символи в <em>URL</em> та фішинг</h3>
+<p>Кодування нелатинських символів у <em>URL</em> за допомогою <em>UTF-8</em> та <em>percent</em>-кодування (наприклад, «к» як <code>%D0%BA</code>) дозволяє передавати символи через системи, що не підтримують їх напряму. Однак, це також може використовуватися для фішингових атак. Зловмисники можуть створювати <em>URL</em> з нелатинськими символами, що виглядають схожими на легітимні сайти (наприклад, використання символу з кирилиці «а» замість латинської «a»), щоб обманути користувачів та змусити їх перейти на шкідливі ресурси. Для захисту слід перевіряти <em>URL</em> перед клацанням на покликання та використовувати антивірусні програми.</p>
+<h2 id="section-5">Форми і їх захист від атак</h2>
+<p>Форми є ключовим елементом взаємодії користувача з вебзастосунком, тому їх захист має бути надійним. Основні загрози – <em>SQL</em>-ін'єкції, <em>XSS</em> та <em>CSRF</em>. Для безпеки слід:</p>
+<ul>
+<li>
+<p>валідовувати всі вхідні дані;</p>
+</li>
+<li>
+<p>захищати від <em>CSRF</em> за допомогою токенів;</p>
+</li>
+<li>
+<p>екранувати введені дані для захисту від <em>XSS</em>.</p>
+</li></ul>
+<h3>Приклад захисту у <em>Django</em>.</h3>
+<p><em>Django</em> автоматично забезпечує захист від <em>CSRF</em> через вбудовані механізми:</p>
+<pre tabindex="0"><code class="language-text">    from django.views.decorators.csrf import csrf_protect
+
+    @csrf_protect
+    def my_view(request):
+    return HttpResponse('Захищена сторінка')
+</code></pre>
+<h3>Приклад захисту від <em>XSS</em> у <em>PHP</em></h3>
+<pre tabindex="0"><code class="language-php">    &lt;?php
+    function escape($input) {
+                return htmlspecialchars($input, ENT_QUOTES, 'UTF-8');
+            }
+        ?&gt;
+        &lt;form method="post" action="submit.php"&gt;
+        &lt;input type="text" name="username" value="&lt;?php echo escape($_POST['username']); ?&gt;"&gt;
+    &lt;input type="submit" value="Submit"&gt;
+    &lt;/form&gt;
+</code></pre>
+<h2 id="section-6">Загрози на стороні клієнта та серверу</h2>
+<p>Основними загрозами на стороні клієнта є <em>XSS</em>, фішинг та недовірені скрипти. Для захисту слід використовувати політики безпеки контенту (<em>CSP</em>) та уникати динамічного генерування <em>HTML</em> без належної валідації.</p>
+<p>Основними загрозами на стороні сервера є <em>SQL</em>-ін'єкції, атаки на файли та експлуатація вразливостей баз даних. Параметризовані запити та обмеження прав доступу допомагають захистити сервери.</p>
+<h3>Приклад параметризованого <em>SQL</em>-запиту у <em>PHP</em></h3>
+<pre tabindex="0"><code class="language-php">    $stmt = $pdo-&gt;prepare('SELECT * FROM users WHERE username = :username');
+    $stmt-&gt;execute(['username' =&gt; $username]);
+</code></pre>
+<h2 id="section-7">Способи уникнення загроз</h2>
+<p>Для уникнення типових загроз на клієнтській та серверній стороні, слід використовувати такі методи:</p>
+<ul>
+<li>
+<p>використання <em>HTTPS</em> для шифрування переданих даних;</p>
+</li>
+<li>
+<p>захист від <em>CSRF</em> за допомогою токенів;</p>
+</li>
+<li>
+<p>параметризовані <em>SQL</em>-запити для захисту від <em>SQL</em>-ін'єкцій;</p>
+</li>
+<li>
+<p>регулярні оновлення фреймворків та бібліотек для усунення вразливостей;</p>
+</li>
+<li>
+<p>використання хешування паролів (<em>bcrypt</em>, <em>Argon2</em>) та багатофакторної автентифікації.</p>
+</li></ul>
+<h2 id="section-8">Контрольні запитання</h2>
+<ol>
+<li>
+<p>Які основні загрози безпеці виникають на вебплатформах, таких як <em>Django</em> чи <em>Spring</em>?</p>
+</li>
+<li>
+<p>Як <em>HTTPS</em> забезпечує безпеку передачі даних у вебзастосунках?</p>
+</li>
+<li>
+<p>Що таке токени <em>CSRF</em> і як вони допомагають захистити вебформи?</p>
+</li>
+<li>
+<p>Як працюють <em>XSS</em>-атаки і які методи захисту можна використовувати на стороні клієнта?</p>
+</li>
+<li>
+<p>Які методи можна застосувати для захисту серверних баз даних від <em>SQL</em>-ін'єкцій?</p>
+</li>
+<li>
+<p>Як можна захистити вебформи від шкідливих введень користувачів?</p>
+</li>
+<li>
+<p>Які заходи безпеки слід впроваджувати на сервері для захисту від несанкціонованого доступу?</p>
+</li>
+<li>
+<p>Які методи автентифікації можуть допомогти підвищити безпеку вебзастосунків?</p>
+</li>
+<li>
+<p>Як регулярне оновлення фреймворків допомагає забезпечити безпеку вебзастосунків?</p>
+</li>
+<li>
+<p>Як багатофакторна автентифікація допомагає запобігти несанкціонованому доступу до вебзастосунків?</p>
+</li>
+<li>
+<p>Що таке <em>CSP</em> і як політика безпеки контенту допомагає боротися з <em>XSS</em>?</p>
+</li>
+<li>
+<p>Як можна виявити спроби підміни вебсервера, наприклад через аналіз <em>SSL</em>-сертифікатів?</p>
+</li>
+<li>
+<p>Чому важливо використовувати заголовки безпеки, такі як <em>X-Frame-Options</em> чи <em>Content-Security-Policy</em>?</p>
+</li>
+<li>
+<p>Що таке <em>Open Redirect</em> і як уникнути цієї вразливості у вебзастосунках?</p>
+</li>
+<li>
+<p>Які засоби виявлення вразливостей можна використати для тестування вебзастосунків (наприклад, <em>OWASP ZAP</em>)?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-9">Примітки</h2><ol>
+<li id="note-1"><a href="https://www.ionos.com/digitalguide/hosting/technical-matters/what-is-http/">https://www.ionos.com/digitalguide/hosting/technical-matters/what-is-http/</a> <a href="#note-ref-1">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Навігація між темами"><a href="08.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Попередня</span><b>Віртуалізація та хмарні застосунки</b></a><a href="10.html"><span>Наступна<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Безпека вебзастосунків – cookies, сесії та атаки</b></a></nav>
+  <div class="attribution">
+  <p>© В. М. Савченко, О. В. Мнушка, НТУ «ХПІ», 2025. ISBN 978-617-05-0553-8.</p>
+  <p>Вебверсія з авторських файлів зі зміненою версткою та навігацією.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89754">Запис у репозитарії ХПІ</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Завдання для самостійної роботи</a><a href="#section-2">Платформи вебпрограмування та методи забезпечення їх безпеки</a><a href="#section-3">Протокол HTTP та його безпечне використання</a><a href="#section-4">HTTP GET та POST з точки зору безпеки</a><a href="#section-5">Форми і їх захист від атак</a><a href="#section-6">Загрози на стороні клієнта та серверу</a><a href="#section-7">Способи уникнення загроз</a><a href="#section-8">Контрольні запитання</a><a href="#section-9">Примітки</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Угору</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br>Національний технічний університет «Харківський політехнічний інститут»</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Угору"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шкідливе програмне забезпечення та соціальна інженерія | СТБП · НТУ «ХПІ»</title>
+<meta name="description" content="Шкідливе програмне забезпечення та соціальна інженерія. Тема 6 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/uk/06.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/06.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/06.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/06.html">
+<meta property="og:title" content="Шкідливе програмне забезпечення та соціальна інженерія | СТБП · НТУ «ХПІ»"><meta property="og:description" content="Шкідливе програмне забезпечення та соціальна інженерія. Тема 6 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/uk/06.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-uk.png"><meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Шкідливе програмне забезпечення та соціальна інженерія", "description": "Шкідливе програмне забезпечення та соціальна інженерія. Тема 6 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».", "url": "https://cep-ntu-khpi.github.io/stbp/uk/06.html", "inLanguage": "uk", "isPartOf": {"@type": "Book", "name": "Сучасні технології безпечного програмування", "url": "https://cep-ntu-khpi.github.io/stbp/", "isbn": "978-617-05-0553-8"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/" class="brand" aria-label="Кафедра КІП НТУ «ХПІ» · На головну"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Зміст посібника</a>
+ <div class="langs" role="group" aria-label="Мова"><span aria-current="page" lang="uk">УКР</span><i></i><a href="../en/06.html" hreflang="en" lang="en" title="English" aria-label="English">EN</a></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-uk.pdf" aria-label="Завантажити PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-uk-06.svg" aria-label="QR-код і посилання · Відкрити на телефоні" title="QR-код і посилання · Відкрити на телефоні"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Відкрити на телефоні</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Зміст посібника<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Передмова</b></a></li>
+<li><a href="01.html"><span>01</span><b>Вступ до курсу</b></a></li>
+<li><a href="02.html"><span>02</span><b>Огляд методів безпечного програмування</b></a></li>
+<li><a href="03.html"><span>03</span><b>Пошкодження пам&#x27;яті та переповнення</b></a></li>
+<li><a href="04.html"><span>04</span><b>Ін&#x27;єкції коду</b></a></li>
+<li><a href="05.html"><span>05</span><b>Проблема конкурентності (перегонів)</b></a></li>
+<li><a href="06.html" aria-current="page"><span>06</span><b>Шкідливе програмне забезпечення та соціальна інженерія</b></a></li>
+<li><a href="07.html"><span>07</span><b>Методи безпечного програмування у мовах програмування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Віртуалізація та хмарні застосунки</b></a></li>
+<li><a href="09.html"><span>09</span><b>Загальні питання безпеки вебзастосунків</b></a></li>
+<li><a href="10.html"><span>10</span><b>Безпека вебзастосунків – cookies, сесії та атаки</b></a></li>
+<li><a href="11.html"><span>11</span><b>Безпека програмного забезпечення мобільних пристроїв</b></a></li>
+<li><a href="12.html"><span>12</span><b>Життєвий цикл безпечної розробки програмного забезпечення</b></a></li>
+<li><a href="13.html"><span>13</span><b>Програмування безпеки на високому рівні</b></a></li>
+<li><a href="14.html"><span>14</span><b>Аналіз програмного забезпечення без доступу до вихідного коду програми</b></a></li>
+<li><a href="15.html"><span>15</span><b>Методи захисту програмного забезпечення та комп&#x27;ютерних ігор</b></a></li>
+<li><a href="16.html"><span>16</span><b>Захист програмного забезпечення на основі HMAC та електронного цифрового підпису</b></a></li>
+<li><a href="17.html"><span>§</span><b>Список використаних джерел</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="../index.html">СТБП</a> / Тема 6 з 16</div>
+  <h1>Шкідливе програмне забезпечення та соціальна інженерія</h1><div class="prose"><p class="workgoal"><em>Метою є</em> ознайомлення з видами шкідливого програмного забезпечення та методами соціальної інженерії, набуття практичних навичок протидії цим методам.</p>
+<h2 id="section-1">Завдання для самостійної роботи</h2>
+<ol>
+<li>
+<p><em>Проаналізуйте зразок шкідливого програмного забезпечення (ПЗ)</em> за допомогою <em>Sandbox</em> (наприклад, <em>Any.Run</em>, <em>Cuckoo</em>) та складіть звіт про його поведінку. Зразок для аналізу, наприклад із колекції <em>theZoo</em>, погодьте з викладачем і запускайте виключно в ізольованому середовищі. Для окремої перевірки спрацювання антивірусу використайте <em>EICAR test file</em><sup id="note-ref-1"><a href="#note-1">1</a></sup>.</p>
+</li>
+<li>
+<p><em>Напишіть сценарій тренування для співробітників щодо виявлення фішингових листів</em>, включно з порадами з перевірки відправника, посилань і вкладень.</p>
+</li>
+<li>
+<p><em>Дослідіть, як антивірусне ПЗ визначає шкідливі файли</em> (наприклад, сигнатурний аналіз, евристичний підхід, поведінковий аналіз).</p>
+</li>
+<li>
+<p><em>Створіть інфографіку про основні методи соціальної інженерії</em> (<em>phishing, pretexting, baiting, tailgating</em> тощо).</p>
+</li>
+<li>
+<p><em>Проведіть імітацію атаки соціальної інженерії</em> у своїй команді (з дозволу учасників) та проаналізуйте результати.</p>
+</li></ol>
+<h3>Короткі теоретичні відомості</h3>
+<ol>
+<li>
+<p>Шкідливе програмне забезпечення.</p>
+</li>
+<li>
+<p>Методи програмування стійкості проти шкідливого коду.</p>
+</li>
+<li>
+<p>Соціальна інженерія та її вплив на кібербезпеку.</p>
+</li>
+<li>
+<p>Методи захисту від соціальної інженерії.</p>
+</li></ol>
+<h2 id="section-2">Шкідливе програмне забезпечення</h2>
+<p><em>Шкідливе програмне забезпечення</em> (<em>malware</em>) є одним із найпоширеніших інструментів зловмисників для здійснення атак на системи та мережі. Таке програмне забезпечення може включати <em>віруси</em> (<em>viruses</em>), <em>хробаки</em> (<em>worms</em>), <em>троянські коні</em> (<em>trojan horses</em>), <em>руткіти</em> (<em>rootkits</em>), <em>рекламне</em> (<em>adware</em>) та <em>шпигунське</em> (<em>spyware</em>) програмне забезпечення. Основною метою таких програм є експлуатація уразливостей (<em>vulnerabilities</em>) у комп'ютерних системах для отримання несанкціонованого доступу (<em>unauthorized access</em>), викрадення даних (<em>data theft</em>) або пошкодження ресурсів (<em>resource damage</em>).</p>
+<p>Віруси можуть поширюватися через заражені файли або макроси в документах <em>Microsoft Office</em>. Троянські програми маскуються під звичайні застосунки, але насправді відкривають доступ до системи зловмисникам. Руткіти можуть приховувати активність інших шкідливих програм, надаючи зловмисникам тривалий доступ до системи.</p>
+<p>Одними з найбільш небезпечних є віруси-вимагачі (<em>ransomware</em>). Це шкідливе програмне забезпечення блокує доступ до файлів або цілої системи та вимагає певне відшкодування за їх розблокування. Такий вірус шифрує дані користувача на локальних носіях, після чого робота комп'ютера блокується, а за розблокування (отримання ключа для розшифрування) зловмисники вимагають викуп, зазвичай у криптовалюті, на що дається обмежений час. У разі невиконання вимог, через певний час дані можуть бути втрачені назавжди. Ці атаки спрямовані як на звичайних користувачів, так і на великі корпорації, уряди та інші організації, що призводить до паралічу їхньої роботи.</p>
+<p>Однією з найвідоміших атак вірусів-вимагачів є атака вірусу <em>WannaCry</em> у 2017 році, яка вразила понад 200 тисяч комп'ютерів у 150 країнах. Цей вірус використовував уразливість в операційних системах <em>Windows</em> для швидкого поширення через мережі, завдаючи великих збитків компаніям і державним органам. Інший відомий приклад – вірус <em>NotPetya</em>, який вразив корпоративні мережі в Україні та поширився по всьому світу, завдавши збитків на мільярди доларів.</p>
+<h2 id="section-3">Методи програмування стійкості проти шкідливого коду</h2>
+<p>Під час проєктування архітектури застосунків архітектори програмного забезпечення мають враховувати всі потенційні ризики, в т.ч. загрози кібербезпеки. Як правило, безпечне програмування передбачає дотримання типових практик:</p>
+<ul>
+<li>
+<p>коректна обробка помилок і винятків;</p>
+</li>
+<li>
+<p>застосування принципу найменших привілеїв;</p>
+</li>
+<li>
+<p>використання сучасних і безпечних бібліотек та фреймворків;</p>
+</li>
+<li>
+<p>ведення якісної документації та коментування коду;</p>
+</li>
+<li>
+<p>проведення якісного рецензування коду.</p>
+</li></ul>
+<h3>Аналіз кодової бази та тестування</h3>
+<p>Для забезпечення високого рівня кібербезпеки IT-продукту використовують наступні види аналізу:</p>
+<ul>
+<li>
+<p><em>інтеграційне та функціональне тестування</em>, яке перевіряє взаємодію між різними компонентами програми та дозволяє виявити проблеми, пов’язані з інтеграцією та логікою програми;</p>
+</li>
+<li>
+<p><em>статичний аналіз коду</em>, що виконується до компіляції програми і дає змогу виявити розповсюджені помилки, такі як витоки пам’яті, переповнення буфера або недотримання стандартів програмування. Для цього використовуються спеціалізовані інструменти – статичні аналізатори;</p>
+</li>
+<li>
+<p><em>динамічний аналіз коду</em>, який перевіряє програму під час її виконання і дозволяє оцінити її реальний стан в умовах навантаження, використання ресурсів, та витоків пам’яті. Такий аналіз також включає інструментування коду та емуляцію кібератак для перевірки стійкості програми до атак типу <em>SQL Injection</em>, <em>XSS</em> та <em>CSRF</em>.</p>
+</li></ul>
+<p>Щоб запобігати, виявляти та своєчасно усувати вразливості в програмному забезпеченні, варто дотримуватися наступних рекомендацій та стандартів:</p>
+<h4>Дотримання стандартів кіберзахисту</h4>
+<p>Розробка та підтримка IT-продуктів повинні відповідати міжнародним стандартам безпеки:</p>
+<ul>
+<li>
+<p>використання у технологіях розробки</p>
+<ol>
+<li>
+<p><em>Open Web Application Security Project (OWASP)</em> у галузі розробки вебзастосунків;</p>
+</li>
+<li>
+<p><em>Payment Card Industry Data Security Standard (PCI DSS)</em> у галузі розробки систем електронних платежів;</p>
+</li></ol>
+</li>
+<li>
+<p>побудова процесів з урахуванням питань кібербезпеки</p>
+<ol>
+<li>
+<p><em>NIST Cybersecurity Framework</em> загальні рекомендації з безпеки від Національного інституту стандартів і технологій США;</p>
+</li>
+<li>
+<p><em>ISO 27001</em> міжнародний стандарт управління інформаційною безпекою, що дозволяє побудувати процеси у компанії;</p>
+</li>
+<li>
+<p><em>GDPR (General Data Protection Regulation)</em>, що визначає загальний регламент захисту персональних даних в Європейському Союзі.</p>
+</li></ol>
+</li></ul>
+<p>Дотримання цих вимог та стандартів позитивно впливає на запобігання ризикам та забезпечення безпеки коду в умовах сучасних кіберзагроз.</p>
+<p>Також слід відзначити важливу роль <em>тестування</em> для забезпечення безпеки продуктів. Тестування має бути безперервним процесом, незалежно від стадії життєвого циклу продукту. Тестування, засноване на використанні <em>CI/CD</em>(<em>Continuous Integration/Continuous Delivery</em>), має на меті перевірку безпеки та усунення вразливостей як до, так і після релізу продукту, оскільки загрози постійно еволюціонують, і нові вразливості можуть бути виявлені навіть у добре протестованому коді.</p>
+<h2 id="section-4">Соціальна інженерія та її вплив на кібербезпеку</h2>
+<p><em>Соціальна інженерія</em> – це техніка, за допомогою якої зловмисники маніпулюють людьми для отримання доступу до конфіденційної інформації або систем. Замість того, щоб атакувати безпосередньо технічну сторону системи, зловмисники можуть використовувати людський фактор як слабку ланку безпеки. Типовими прикладами соціальної інженерії є фішинг, коли користувачів обманом змушують розкрити паролі або інші конфіденційні дані через підроблені вебсайти або електронні листи.</p>
+<h3>Фішинг</h3>
+<p>За час існування <em>фішінгу</em> кіберзлочинці розробили чимало методів та продовжують їх удосконалювати увесь час<sup id="note-ref-2"><a href="#note-2">2</a></sup>:</p>
+<ul>
+<li>
+<p><em>фішинг в електронних листах</em> (<em>email phishing</em>), в якому зловмисники підробляють гіперпосилання в електронних листах, мімікруючи під відомі компанії, банки, компанію жертви тощо;</p>
+</li>
+<li>
+<p><em>фішинг за допомогою зловмисних програм</em> (<em>malware-based phishing</em>), в якому використовують шкідливе програмне забезпечення, замасковане під безпечні файли, наприклад, резюме або банківські виписки, у вкладеннях електронних листів. Відкриття таких файлів може завдати шкоди IT-системам;</p>
+</li>
+<li>
+<p><em>цільовий фішинг</em> (<em>spear phishing</em>) є атакою на конкретних обраних осіб, робочі чи особисті дані яких були зібрані заздалегідь. Така атака може обходити засоби кібербезпеки, оскільки спеціально націлена на жертву;</p>
+</li>
+<li>
+<p><em>полювання на велику здобич</em> (<em>whaling</em>) орієнтоване на бізнесменів, знаменитостей чи інших осіб, які мають значні активи. Фазі атаки передує фаза ретельного аналізу жертви атаки та чекають сприятливого моменту для крадіжки облікових даних або іншої конфіденційної інформації;</p>
+</li>
+<li>
+<p><em>смсшинг</em> (<em>smishing</em>) є фішингом через <em>SMS</em>-повідомлення, де шахраї маскуються під відомі компанії-надавачі сервісних та інших послуг – <em>Amazon</em>, <em>Нова пошта</em>, <em>Монобанк</em> тощо. Такі повідомлення можуть виглядати дуже особистими, що робить їх особливо ефективними;</p>
+</li>
+<li>
+<p><em>вішинг</em> (<em>vishing</em>) є атакою через телефонні дзвінки, де зловмисники маскуються під співробітників інформаційно-довідкових служб і виманюють персональну інформацію.</p>
+</li></ul>
+<h4>Приклад атаки фішингу</h4>
+<p>Користувач отримує електронний лист, що імітує повідомлення від банку:</p>
+<pre tabindex="0"><code class="language-text">    Dear Customer,
+
+    Please click on the link below to verify your account information:
+    http://fakebank.com/login
+
+    Thank you,
+    Your Bank
+</code></pre>
+<p>Після переходу за посиланням користувач потрапляє на підроблений вебсайт, який виглядає як легітимний. Якщо користувач введе свої дані для входу, вони потраплять до зловмисників.</p>
+<h3>Методи захисту від соціальної інженерії</h3>
+<p>Для захисту від соціальної інженерії важливо навчати користувачів про загрози й методи атак. Окрім цього, необхідно впроваджувати багатофакторну автентифікацію, яка ускладнює зловмисникам отримання доступу навіть за наявності вкрадених даних.</p>
+<h3>Приклад багатофакторної автентифікації</h3>
+<pre tabindex="0"><code class="language-text">    if (user_authenticated &amp;&amp; sms_code_verified) {
+            // Надати доступ до системи
+        }
+</code></pre>
+<p>Навіть якщо зловмисник отримає пароль користувача, йому все одно потрібен буде код підтвердження, відправлений на телефон користувача.</p>
+<h3>Фреймворк <em>Cyber Kill Chain</em></h3>
+<p><em>Cyber Kill Chain</em> фреймворк (розроблений Lockheed Martin<sup id="note-ref-3"><a href="#note-3">3</a></sup>) є моделлю для виявлення та попередження активності кібервторгнень. Модель визначає, що саме має зробити противник, щоб досягти своєї мети. Основна ідея – допомогти кращому розумінню ролей сторін атаки та захисту (Табл. <a href="06.html#tab-6-1">6.1</a>).</p>
+<p>Заслуговують на увагу та вивчення наступні фреймворки та моделі кібербезпеки:</p>
+<ol>
+<li>
+<p><em>MITRE ATT&amp;CK</em> (<em>Adversarial Tactics, Techniques, and Common Knowledge</em>) – база знань, яка містить інформацію про тактики, техніки та процедури (<em>TTPs</em>) кіберзлочинців. Використовується для аналізу загроз, оцінки безпеки та розробки захисних заходів;</p>
+</li>
+<li>
+<p><em>Diamond Model of Intrusion Analysis</em> – модель аналізу кібератак, що описує чотири основні компоненти будь-якої атаки: зловмисник (<em>adversary</em>), жертва (<em>victim</em>), інфраструктура (<em>infrastructure</em>) та методи (<em>capability</em>). Модель допомагає виявляти зв’язки між цими компонентами для кращого реагування на загрози;</p>
+</li>
+<li>
+<p><em>OODA Loop</em> (<em>Observe, Orient, Decide, Act</em>) – модель прийняття рішень, яка використовується в кібербезпеці. Вона описує процес реагування на атаки;</p>
+</li>
+<li>
+<p><em>Purdue Enterprise Reference Architecture</em> (<em>PERA</em>) – архітектурна модель для опису взаємодії різних рівнів систем у промислових мережах. Вона допомагає проєктувати та захищати системи автоматизації на всіх рівнях;</p>
+</li>
+<li>
+<p><em>NIST Cybersecurity Framework</em> – стандарт кібербезпеки від Національного інституту стандартів і технологій (<em>National Institute of Standards and Technology, NIST</em>). Фреймворк включає етапи ідентифікації, захисту, виявлення, реагування та відновлення для управління ризиками кібербезпеки.</p>
+</li></ol>
+<div aria-label="Таблиця 6.1. ЕтапиCyber Kill Chain" class="wide" role="region" tabindex="0"><table id="tab-6-1"><caption>Таблиця 6.1. Етапи <em>Cyber Kill Chain</em></caption><thead><tr><th>Етап</th><th>Опис</th></tr></thead><tbody><tr><td>Розвідка (<em>Reconnaissance</em>)</td><td>Збір максимально можливої інформації про ціль.</td></tr><tr><td>Озброєння (<em>Weaponization</em>)</td><td>Створення шкідливого інструменту, такого як вірус або хробак.</td></tr><tr><td>Доставлення (<em>Delivery</em>)</td><td>Доставлення шкідливого ПЗ жертві через вразливості в системі.</td></tr><tr><td>Експлуатація (<em>Exploitation</em>)</td><td>Використання вразливості для виконання шкідливого коду на системі жертви.</td></tr><tr><td>Інсталяція (<em>Installation</em>)</td><td>Самоінсталяція шкідливого ПЗ та його поширення в середовищі.</td></tr><tr><td>Управління та контроль (<em>Command and Control</em>, <em>C2</em>)</td><td>Створення зворотного каналу до сервера зловмисника.</td></tr><tr><td>Дії на об’єкті (<em>Actions on Objectives</em>)</td><td>Ексфільтрація даних, їх знищення або шифрування для викупу.</td></tr></tbody></table></div>
+<h2 id="section-5">Контрольні запитання</h2>
+<ol>
+<li>
+<p>Що таке шкідливе програмне забезпечення і які його основні види?</p>
+</li>
+<li>
+<p>Як працює вірус або троянська програма, і як вони можуть експлуатувати уразливості?</p>
+</li>
+<li>
+<p>Які методи програмування можуть забезпечити стійкість до шкідливого коду?</p>
+</li>
+<li>
+<p>Як шифрування може допомогти захистити інформацію від атак?</p>
+</li>
+<li>
+<p>Що таке соціальна інженерія і як вона використовується в атаках на користувачів?</p>
+</li>
+<li>
+<p>Які приклади атак на основі соціальної інженерії найбільш поширені?</p>
+</li>
+<li>
+<p>Як фішинг може використовуватися для викрадення конфіденційної інформації?</p>
+</li>
+<li>
+<p>Які методи можна використовувати для захисту від соціальної інженерії?</p>
+</li>
+<li>
+<p>Як працює багатофакторна автентифікація і чому вона важлива для безпеки?</p>
+</li>
+<li>
+<p>Як можна навчати користувачів протидії атакам на основі соціальної інженерії?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-6">Примітки</h2><ol>
+<li id="note-1"><a href="https://www.eicar.org/download-anti-malware-testfile/">https://www.eicar.org/download-anti-malware-testfile/</a>. <a href="#note-ref-1">↩</a></li>
+<li id="note-2"><a href="https://www.microsoft.com/uk-ua/security/business/security-101/what-is-phishing">Microsoft: Що таке фішинг?</a> <a href="#note-ref-2">↩</a></li>
+<li id="note-3"><a href="https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html">https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html</a> <a href="#note-ref-3">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Навігація між темами"><a href="05.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Попередня</span><b>Проблема конкурентності (перегонів)</b></a><a href="07.html"><span>Наступна<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Методи безпечного програмування у мовах програмування</b></a></nav>
+  <div class="attribution">
+  <p>© В. М. Савченко, О. В. Мнушка, НТУ «ХПІ», 2025. ISBN 978-617-05-0553-8.</p>
+  <p>Вебверсія з авторських файлів зі зміненою версткою та навігацією.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89754">Запис у репозитарії ХПІ</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Завдання для самостійної роботи</a><a href="#section-2">Шкідливе програмне забезпечення</a><a href="#section-3">Методи програмування стійкості проти шкідливого коду</a><a href="#section-4">Соціальна інженерія та її вплив на кібербезпеку</a><a href="#section-5">Контрольні запитання</a><a href="#section-6">Примітки</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Угору</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br>Національний технічний університет «Харківський політехнічний інститут»</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Угору"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

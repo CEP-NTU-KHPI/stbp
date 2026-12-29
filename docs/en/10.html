@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Application Security: Cookies, Sessions, and Attacks | MSPT · NTU KhPI</title>
+<meta name="description" content="Web Application Security: Cookies, Sessions, and Attacks. Topic 10 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/en/10.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/10.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/10.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/10.html">
+<meta property="og:title" content="Web Application Security: Cookies, Sessions, and Attacks | MSPT · NTU KhPI"><meta property="og:description" content="Web Application Security: Cookies, Sessions, and Attacks. Topic 10 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/en/10.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-en.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Web Application Security: Cookies, Sessions, and Attacks", "description": "Web Application Security: Cookies, Sessions, and Attacks. Topic 10 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.", "url": "https://cep-ntu-khpi.github.io/stbp/en/10.html", "inLanguage": "en", "isPartOf": {"@type": "Book", "name": "Modern Technologies of Secure Programming", "url": "https://cep-ntu-khpi.github.io/stbp/en/", "isbn": "978-617-05-0554-5"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/en/" class="brand" aria-label="CEP Department, NTU “KhPI” · Home"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>CEP Department<small>NTU “KhPI”</small></span></a> <a class="crumb" href="index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Guide contents</a>
+ <div class="langs" role="group" aria-label="Language"><a href="../uk/10.html" hreflang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</a><i></i><span aria-current="page" lang="en">EN</span></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-en.pdf" aria-label="Download PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-en-10.svg" aria-label="QR code and link · Open on your phone" title="QR code and link · Open on your phone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Open on your phone</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Contents<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Contents"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Introduction</b></a></li>
+<li><a href="01.html"><span>01</span><b>Introduction to the Course</b></a></li>
+<li><a href="02.html"><span>02</span><b>Overview of Secure Programming Methods</b></a></li>
+<li><a href="03.html"><span>03</span><b>Memory Corruption and Buffer Overflows</b></a></li>
+<li><a href="04.html"><span>04</span><b>Code Injections</b></a></li>
+<li><a href="05.html"><span>05</span><b>Concurrency Issues (Race Conditions)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Malware and Social Engineering</b></a></li>
+<li><a href="07.html"><span>07</span><b>Secure Programming Methods in Programming Languages</b></a></li>
+<li><a href="08.html"><span>08</span><b>Virtualization and Cloud Applications</b></a></li>
+<li><a href="09.html"><span>09</span><b>General Issues in Web Application Security</b></a></li>
+<li><a href="10.html" aria-current="page"><span>10</span><b>Web Application Security: Cookies, Sessions, and Attacks</b></a></li>
+<li><a href="11.html"><span>11</span><b>Mobile Application Security</b></a></li>
+<li><a href="12.html"><span>12</span><b>Secure Software Development Lifecycle (SSDLC)</b></a></li>
+<li><a href="13.html"><span>13</span><b>High-Level Security Programming</b></a></li>
+<li><a href="14.html"><span>14</span><b>Analyzing Software Without Access to Source Code</b></a></li>
+<li><a href="15.html"><span>15</span><b>Software and Video Game Protection Methods</b></a></li>
+<li><a href="16.html"><span>16</span><b>Software Protection Based on HMAC and Digital Signatures</b></a></li>
+<li><a href="17.html"><span>§</span><b>List of References</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="index.html">MSPT</a> / Topic 10 of 16</div>
+  <h1>Web Application Security: Cookies, Sessions, and Attacks</h1><div class="prose"><p class="workgoal"><em>The objective is</em> to study authentication mechanisms, cookies, sessions, and related attacks, and to gain practical skills in identifying and mitigating session management vulnerabilities.</p>
+<h2 id="section-1">Tasks for Independent Study</h2>
+<ol>
+<li>
+<p><em>Configure secure cookies</em> using the <code>HttpOnly</code> and <code>Secure</code> flags and explain their advantages.</p>
+</li>
+<li>
+<p><em>Identify vulnerable sessions</em> in a web application using Burp Suite (e.g., check for session ID reuse and predictability).</p>
+</li>
+<li>
+<p><em>Implement CSRF tokens</em> in a login form and verify that the protection works.</p>
+</li>
+<li>
+<p><em>Perform a session hijacking attack</em> in a test environment (explain how the attack works and how to defend against it).</p>
+</li>
+<li>
+<p><em>Explore how JWT (JSON Web Tokens)</em> enhances session security compared to traditional cookie-based sessions.</p>
+</li></ol>
+<h3>Brief Theoretical Background</h3>
+<ol>
+<li>
+<p>Cookies and sessions: fundamentals and security.</p>
+</li>
+<li>
+<p><em>Cross-Site Request Forgery</em> (<em>CSRF</em>) attacks.</p>
+</li>
+<li>
+<p><em>XML External Entity</em> (<em>XXE</em>) attacks.</p>
+</li>
+<li>
+<p>Redirection and its security implications.</p>
+</li></ol>
+<h2 id="section-2">Cookies and Sessions: Basic Concepts and Security</h2>
+<p>Cookies are small text files stored in the user's browser that contain information used for authentication, preferences, or tracking activity. Sessions are a mechanism that allows the server to identify the user across multiple requests. Cookies are often used to store session identifiers.</p>
+<p>Google plans to gradually phase out third-party cookies in its <em>Chrome</em> browser as part of the <em>Privacy Sandbox</em> initiative. The primary goal is to protect users' privacy and give them more control over how their data is used. The phase-out will start in 2024. While third-party cookies will be phased out, <em>first-party cookies</em> will remain active to support internal website functions such as maintaining sessions and user preferences. Additionally, Google is developing new technologies, such as <em>FLoC</em> (Federated Learning of Cohorts) and <em>Topics API</em>, to support advertising without compromising user privacy [<a href="17.html#ref-31">31</a>, <a href="17.html#ref-32">32</a>, <a href="17.html#ref-33">33</a>].</p>
+<p>The main security issues related to cookies and sessions include:</p>
+<ul>
+<li>
+<p><em>Session Hijacking</em>  –  Attackers can steal session identifiers and gain access to the user's account.</p>
+</li>
+<li>
+<p><em>Insecure Cookies</em>  –  Unprotected cookies can be transmitted over an unencrypted connection or used for malicious purposes.</p>
+</li></ul>
+<h3>Example of Secure Cookie Configuration in PHP</h3>
+<pre tabindex="0"><code class="language-text">    setcookie('session_id', $sessionId, [
+            'secure' =&gt; true,        // HTTPS only
+            'httponly' =&gt; true,      // Not accessible via JavaScript
+            'samesite' =&gt; 'Strict'   // Prevents CSRF
+        ]);
+</code></pre>
+<p>This example shows how to configure cookies for security: the <code>secure</code>, <code>httponly</code>, and <code>samesite</code> attributes help prevent cookie-related attacks.</p>
+<p>In terms of cybersecurity, using cookies can compromise the security of web applications:</p>
+<ul>
+<li>
+<p><em>CVE-2023-26136</em>: Vulnerability in the tough-cookie package allows ``Prototype Pollution'' through improper handling of cookies when <code>rejectPublicSuffixes=false</code>. This may enable attackers to manipulate objects in the system, leading to unpredictable consequences during code execution on the server.</p>
+</li>
+<li>
+<p><em>CVE-2023-46218</em>: Vulnerability in <em>curl</em> allows setting ``super-cookies'' using mixed uppercase and lowercase letters in the domain. This may result in cookies being transmitted to unrelated sites and domains, creating serious security issues.</p>
+</li>
+<li>
+<p><em>CWE-539: Use of Persistent Cookies Containing Sensitive Information</em>: Vulnerability related to storing sensitive information in persistent cookies, which may include session identifiers or even passwords, leading to data leakage if the cookies are intercepted or compromised.</p>
+</li>
+<li>
+<p><em>CWE-1275: Sensitive Cookie with Improper SameSite Attribute</em>: Vulnerability associated with improper configuration of the <em>SameSite</em> attribute, allowing <em>CSRF</em> attacks. If the <em>SameSite</em> attribute is not configured correctly, cookies may be used to send malicious requests on behalf of the user.</p>
+</li></ul>
+<h2 id="section-3">CSRF (Cross-Site Request Forgery) Attacks</h2>
+<p><em>CWE-352: Cross-Site Request Forgery (CSRF).</em> If a web server is designed to accept client requests without a mechanism for verifying whether the request was intentional, an attacker may trick a client into unintentionally sending a request to the web server that will be processed as authentic. This can be done via URLs, image loading, <em>XMLHttpRequest</em>, etc., potentially leading to data leakage or unintended code execution<sup id="note-ref-1"><a href="#note-1">1</a></sup>.</p>
+<p>Thus, <em>CSRF</em> is an attack where an attacker tricks a user into performing unwanted actions on a website where the user is already authenticated. For example, an attacker may create a fake form that submits a password change request without direct access to the user's account.</p>
+<h3>CSRF Attack Example</h3>
+<pre tabindex="0"><code class="language-text">    &lt;form action="http://victim.com/change-password" method="POST"&gt;
+    &lt;input type="hidden" name="password" value="newpassword"&gt;
+    &lt;input type="submit" value="Submit"&gt;
+    &lt;/form&gt;
+</code></pre>
+<p>A user who is already authenticated on <code>victim.com</code> might accidentally click this link, and their password would be changed to <code>newpassword</code> if the site is not protected against <em>CSRF</em>.</p>
+<h3>CSRF Protection Methods</h3>
+<ul>
+<li>
+<p>Use <em>CSRF</em> tokens.</p>
+</li>
+<li>
+<p>Configure the <code>SameSite</code> attribute for cookies.</p>
+</li>
+<li>
+<p>Check <em>HTTP</em> headers to detect suspicious requests.</p>
+</li></ul>
+<h3>Example of CSRF Protection in PHP</h3>
+<pre tabindex="0"><code class="language-text">    if ($_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+            die('CSRF attack detected!');
+        }
+</code></pre>
+<p>This code checks for the presence of a <em>CSRF</em> token in the request and compares it to the token stored in the session.</p>
+<h2 id="section-4">XXE (XML External Entity) Attacks</h2>
+<p><em>CWE-611: Improper Restriction of XML External Entity Reference</em>. <em>XML</em> documents may optionally contain a <em>Document Type Definition (DTD)</em> that allows defining XML entities. An entity can be defined by specifying a substitution string in the form of a <em>URI</em>. The <em>XML</em> parser may access the content of this <em>URI</em> and insert it back into the <em>XML</em> document for further processing<sup id="note-ref-2"><a href="#note-2">2</a></sup>.</p>
+<p>An attacker may use an <em>XML</em> file with an external entity pointing to a <em>URI</em> like <code>file://</code> to force the application to access a local file's content. For instance, the <em>URI</em> <code>file:///c:/winnt/win.ini</code> may refer to a configuration file in <em>Windows</em>, or <code>file:///etc/passwd</code> may refer to a password file in Unix. It is also possible to use <em>URIs</em> of other protocols, such as <code>http://</code>, to send requests to remote servers, bypassing restrictions or concealing the attack source. The content of such files may be inadvertently displayed in the application, revealing sensitive information.</p>
+<h3>Vulnerable XML Example</h3>
+<pre tabindex="0"><code class="language-text">    &lt;?xml version="1.0" encoding="ISO-8859-1"?&gt;
+    &lt;!DOCTYPE foo [
+            &lt;!ELEMENT foo ANY &gt;
+            &lt;!ENTITY xxe SYSTEM "file:///etc/passwd" &gt;]&gt;
+    &lt;foo&gt;&amp;xxe;&lt;/foo&gt;
+</code></pre>
+<p>In this example, the <em>XML</em> document attempts to access the <code>/etc/passwd</code> file, potentially leading to information leakage.</p>
+<h3>Protection Against XXE Attacks</h3>
+<p>Disabling external entities in <em>XML</em> parsers and using secure libraries for <em>XML</em> processing are key methods to protect against such vulnerabilities.</p>
+<h3>Example of XXE Protection in Java</h3>
+<pre tabindex="0"><code class="language-text">    DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+    dbf.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+</code></pre>
+<p>This code disables the processing of external entities in XML documents, protecting the system from <em>XXE</em> attacks.</p>
+<h2 id="section-5">Redirects and Their Security</h2>
+<p>Redirects are a common feature of web applications that can be used to direct users to other pages or sites. However, if redirects are not properly controlled, attackers can exploit them for phishing attacks or to redirect users to malicious websites.</p>
+<p><em>CWE-601: URL Redirection to Untrusted Site ('Open Redirect')</em>, refers to a vulnerability where a web application accepts a user-supplied <em>URL</em> and uses it for redirection without proper validation. This can lead to phishing attacks, where an attacker manipulates the <em>URL</em> to trick users into visiting a malicious site that appears legitimate but steals their data or executes harmful code<sup id="note-ref-3"><a href="#note-3">3</a></sup>.</p>
+<h3>Example of Vulnerable Redirect</h3>
+<pre tabindex="0"><code class="language-text">    header('Location: ' . $_GET['url']);
+</code></pre>
+<p>This code redirects the user to any <em>URL</em> specified in the request, which can be exploited for an attack.</p>
+<h3>Protection Against Unsafe Redirects</h3>
+<ul>
+<li>
+<p>Validate URLs before performing a redirect.</p>
+</li>
+<li>
+<p>Use a whitelist of allowed safe URLs.</p>
+</li></ul>
+<h3>Example of Safe Redirect</h3>
+<pre tabindex="0"><code class="language-text">    $allowed_urls = ['home.php', 'profile.php'];
+    if (in_array($_GET['url'], $allowed_urls)) {
+        header('Location: ' . $_GET['url']);
+    }
+</code></pre>
+<p>In this example, the redirect is performed only to safe URLs from the list of allowed ones.</p>
+<h2 id="section-6">Review Questions</h2>
+<ol>
+<li>
+<p>What are <em>cookies</em>, and how can they be configured to secure a web application?</p>
+</li>
+<li>
+<p>What security issues arise with the use of <em>sessions</em>?</p>
+</li>
+<li>
+<p>What is a <em>CSRF</em> attack, and how can a web application be protected against it?</p>
+</li>
+<li>
+<p>What is an <em>XXE</em> attack, and how can it be prevented?</p>
+</li>
+<li>
+<p>How can unsafe <em>redirects</em> be used in phishing attacks?</p>
+</li>
+<li>
+<p>How can <em>session hijacking</em> be prevented?</p>
+</li>
+<li>
+<p>Which <em>cookie attributes</em> can help prevent security-related attacks?</p>
+</li>
+<li>
+<p>What methods can be used to ensure the security of <em>redirects</em> in web applications?</p>
+</li>
+<li>
+<p>How can <em>CSRF tokens</em> be used correctly in web applications?</p>
+</li>
+<li>
+<p>Which <em>XML libraries</em> can be used to prevent <em>XXE</em> attacks?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-7">Notes</h2><ol>
+<li id="note-1"><a href="https://cwe.mitre.org/data/definitions/352.html">https://cwe.mitre.org/data/definitions/352.html</a> <a href="#note-ref-1">↩</a></li>
+<li id="note-2"><a href="https://cwe.mitre.org/data/definitions/611.html">https://cwe.mitre.org/data/definitions/611.html</a> <a href="#note-ref-2">↩</a></li>
+<li id="note-3"><a href="https://cwe.mitre.org/data/definitions/601.html">https://cwe.mitre.org/data/definitions/601.html</a> <a href="#note-ref-3">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Topic navigation"><a href="09.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span><b>General Issues in Web Application Security</b></a><a href="11.html"><span>Next<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Mobile Application Security</b></a></nav>
+  <div class="attribution">
+  <p>© V. M. Savchenko, O. V. Mnushka, NTU “KhPI”, 2025. ISBN 978-617-05-0554-5.</p>
+  <p>Web edition prepared from the authors’ files with adapted layout and navigation.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89755">KhPI repository record</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>On this page</p><a href="#section-1">Tasks for Independent Study</a><a href="#section-2">Cookies and Sessions: Basic Concepts and Security</a><a href="#section-3">CSRF (Cross-Site Request Forgery) Attacks</a><a href="#section-4">XXE (XML External Entity) Attacks</a><a href="#section-5">Redirects and Their Security</a><a href="#section-6">Review Questions</a><a href="#section-7">Notes</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Back to top</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Department of Computer Engineering and Programming</strong><br>National Technical University “Kharkiv Polytechnic Institute”</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Department website <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtualization and Cloud Applications | MSPT · NTU KhPI</title>
+<meta name="description" content="Virtualization and Cloud Applications. Topic 8 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/en/08.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/08.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/08.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/08.html">
+<meta property="og:title" content="Virtualization and Cloud Applications | MSPT · NTU KhPI"><meta property="og:description" content="Virtualization and Cloud Applications. Topic 8 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/en/08.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-en.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Virtualization and Cloud Applications", "description": "Virtualization and Cloud Applications. Topic 8 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.", "url": "https://cep-ntu-khpi.github.io/stbp/en/08.html", "inLanguage": "en", "isPartOf": {"@type": "Book", "name": "Modern Technologies of Secure Programming", "url": "https://cep-ntu-khpi.github.io/stbp/en/", "isbn": "978-617-05-0554-5"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/en/" class="brand" aria-label="CEP Department, NTU “KhPI” · Home"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>CEP Department<small>NTU “KhPI”</small></span></a> <a class="crumb" href="index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Guide contents</a>
+ <div class="langs" role="group" aria-label="Language"><a href="../uk/08.html" hreflang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</a><i></i><span aria-current="page" lang="en">EN</span></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-en.pdf" aria-label="Download PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-en-08.svg" aria-label="QR code and link · Open on your phone" title="QR code and link · Open on your phone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Open on your phone</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Contents<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Contents"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Introduction</b></a></li>
+<li><a href="01.html"><span>01</span><b>Introduction to the Course</b></a></li>
+<li><a href="02.html"><span>02</span><b>Overview of Secure Programming Methods</b></a></li>
+<li><a href="03.html"><span>03</span><b>Memory Corruption and Buffer Overflows</b></a></li>
+<li><a href="04.html"><span>04</span><b>Code Injections</b></a></li>
+<li><a href="05.html"><span>05</span><b>Concurrency Issues (Race Conditions)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Malware and Social Engineering</b></a></li>
+<li><a href="07.html"><span>07</span><b>Secure Programming Methods in Programming Languages</b></a></li>
+<li><a href="08.html" aria-current="page"><span>08</span><b>Virtualization and Cloud Applications</b></a></li>
+<li><a href="09.html"><span>09</span><b>General Issues in Web Application Security</b></a></li>
+<li><a href="10.html"><span>10</span><b>Web Application Security: Cookies, Sessions, and Attacks</b></a></li>
+<li><a href="11.html"><span>11</span><b>Mobile Application Security</b></a></li>
+<li><a href="12.html"><span>12</span><b>Secure Software Development Lifecycle (SSDLC)</b></a></li>
+<li><a href="13.html"><span>13</span><b>High-Level Security Programming</b></a></li>
+<li><a href="14.html"><span>14</span><b>Analyzing Software Without Access to Source Code</b></a></li>
+<li><a href="15.html"><span>15</span><b>Software and Video Game Protection Methods</b></a></li>
+<li><a href="16.html"><span>16</span><b>Software Protection Based on HMAC and Digital Signatures</b></a></li>
+<li><a href="17.html"><span>§</span><b>List of References</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="index.html">MSPT</a> / Topic 8 of 16</div>
+  <h1>Virtualization and Cloud Applications</h1><div class="prose"><p class="workgoal"><em>The objective is</em> to become familiar with security issues in cloud technologies and virtualization, and to develop practical skills using tools for vulnerability analysis.</p>
+<h2 id="section-1">Tasks for Independent Study</h2>
+<ol>
+<li>
+<p><em>Set up an isolated environment using Docker</em> for application testing (create a <code>Dockerfile</code>, use <code>Docker Compose</code>, and build an image).</p>
+</li>
+<li>
+<p><em>Analyze security risks</em> in cloud infrastructure (<em>AWS</em> or <em>Azure</em>) and compile a list of possible attack vectors.</p>
+</li>
+<li>
+<p><em>Explore access control policies for virtual machines in VMware</em> using role-based access control (<em>RBAC</em>).</p>
+</li>
+<li>
+<p><em>Perform a penetration test of a cloud application</em> using <em>OWASP ZAP</em> and document the discovered vulnerabilities.</p>
+</li>
+<li>
+<p><em>Compare the security of Docker containers and virtual machines</em>, focusing on isolation levels and hypervisors.</p>
+</li></ol>
+<h3>Brief Theoretical Background</h3>
+<ol>
+<li>
+<p><em>Virtual machines</em> and their security mechanisms.</p>
+</li>
+<li>
+<p><em>Process isolation</em> and permissions as protection methods.</p>
+</li>
+<li>
+<p><em>Cloud application architecture</em>.</p>
+</li>
+<li>
+<p><em>Data privacy issues</em> in cloud services.</p>
+</li></ol>
+<h2 id="section-2">Virtual Machines and Their Security Measures</h2>
+<p><em>Virtualization</em> is a technology used to create virtual representations of servers, storage, networks, and other physical machines (Table <a href="08.html#tab-8-1">8.1</a>, Figure <a href="08.html#fig-8-1">8.1</a>). Virtual software simulates the functions of physical hardware to run multiple virtual machines on a single physical machine simultaneously. The use of virtualization allows modern companies to optimize their computing resources, including transitioning to full use of cloud services. With virtualization in the form of cloud services, companies can completely abandon the use of physical servers, simplifying infrastructure maintenance [<a href="17.html#ref-27">27</a>].</p>
+<div aria-label="Table 8.1. Types of Virtualization" class="wide" role="region" tabindex="0"><table id="tab-8-1"><caption>Table 8.1. Types of Virtualization</caption><thead><tr><th>Type of Virtualization</th><th>Brief Description</th></tr></thead><tbody><tr><td>Application Virtualizatioz</td><td>Allows running applications in isolated environments, independent of the OS or hardware.</td></tr><tr><td>Network Virtualization</td><td>Creating virtual network infrastructures based on physical networks for flexible traffic management.</td></tr><tr><td>Desktop Virtualization</td><td>Allows users to access remote desktops from any device.</td></tr><tr><td>Storage Virtualization</td><td>Combines physical storage resources into virtual ones to simplify data management.</td></tr><tr><td>Server Virtualization</td><td>Enables running multiple virtual servers on a single physical server for increased efficiency.</td></tr><tr><td>Data Virtualization</td><td>Allows access to data regardless of its physical location or format.</td></tr></tbody></table></div>
+<p><em>Virtual Machines (VM)</em> are tools for creating isolated execution environments on a single physical computer. They allow multiple operating systems (<em>guest OS</em>) to run simultaneously on a single server (<em>host OS</em>). Each guest OS operates in its own isolated environment, provided by a hypervisor. Virtualization offers certain security advantages, as the isolation between virtual machines prevents one system from interfering with another's operation (Fig. <a href="08.html#fig-8-1">8.1</a>).</p>
+<figure id="fig-8-1"><img alt="Virtualization" src="../media/en-virt2.png"/><figcaption>Figure 8.1. Virtualization</figcaption></figure>
+<p>Technical aspects of isolation include using different levels of virtualization, such as type 1 hypervisors (<em>bare-metal</em>) and type 2 hypervisors (running on top of the host operating system). Type 1 hypervisors, like <em>VMware ESXi</em> or <em>Microsoft Hyper-V</em>, provide more efficient isolation and performance due to direct access to hardware. In contrast, type 2 hypervisors, such as <em>VirtualBox</em> or <em>VMware Workstation</em>, run on top of the host OS, which can introduce additional overhead.</p>
+<p>Additionally, hardware virtualization supported by modern processors, such as Intel VT-x or AMD-V, provides an even higher level of security and isolation between virtual machines, minimizing the risk of escaping the isolated environment (<em>VM escape</em>).</p>
+<p>Key security measures for virtual machines include:</p>
+<ul>
+<li>
+<p><em>Hypervisor security</em>, including protection against breakout attacks.</p>
+</li>
+<li>
+<p><em>Isolation</em>, segmentation, and micro-segmentation of resources, ensuring that each <em>VM</em> uses a specific portion of processor time, memory, and other resources, making direct access between <em>VMs</em> impossible.</p>
+</li>
+<li>
+<p><em>Network security</em> through the use of intrusion detection (<em>IDS</em>) and intrusion prevention systems (<em>IPS</em>).</p>
+</li>
+<li>
+<p><em>Secure data storage</em> and recovery mechanisms.</p>
+</li>
+<li>
+<p>Regular updates of security patches.</p>
+</li></ul>
+<p>These methods ensure the fine-tuning and administration of security in virtual environments and their stable operation.</p>
+<h2 id="section-3">Process Isolation and Memory Management in Protected Mode</h2>
+<p><em>Process isolation</em> is a fundamental element of ensuring security both in virtualized environments and on physical servers. In operating systems, each process runs in its own address space, protecting it from unauthorized access by other processes. This means that each process does not have access to the memory of other processes, and access to hardware resources is strictly controlled.</p>
+<p><em>Process isolation</em> is supported both at the hardware and software levels. Modern processors have multiple <em>protection rings</em>, providing processes with different levels of privileges. For example, in x86 architecture processors, there are four rings:</p>
+<ul>
+<li>
+<p><em>Ring 0</em>  –  the most privileged level, where the operating system kernel runs. This level has full access to all hardware resources.</p>
+</li>
+<li>
+<p><em>Rings 1 and 2</em>  –  used for drivers and services with intermediate privilege levels.</p>
+</li>
+<li>
+<p><em>Ring 3</em>  –  designated for unprivileged user processes, which do not have direct access to hardware and can interact with resources only through system calls.</p>
+</li></ul>
+<h3>Memory Management</h3>
+<p>To implement process isolation in operating systems, technologies such as <em>virtual memory</em> are used. Virtual memory allows each process to have its own <em>virtual address space</em>, mapped to physical memory using page tables. This scheme protects one process's memory from being accessed by other processes and allows for efficient use of the available physical memory.</p>
+<p>In <em>protected mode</em>, supported by most modern x86-64 architecture processors, operating systems have full control over memory allocation and management. Processes execute in isolated environments, and access to critical resources (e.g., input/output devices or system resources) is only performed through system calls to the <em>OS kernel</em>.</p>
+<p>Processes in protected mode run with different privilege levels, regulated through <em>protection rings</em>. This provides reliable isolation between privileged and unprivileged processes. For example, if a user process requires access to privileged resources, it must invoke the appropriate kernel function operating at <em>ring 0</em>, ensuring controlled access.</p>
+<p>In the context of virtualization, such as with <em>hypervisors</em> and <em>containers</em> (e.g., <em>Docker</em>), this isolation mechanism is complemented by additional levels of resource allocation at the hardware level. Containers enable the execution of isolated processes with their own system resources, such as file systems and network interfaces, providing an extra level of security.</p>
+<p>In addition to isolation, correctly setting permissions for users and processes is crucial to avoid privilege escalation.</p>
+<p>Methods for ensuring isolation include:</p>
+<ul>
+<li>
+<p><em>Containers</em> (e.g., <em>Docker</em>) provide an isolated environment that allows each container to operate independently of others. Containers also ensure a consistent environment and a ready set of tools for the developer.</p>
+</li>
+<li>
+<p><em>Application virtualization</em>, such as <em>VMware ThinApp</em>, <em>Turbo Studio</em> (formerly <em>Spoon Studio</em> and <em>Xenocode Studio</em>) on <em>Windows</em>, and <em>AppImage</em> on <em>Linux</em>. These applications run in a container but appear as regular programs and do not require installation.</p>
+</li>
+<li>
+<p><em>Access Control Lists (ACLs)</em> are used to set permissions for files and processes. This ensures that only authorized users can access specific resources.</p>
+</li></ul>
+<p>Despite the advantages of virtualization, this technology is also constantly under attack. For example, Table <a href="08.html#tab-8-2">8.2</a> lists some typical vulnerabilities of various hypervisors over recent years.</p>
+<div aria-label="Table 8.2. Virtualization Software Vulnerabilities" class="wide" role="region" tabindex="0"><table id="tab-8-2"><caption>Table 8.2. Virtualization Software Vulnerabilities</caption><thead><tr><th>CVE</th><th>Product</th><th>Description</th></tr></thead><tbody><tr><td><em>CVE-2024-43575</em></td><td><em>Hyper-V</em></td><td>Denial of Service (DoS) vulnerability in <em>Microsoft Hyper-V</em>, which can cause a system crash due to specially crafted requests.</td></tr><tr><td><em>CVE-2023-21990</em></td><td><em>VirtualBox</em></td><td>Vulnerability in <em>Oracle VirtualBox</em>, allowing a privileged local user to compromise <em>VirtualBox</em>, potentially leading to full control over the system.</td></tr><tr><td><em>CVE-2022-39423</em></td><td><em>VirtualBox</em></td><td>Vulnerability in <em>VirtualBox</em> (versions up to 6.1.38), allowing unauthorized access to data or full system takeover.</td></tr><tr><td><em>CVE-2021-28476</em></td><td><em>Hyper-V</em></td><td>Critical vulnerability in <em>Hyper-V</em>, enabling remote attackers to execute arbitrary code through the vmswitch component.</td></tr><tr><td><em>CVE-2022-23825</em></td><td><em>Hyper-V</em></td><td>Speculative execution vulnerability (similar to Spectre) that may lead to information leakage in <em>Hyper-V</em> virtual machines.</td></tr><tr><td><em>CVE-2023-2085</em></td><td><em>VirtualBox</em></td><td>Vulnerability in <em>VirtualBox</em>, allowing a VM escape and access to the host system.</td></tr><tr><td><em>CVE-2022-21900</em></td><td><em>Hyper-V</em></td><td>Vulnerability in <em>Hyper-V</em>, allowing security bypass and data leakage between virtual machines.</td></tr><tr><td><em>CVE-2023-21982</em></td><td><em>VirtualBox</em></td><td>Vulnerability in <em>VirtualBox</em>, allowing security restrictions to be bypassed and unauthorized access to the host system from the guest OS.</td></tr><tr><td><em>CVE-2020-4006</em></td><td><em>VMware</em></td><td>Remote code execution vulnerability in <em>VMware ESXi</em>, allowing an attacker to execute arbitrary commands via the OpenSLP service.</td></tr><tr><td><em>CVE-2022-29900</em></td><td><em>Hyper-V</em></td><td>Vulnerability related to speculative execution (<em>RETbleed</em>), potentially leading to information leakage through side-channel attacks.</td></tr></tbody></table></div>
+<h2 id="section-4">Cloud Application Architecture</h2>
+<p>Cloud applications and services can be built on multiple levels, which significantly impacts the capabilities of such applications as well as the qualifications of the application or service user. At the lowest, physical level (<em>Physical layer</em>), real hardware is used, including servers, data storage, network infrastructure, etc. At the next, infrastructure level (<em>Infrastructure layer</em>), basic computing resources necessary for cloud application functionality are provided, such as the number of processors, memory capacity, and disk space. At the platform level (<em>Platform layer</em>), a ready-to-deploy system serves as the foundation for development, such as a configured operating system with installed libraries and frameworks for developers. Finally, at the highest level – the application layer (<em>Application layer</em>) – user applications operate.</p>
+<p>It should be noted that cloud computing architecture is complex and includes not only the services we will discuss below but also many technical implementation details (Fig. <a href="08.html#fig-8-2">8.2</a>, [<a href="17.html#ref-28">28</a>]).</p>
+<p>Platforms can be classified based on the service delivery model:</p>
+<ul>
+<li>
+<p><em>IaaS</em> (<em>Infrastructure as a Service</em>)  –  provides basic computing resources. Examples of such platforms include <em>Amazon Web Services (AWS)</em> by Amazon, <em>Microsoft Azure</em> by Microsoft, and <em>Google Cloud Platform</em> by Google.</p>
+</li>
+<li>
+<p><em>PaaS</em> (<em>Platform as a Service</em>)  –  creates an environment for software development and management. Examples of <em>PaaS</em> platforms include <em>AWS Elastic Beanstalk</em> by Amazon, <em>Azure App Service</em> by Microsoft, and <em>Google App Engine</em> by Google.</p>
+</li>
+<li>
+<p><em>SaaS</em> (<em>Software as a Service</em>)  –  provides ready-to-use applications that can be used without the need for installation or management, such as <em>Microsoft 365</em> and <em>Google Workspace</em>.</p>
+</li></ul>
+<p>It is worth noting that the provided list of services is not exhaustive – there is a trend today to move most services to the cloud.</p>
+<h2 id="section-5">Cloud Applications (SaaS): Multi-layered Architecture and Security</h2>
+<p><em>Cloud applications</em> (<em>SaaS</em>) are typically built using a multi-layered architecture that includes the <em>frontend</em> (user interface), <em>backend</em> (data processing servers), <em>databases</em>, and <em>network resources</em>. The main element of security in cloud applications is a clear division of roles and permissions, as well as the provision of proper authentication and encryption.</p>
+<p>A typical architecture of SaaS cloud applications:</p>
+<ul>
+<li>
+<p><em>Frontend</em>  –  the interface through which the user interacts with the cloud application, usually via a web browser or mobile app. <em>Frontend</em> security is ensured through the use of <em>TLS</em> (<em>Transport Layer Security</em>) to protect traffic.</p>
+</li>
+<li>
+<p><em>Backend</em>  –  servers that process user requests, manage business logic, and access <em>databases</em>. <em>Backend</em> security involves access control, authentication, and the use of isolated environments for code execution.</p>
+</li>
+<li>
+<p><em>Databases</em>  –  store users' sensitive data. Data should be encrypted both at rest and in transit.</p>
+</li></ul>
+<figure id="fig-8-2"><img alt="NIST Cloud Computing Reference Architecture [28]" src="../media/en-nist_cloud_ref.jpg"/><figcaption>Figure 8.2. NIST Cloud Computing Reference Architecture [<a href="17.html#ref-28">28</a>]</figcaption></figure>
+<h3>Example Architecture on AWS</h3>
+<p>On the <em>AWS</em> platform, a cloud application may use an <em>Elastic Load Balancer</em> to distribute traffic among <em>EC2</em> servers, <em>Amazon RDS</em> for data storage, and <em>S3</em> for static files. Each component is isolated and has its own security policies to ensure an appropriate level of protection.</p>
+<h2 id="section-6">Data Privacy Issues on Cloud Services</h2>
+<p>One of the main challenges of using cloud services is ensuring the privacy and security of data. User data may be stored on remote servers located in different parts of the world, raising questions about who has access to this data and how it can be protected.</p>
+<p>Key privacy issues include:</p>
+<ul>
+<li>
+<p>Control over data in the cloud environment is entrusted to the cloud service provider, which may pose risks of unauthorized access.</p>
+</li>
+<li>
+<p>Encryption of data both during transmission (<em>TLS</em>) and at rest (<em>AES</em>) can ensure data confidentiality.</p>
+</li>
+<li>
+<p>Different countries have specific laws regarding the processing and storage of personal data, so cloud service providers must comply with standards such as GDPR.</p>
+</li></ul>
+<h3>Example of Data Encryption on AWS</h3>
+<p>On <em>AWS</em>, <em>KMS</em> (Key Management Service) can be used to encrypt sensitive data:</p>
+<pre tabindex="0"><code class="language-text">    aws kms encrypt  -- key-id alias/my-key  -- plaintext fileb://data.txt  -- output text  -- query CiphertextBlob
+</code></pre>
+<p>This example shows how to encrypt a file using keys stored in <em>KMS</em>. This helps protect the data even in the case of unauthorized access to physical media.</p>
+<h2 id="section-7">Review Questions</h2>
+<ol>
+<li>
+<p>What are <em>virtual machines</em>, and how do they help ensure security?</p>
+</li>
+<li>
+<p>What are the advantages and disadvantages of <em>process isolation</em> compared to <em>virtual machines</em>?</p>
+</li>
+<li>
+<p>What are the main components of a typical <em>cloud application architecture</em>, and how do they interact?</p>
+</li>
+<li>
+<p>What privacy issues arise when using <em>cloud services</em>?</p>
+</li>
+<li>
+<p>How does <em>data encryption</em> help protect confidential information in the cloud?</p>
+</li>
+<li>
+<p>What technologies can be used for <em>data encryption</em> on <em>cloud platforms</em>?</p>
+</li>
+<li>
+<p>What are the main <em>authentication methods</em> used in <em>cloud applications</em>?</p>
+</li>
+<li>
+<p>What are the advantages and risks of using <em>containers</em> compared to <em>virtual machines</em>?</p>
+</li>
+<li>
+<p>How can <em>cloud applications</em> be made compliant with regulatory requirements (e.g., <em>GDPR</em>)?</p>
+</li>
+<li>
+<p>How can isolation and security between <em>virtual machines</em> be configured on a <em>cloud platform</em>?</p>
+</li></ol></div></article>
+  <nav class="step" aria-label="Topic navigation"><a href="07.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span><b>Secure Programming Methods in Programming Languages</b></a><a href="09.html"><span>Next<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>General Issues in Web Application Security</b></a></nav>
+  <div class="attribution">
+  <p>© V. M. Savchenko, O. V. Mnushka, NTU “KhPI”, 2025. ISBN 978-617-05-0554-5.</p>
+  <p>Web edition prepared from the authors’ files with adapted layout and navigation.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89755">KhPI repository record</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>On this page</p><a href="#section-1">Tasks for Independent Study</a><a href="#section-2">Virtual Machines and Their Security Measures</a><a href="#section-3">Process Isolation and Memory Management in Protected Mode</a><a href="#section-4">Cloud Application Architecture</a><a href="#section-5">Cloud Applications (SaaS): Multi-layered Architecture and Security</a><a href="#section-6">Data Privacy Issues on Cloud Services</a><a href="#section-7">Review Questions</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Back to top</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Department of Computer Engineering and Programming</strong><br>National Technical University “Kharkiv Polytechnic Institute”</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Department website <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

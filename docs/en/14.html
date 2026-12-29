@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyzing Software Without Access to Source Code | MSPT · NTU KhPI</title>
+<meta name="description" content="Analyzing Software Without Access to Source Code. Topic 14 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/en/14.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/14.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/14.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/14.html">
+<meta property="og:title" content="Analyzing Software Without Access to Source Code | MSPT · NTU KhPI"><meta property="og:description" content="Analyzing Software Without Access to Source Code. Topic 14 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/en/14.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-en.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Analyzing Software Without Access to Source Code", "description": "Analyzing Software Without Access to Source Code. Topic 14 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.", "url": "https://cep-ntu-khpi.github.io/stbp/en/14.html", "inLanguage": "en", "isPartOf": {"@type": "Book", "name": "Modern Technologies of Secure Programming", "url": "https://cep-ntu-khpi.github.io/stbp/en/", "isbn": "978-617-05-0554-5"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/en/" class="brand" aria-label="CEP Department, NTU “KhPI” · Home"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>CEP Department<small>NTU “KhPI”</small></span></a> <a class="crumb" href="index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Guide contents</a>
+ <div class="langs" role="group" aria-label="Language"><a href="../uk/14.html" hreflang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</a><i></i><span aria-current="page" lang="en">EN</span></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-en.pdf" aria-label="Download PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-en-14.svg" aria-label="QR code and link · Open on your phone" title="QR code and link · Open on your phone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Open on your phone</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Contents<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Contents"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Introduction</b></a></li>
+<li><a href="01.html"><span>01</span><b>Introduction to the Course</b></a></li>
+<li><a href="02.html"><span>02</span><b>Overview of Secure Programming Methods</b></a></li>
+<li><a href="03.html"><span>03</span><b>Memory Corruption and Buffer Overflows</b></a></li>
+<li><a href="04.html"><span>04</span><b>Code Injections</b></a></li>
+<li><a href="05.html"><span>05</span><b>Concurrency Issues (Race Conditions)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Malware and Social Engineering</b></a></li>
+<li><a href="07.html"><span>07</span><b>Secure Programming Methods in Programming Languages</b></a></li>
+<li><a href="08.html"><span>08</span><b>Virtualization and Cloud Applications</b></a></li>
+<li><a href="09.html"><span>09</span><b>General Issues in Web Application Security</b></a></li>
+<li><a href="10.html"><span>10</span><b>Web Application Security: Cookies, Sessions, and Attacks</b></a></li>
+<li><a href="11.html"><span>11</span><b>Mobile Application Security</b></a></li>
+<li><a href="12.html"><span>12</span><b>Secure Software Development Lifecycle (SSDLC)</b></a></li>
+<li><a href="13.html"><span>13</span><b>High-Level Security Programming</b></a></li>
+<li><a href="14.html" aria-current="page"><span>14</span><b>Analyzing Software Without Access to Source Code</b></a></li>
+<li><a href="15.html"><span>15</span><b>Software and Video Game Protection Methods</b></a></li>
+<li><a href="16.html"><span>16</span><b>Software Protection Based on HMAC and Digital Signatures</b></a></li>
+<li><a href="17.html"><span>§</span><b>List of References</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="index.html">MSPT</a> / Topic 14 of 16</div>
+  <h1>Analyzing Software Without Access to Source Code</h1><div class="prose"><p class="workgoal"><em>The objective is</em> to understand the principles of reverse engineering and its application in security, and to gain practical skills in using reverse engineering tools.</p>
+<h2 id="section-1">Tasks for Independent Study</h2>
+<ol>
+<li>
+<p><em>Analyze a binary file</em> using <em>IDA Pro</em> or <em>Ghidra</em> (identify entry points and main functions).</p>
+</li>
+<li>
+<p><em>Locate encryption functions</em> in the reverse-engineered code and try to understand the algorithm being used.</p>
+</li>
+<li>
+<p><em>Write a patch</em> to modify the program's behavior (e.g., bypassing license key verification).</p>
+</li>
+<li>
+<p><em>Explore code obfuscation techniques</em> such as <em>packers</em>, <em>string encryption</em>, or <em>code virtualization</em> used to prevent reverse engineering.</p>
+</li>
+<li>
+<p><em>Perform malware analysis</em> using a <em>debugger</em> such as <em>OllyDbg</em> or <em>x64dbg</em>, focusing on key execution points.</p>
+</li></ol>
+<h3>Brief Theoretical Background</h3>
+<ol>
+<li>
+<p>Definition and significance of reverse engineering.</p>
+</li>
+<li>
+<p>Core methods of software analysis without source code.</p>
+</li>
+<li>
+<p>Tools used for reverse engineering.</p>
+</li>
+<li>
+<p>Ethical and legal aspects of reverse engineering.</p>
+</li></ol>
+<h2 id="section-2">Reverse Engineering Methods</h2>
+<p>Reverse engineering is the process of analyzing software to discover its structure and functionality without access to the source code. This method is used for analyzing suspicious software, finding vulnerabilities, and fixing bugs in compiled programs.</p>
+<p>The main reverse engineering methods include:</p>
+<ul>
+<li>
+<p><em>Decompilation</em>  –  converting executable code back into high-level code, allowing researchers to understand the program's logic.</p>
+</li>
+<li>
+<p><em>Disassembly</em>  –  converting executable code into low-level assembly code, which enables analyzing the program's operation at the machine level.</p>
+</li>
+<li>
+<p><em>Binary File Analysis</em>  –  examining compiled binary files to detect hidden functions or vulnerabilities.</p>
+</li></ul>
+<h3>Example of Using a Java Decompiler.</h3>
+<pre tabindex="0"><code class="language-text">    javap -c MyClass.class
+</code></pre>
+<p>This example demonstrates the use of the <code>javap</code> tool for decompiling Java bytecode, allowing the inspection of class methods.</p>
+<h2 id="section-3">Packing and Its Analysis</h2>
+<p>Packing is a process used to compress or encrypt executable files to hide their original code. Packed programs are often used to conceal malware or protect code from reverse engineering. Unpacking such files is a crucial step for conducting analysis.</p>
+<h3>Example of a Tool for Analyzing Packed Files (UPX).</h3>
+<pre tabindex="0"><code class="language-text">    upx -d packed_binary
+</code></pre>
+<p>This example shows the use of <em>UPX</em> to unpack an executable file, allowing the analysis of its original code.</p>
+<h2 id="section-4">Decompilation</h2>
+<p>Decompilation is the process of converting executable code into high-level code. This method helps recover the program's logic and study its behavior. There are decompilers for various programming languages that allow the analysis of programs without access to the source code.</p>
+<h3>Example of Using a Decompiler for .NET.</h3>
+<pre tabindex="0"><code class="language-text">    ildasm MyProgram.exe
+</code></pre>
+<p>This example demonstrates the use of the <code>ildasm</code> tool for decompiling <em>.NET applications</em>, enabling the inspection of the program's code structure and methods.</p>
+<h2 id="section-5">Network Traffic Analysis</h2>
+<p>Network traffic analysis allows studying how a program interacts with the network and identifying possible vulnerabilities or malicious actions. For example, it can detect whether confidential data is transmitted over unsecured connections or if the program communicates with suspicious servers. One of the most common utilities for this is <em>Wireshark</em> (Fig. <a href="14.html#fig-14-1">14.1</a>).</p>
+<figure id="fig-14-1"><img alt="Wireshark" src="../media/en-wireshark.png"/><figcaption>Figure 14.1. <em>Wireshark</em></figcaption></figure>
+<h3>Example of Analyzing Traffic Using Wireshark.</h3>
+<pre tabindex="0"><code class="language-text">    wireshark -i eth0 -k
+</code></pre>
+<p>This example demonstrates how <em>Wireshark</em> can be used to monitor network traffic on a network interface, allowing the inspection of packets transmitted or received by the program.</p>
+<h2 id="section-6">Attempts to Impersonate a Web Server and Detection Methods</h2>
+<p>Attackers may attempt to impersonate a web server to steal user data or inject malicious code. These attacks can be carried out using <em>DNS</em> spoofing or <em>Man-in-the-Middle (MitM)</em> attacks. Detecting attempts to impersonate a web server involves analyzing <em>SSL/TLS</em> certificates and verifying that the <em>IP</em> addresses correspond to the original server.</p>
+<h3>Example of Checking an SSL Certificate Using <code>openssl</code>.</h3>
+<pre tabindex="0"><code class="language-text">    openssl s_client -connect example.com:443
+</code></pre>
+<p>This command opens an <em>SSL</em> connection to the web server and outputs information about its certificate, allowing verification that the certificate matches the expected one.</p>
+<h3>Methods for Detecting Web Server Impersonation.</h3>
+<ul>
+<li>
+<p>Checking <em>SSL/TLS</em> certificates.</p>
+</li>
+<li>
+<p>Using network monitoring tools to detect changes in <em>DNS</em> records.</p>
+</li>
+<li>
+<p>Analyzing <em>IP</em> addresses and routes to detect deviations from normal network parameters.</p>
+</li></ul>
+<h2 id="section-7">Review Questions</h2>
+<ol>
+<li>
+<p>What is <em>reverse engineering</em>, and what are its main methods?</p>
+</li>
+<li>
+<p>How does <em>decompilation</em> work, and what tools are used for this process?</p>
+</li>
+<li>
+<p>What is <em>software packing</em>, and how can packed files be analyzed?</p>
+</li>
+<li>
+<p>How can <em>Wireshark</em> be used for network traffic analysis and threat detection?</p>
+</li>
+<li>
+<p>What is <em>DNS</em> spoofing, and how is it used to impersonate a web server?</p>
+</li>
+<li>
+<p>How does <em>SSL</em> certificate checking help detect web server impersonation?</p>
+</li>
+<li>
+<p>What detection methods can be used to protect against <em>web server impersonation</em>?</p>
+</li>
+<li>
+<p>What is <em>disassembly</em>, and how does it aid in <em>reverse engineering</em>?</p>
+</li>
+<li>
+<p>What are the main signs that indicate a possible <em>web server impersonation</em>?</p>
+</li>
+<li>
+<p>How can binary file analysis help identify <em>malware</em>?</p>
+</li></ol></div></article>
+  <nav class="step" aria-label="Topic navigation"><a href="13.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span><b>High-Level Security Programming</b></a><a href="15.html"><span>Next<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Software and Video Game Protection Methods</b></a></nav>
+  <div class="attribution">
+  <p>© V. M. Savchenko, O. V. Mnushka, NTU “KhPI”, 2025. ISBN 978-617-05-0554-5.</p>
+  <p>Web edition prepared from the authors’ files with adapted layout and navigation.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89755">KhPI repository record</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>On this page</p><a href="#section-1">Tasks for Independent Study</a><a href="#section-2">Reverse Engineering Methods</a><a href="#section-3">Packing and Its Analysis</a><a href="#section-4">Decompilation</a><a href="#section-5">Network Traffic Analysis</a><a href="#section-6">Attempts to Impersonate a Web Server and Detection Methods</a><a href="#section-7">Review Questions</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Back to top</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Department of Computer Engineering and Programming</strong><br>National Technical University “Kharkiv Polytechnic Institute”</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Department website <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

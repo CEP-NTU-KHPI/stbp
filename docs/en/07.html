@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure Programming Methods in Programming Languages | MSPT · NTU KhPI</title>
+<meta name="description" content="Secure Programming Methods in Programming Languages. Topic 7 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/en/07.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/07.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/07.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/07.html">
+<meta property="og:title" content="Secure Programming Methods in Programming Languages | MSPT · NTU KhPI"><meta property="og:description" content="Secure Programming Methods in Programming Languages. Topic 7 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/en/07.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-en.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Secure Programming Methods in Programming Languages", "description": "Secure Programming Methods in Programming Languages. Topic 7 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.", "url": "https://cep-ntu-khpi.github.io/stbp/en/07.html", "inLanguage": "en", "isPartOf": {"@type": "Book", "name": "Modern Technologies of Secure Programming", "url": "https://cep-ntu-khpi.github.io/stbp/en/", "isbn": "978-617-05-0554-5"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/en/" class="brand" aria-label="CEP Department, NTU “KhPI” · Home"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>CEP Department<small>NTU “KhPI”</small></span></a> <a class="crumb" href="index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Guide contents</a>
+ <div class="langs" role="group" aria-label="Language"><a href="../uk/07.html" hreflang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</a><i></i><span aria-current="page" lang="en">EN</span></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-en.pdf" aria-label="Download PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-en-07.svg" aria-label="QR code and link · Open on your phone" title="QR code and link · Open on your phone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Open on your phone</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Contents<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Contents"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Introduction</b></a></li>
+<li><a href="01.html"><span>01</span><b>Introduction to the Course</b></a></li>
+<li><a href="02.html"><span>02</span><b>Overview of Secure Programming Methods</b></a></li>
+<li><a href="03.html"><span>03</span><b>Memory Corruption and Buffer Overflows</b></a></li>
+<li><a href="04.html"><span>04</span><b>Code Injections</b></a></li>
+<li><a href="05.html"><span>05</span><b>Concurrency Issues (Race Conditions)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Malware and Social Engineering</b></a></li>
+<li><a href="07.html" aria-current="page"><span>07</span><b>Secure Programming Methods in Programming Languages</b></a></li>
+<li><a href="08.html"><span>08</span><b>Virtualization and Cloud Applications</b></a></li>
+<li><a href="09.html"><span>09</span><b>General Issues in Web Application Security</b></a></li>
+<li><a href="10.html"><span>10</span><b>Web Application Security: Cookies, Sessions, and Attacks</b></a></li>
+<li><a href="11.html"><span>11</span><b>Mobile Application Security</b></a></li>
+<li><a href="12.html"><span>12</span><b>Secure Software Development Lifecycle (SSDLC)</b></a></li>
+<li><a href="13.html"><span>13</span><b>High-Level Security Programming</b></a></li>
+<li><a href="14.html"><span>14</span><b>Analyzing Software Without Access to Source Code</b></a></li>
+<li><a href="15.html"><span>15</span><b>Software and Video Game Protection Methods</b></a></li>
+<li><a href="16.html"><span>16</span><b>Software Protection Based on HMAC and Digital Signatures</b></a></li>
+<li><a href="17.html"><span>§</span><b>List of References</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="index.html">MSPT</a> / Topic 7 of 16</div>
+  <h1>Secure Programming Methods in Programming Languages</h1><div class="prose"><p class="workgoal"><em>The objective is</em> to study the security features of different programming languages and to develop skills in analyzing secure programming techniques in those languages.</p>
+<h2 id="section-1">Tasks for Independent Study</h2>
+<ol>
+<li>
+<p><em>Compare built-in security mechanisms in Rust and C++</em> (e.g., the borrow checker in <em>Rust</em>, exception handling in <em>C++</em>, etc.).</p>
+</li>
+<li>
+<p><em>Write Java code using the SecurityManager</em> and explain how it restricts access to system resources.</p>
+</li>
+<li>
+<p><em>Use a static code analyzer (e.g., ESLint)</em> to check <em>JavaScript</em> code for common mistakes and vulnerabilities.</p>
+</li>
+<li>
+<p><em>Implement error handling in Python</em> using <code>try-except</code> blocks and observe how it affects the program’s stability.</p>
+</li>
+<li>
+<p><em>Explore how the Go programming language prevents buffer overflows</em>, focusing on its memory management features.</p>
+</li></ol>
+<h3>Brief Theoretical Background</h3>
+<ol>
+<li>
+<p>Secure programming practices across different languages:</p>
+<ul>
+<li>
+<p><em>C</em> and <em>C++</em>;</p>
+</li>
+<li>
+<p><em>Java</em>;</p>
+</li>
+<li>
+<p><em>Python</em>;</p>
+</li>
+<li>
+<p><em>JavaScript</em>;</p>
+</li>
+<li>
+<p><em>Rust</em>;</p>
+</li>
+<li>
+<p><em>Go</em>.</p>
+</li></ul>
+</li>
+<li>
+<p>Comparison of approaches to writing secure code.</p>
+</li></ol>
+<h2 id="section-2">Overview of Specific Secure Programming Methods for Different Languages</h2>
+<p>Each programming language has its own characteristics and vulnerabilities, which means that approaches to ensuring security may differ. In this section, we will review secure programming methods for languages such as <em>C</em>, <em>C++</em>, <em>Java</em>, <em>Python</em>, and <em>JavaScript</em>. A comparison of these methods will help to better understand the specifics of each language and the most effective approaches to prevent vulnerabilities.</p>
+<h2 id="section-3">C and <em>C++</em>: Memory Management and Buffer Overflow Protection</h2>
+<p><em>C</em> and <em>C++</em> give programmers low-level memory access, making them powerful but also vulnerable to memory management errors. One of the biggest problems in these languages is <em>buffer overflow</em>, which can lead to memory corruption or even malicious code execution.</p>
+<p>The main documents defining secure programming methods in these languages are the <em>SEI CERT C Coding Standard</em> [<a href="17.html#ref-19">19</a>] and <em>SEI CERT <em>C++</em> Coding Standard</em> [<a href="17.html#ref-20">20</a>]. As noted in [<a href="17.html#ref-20">20</a>], “the goal … is to develop safe, reliable, and secure systems, for example, by eliminating undefined behaviors that can lead to unpredictable program actions and vulnerabilities that attackers could exploit.”</p>
+<p>The <em>SEI CERT <em>C++</em> Coding Standard</em> includes the following groups of rules that apply to specific features of the <em>C++</em> programming language:</p>
+<ol>
+<li>
+<p><em>DCL</em>  –  Declarations and Initialization;</p>
+</li>
+<li>
+<p><em>EXP</em>  –  Expressions;</p>
+</li>
+<li>
+<p><em>INT</em>  –  Integers;</p>
+</li>
+<li>
+<p><em>FLP</em>  –  Floating Point Numbers;</p>
+</li>
+<li>
+<p><em>ARR</em>  –  Arrays;</p>
+</li>
+<li>
+<p><em>STR</em>  –  Strings;</p>
+</li>
+<li>
+<p><em>MEM</em>  –  Memory Management;</p>
+</li>
+<li>
+<p><em>FIO</em>  –  Input/Output;</p>
+</li>
+<li>
+<p><em>ENV</em>  –  Environment;</p>
+</li>
+<li>
+<p><em>SIG</em>  –  Signals;</p>
+</li>
+<li>
+<p><em>ERR</em>  –  Error Handling;</p>
+</li>
+<li>
+<p><em>OBJ</em>  –  Object-Oriented Programming;</p>
+</li>
+<li>
+<p><em>CON</em>  –  Concurrency;</p>
+</li>
+<li>
+<p><em>MSC</em>  –  Miscellaneous;</p>
+</li>
+<li>
+<p><em>API</em>  –  Application Programming Interface.</p>
+</li></ol>
+<p>Let’s look at an example requirement from the <em>SEI CERT C++ Coding Standard</em> related to memory management.</p>
+<p><em>MEM53-CPP. Explicitly create and destroy objects when manually managing object lifecycles.</em> The creation of dynamically allocated objects in <em>C++</em> occurs in two stages. The first stage allocates enough memory to store the object, and the second stage initializes the newly allocated memory block based on the type of object being created.</p>
+<p>This type of error is one of the most common, especially when an object contains data fields, with resources allocated using <code>new()</code>.</p>
+<h2 id="section-4">Risk Assessment for MEM53-CPP[<a href="17.html#ref-20">20</a>]</h2>
+<ul>
+<li>
+<p><em>Rule</em>: MEM53-CPP</p>
+</li>
+<li>
+<p><em>Severity</em>: High</p>
+</li>
+<li>
+<p><em>Likelihood</em>: Likely</p>
+</li>
+<li>
+<p><em>Remediation Cost</em>: Medium</p>
+</li>
+<li>
+<p><em>Priority</em>: P18</p>
+</li>
+<li>
+<p><em>Level</em>: L1</p>
+</li></ul>
+<p>For developers, examples are particularly valuable, as they are divided into two types: compliant and non-compliant examples, which help better understand the essence of the rule.</p>
+<p>The <em>SEI CERT C Coding Standard</em> contains similar rules and recommendations as the <em>C++</em> variant, with a focus on memory management, but with rules and guidelines tailored to the <em>C</em> language. Here, the distinctions between rules and recommendations are significant:</p>
+<ul>
+<li>
+<p><em>Rules</em> are mandatory requirements that <em>must</em> be followed to avoid vulnerabilities and undefined behavior in the program. These rules can often be automatically checked by tools, and breaking them has severe consequences for security and program stability.</p>
+</li>
+<li>
+<p><em>Recommendations</em> are <em>advisable</em> practices that improve the quality and security of the code, though they are not always mandatory. Violating these recommendations may degrade code quality but does not pose the same critical threat as violating rules.</p>
+</li></ul>
+<p>Both standards for <em>C</em> and <em>C++</em> are freely available, with the 2016 version being the most recent.</p>
+<h2 id="section-5">Java</h2>
+<p><em>Java</em> is a language with a managed runtime environment (<em>JVM</em>), making it more secure in terms of memory management since automatic garbage collection prevents memory leaks. <em>Java</em> is one of the main programming languages for business applications, so mistakes in <em>Java</em> programs can have critical consequences for the user. That’s why the <em>SEI CERT Oracle Coding Standard for Java</em> [<a href="17.html#ref-21">21</a>] exists.</p>
+<p>The original version was released in 2011, and the current version is available on the SEI CERT website [<a href="17.html#ref-22">22</a>]. Its structure is similar to that of the <em>SEI CERT C Coding Standard</em>. Rules are also divided into different categories, each covering a particular aspect of programming. These categories cover topics from resource and memory management to control flow and secure data handling. The rules are mandatory for compliance, and violating them can lead to serious vulnerabilities that attackers can exploit.</p>
+<p><em>Java</em> also has its specific security challenges, due to its widespread use.</p>
+<p>Let’s look at an example rule from the <em>Input Validation and Data Sanitization</em> (<em>IDS</em>) section<sup id="note-ref-1"><a href="#note-1">1</a></sup>.</p>
+<p><em>IDS00-J. Prevent SQL injection vulnerabilities</em>. <em>SQL</em> injection vulnerabilities arise in applications where <em>SQL</em> query elements come from untrusted sources. Without proper security measures, untrusted data can maliciously alter a query, leading to data leakage or modification. The primary means of preventing SQL injection include data sanitization and validation, typically implemented through parameterized queries and stored procedures.</p>
+<p>The following code fragment from the <em>SEI CERT Oracle Coding Standard for Java</em> demonstrates how to prevent <em>SQL</em> injection. A key feature of this method is the use of <code>set*()</code> methods of the <code>PreparedStatement</code> class to ensure strict type-checking. This reduces the risk of SQL injection since input data is automatically escaped. Prepared statements can be used to insert data into a database:</p>
+<pre tabindex="0"><code class="language-text">    ...
+    String pwd = hashPassword(password);
+    // Validate username length
+    if (username.length() &gt; 8) {
+            // Handle error
+        }
+    String sqlString =
+    "select * from db_user where username=? and password=?";
+    PreparedStatement stmt = connection.prepareStatement(sqlString);
+    stmt.setString(1, username);
+    stmt.setString(2, pwd);
+    ResultSet rs = stmt.executeQuery();
+    if (!rs.next()) {
+            throw new SecurityException("User name or password incorrect");
+        }
+    ...
+</code></pre>
+<p>Risk Assessment for IDS00-J [<a href="17.html#ref-22">22</a>]:</p>
+<ul>
+<li>
+<p><em>Rule</em>: IDS00-J.</p>
+</li>
+<li>
+<p><em>Severity</em>: High.</p>
+</li>
+<li>
+<p><em>Likelihood</em>: Likely.</p>
+</li>
+<li>
+<p><em>Remediation Cost</em>: Medium.</p>
+</li>
+<li>
+<p><em>Priority</em>: P18.</p>
+</li>
+<li>
+<p><em>Level</em>: L1.</p>
+</li></ul>
+<h2 id="section-6">Python</h2>
+<p>Similarly to <em>C</em>, <em>C++</em>, and <em>Java</em>, <em>Python</em> and applications built using it, due to its popularity, can also become targets of attacks. A secure coding standard has been developed for <em>Python</em> as well [<a href="17.html#ref-25">25</a>], under the aegis of the <em>Open Source Security Foundation</em> (<em>OpenSFF</em>), which continued the work initiated by Ericsson to improve secure coding practices in <em>Python</em>. The structure of the standard is directly based on the <em>CWE Pillar Weaknesses</em> [mitre.org 2023]. The project is in the development stage and contains only code examples.</p>
+<p>Let’s consider an example <sup id="note-ref-2"><a href="#note-2">2</a></sup>.</p>
+<p><em>CWE-197. Numeric Truncation Error</em>. Ensure predictable results in loops by using <code>int</code> instead of <code>float</code> as a counter. Floating-point arithmetic can only represent a finite subset of real numbers in <em>IEEE 754</em>, for example, 0.555... is represented as 0.5555555555555556, which is also discussed in <em>CWE-1339: Insufficient Precision or Accuracy of Real Numbers</em>.</p>
+<p>This error is also relevant for <em>Java</em> (NUM09-J) and <em>C</em> (FLP30-C).</p>
+<p>Below are code fragments showing both compliant and non-compliant approaches when using loops.</p>
+<pre tabindex="0"><code class="language-text">    """ Non-compliant Code Example """
+    counter = 0.0
+    while counter &lt;= 1.0:
+        if counter == 0.8:
+            print("we reached 0.8")
+            break  # never going to reach this
+        counter += 0.1
+</code></pre>
+<pre tabindex="0"><code class="language-text">    """ Compliant Code Example """
+    counter = 0
+    while counter &lt;= 10:
+        value = counter / 10
+        if value == 0.8:
+            print("we reached 0.8")
+            break
+        counter += 1
+</code></pre>
+<h2 id="section-7">JavaScript</h2>
+<p><em>JavaScript</em> is widely used in web applications, which makes it a target for attacks, particularly cross-site scripting (<em>XSS</em>). XSS occurs when an attacker injects malicious code into a webpage, which is executed in the user’s browser.</p>
+<p>Today, there is a secure coding standard for <em>JavaScript</em> from Checkmarx [<a href="17.html#ref-26">26</a>]. The <em>JavaScript Web Application Secure Coding Practices</em> standard is organized into sections that cover critical security aspects of web development using <em>JavaScript</em>. These sections include <em>input validation</em>, <em>output encoding</em>, <em>authentication management</em>, <em>session handling</em>, and <em>error handling</em>. The standard proposes a logical approach to ensuring security: starting from input validation to secure coding patterns for handling sensitive information and interacting with external systems.</p>
+<p>One of the key focuses of the standard is <em>input validation</em>, which ensures that all user input is treated as untrusted by default. The importance of distinguishing between trusted and untrusted data sources is emphasized, along with recommendations for secure validation practices. This section covers protection against common vulnerabilities such as <em>SQL injection</em> and <em>cross-site scripting (XSS)</em>, providing appropriate methods of validation and encoding.</p>
+<p>The standard describes the main types of vulnerabilities that occur in web applications:</p>
+<ul>
+<li>
+<p><em>SQL injection</em>: the risk arises from incorporating untrusted data into <em>SQL</em> queries. To prevent this, it is recommended to use <em>parameterized queries</em> and <em>stored procedures</em>.</p>
+</li>
+<li>
+<p><em>Cross-site scripting (XSS)</em>: to prevent <em>XSS</em> vulnerabilities, <em>output encoding</em> should be used so that data is safely displayed on pages without executing malicious scripts.</p>
+</li>
+<li>
+<p><em>NoSQL injection</em>: the best practices for securing <em>NoSQL</em> databases are provided to protect against NoSQL injection vulnerabilities.</p>
+</li></ul>
+<p>A separate section is dedicated to <em>authentication</em> and proper session management. The importance of securely storing credentials and following secure password policies is emphasized. Methods for session management, such as secure cookie handling and session termination to protect against session hijacking, are also detailed.</p>
+<p>The standard also covers <em>cryptographic practices</em> related to using secure algorithms and key management to protect sensitive information. In addition, the standard emphasizes proper error handling, particularly avoiding exposing system information through error messages and applying robust logging mechanisms.</p>
+<h2 id="section-8">Comparison of Approaches to Ensuring Secure Code</h2>
+<ul>
+<li>
+<p>Languages like <em>C</em> and <em>C++</em> provide the most options for low-level memory access, but this also makes them the most vulnerable to memory management issues (buffer overflows, memory leaks). Using modern memory management functions and validating user input is critically important.</p>
+</li>
+<li>
+<p><em>Java</em> is less vulnerable to memory issues due to automatic memory management, but it requires careful exception handling and serialization to avoid information leaks and unauthorized access.</p>
+</li>
+<li>
+<p><em>Python</em> with its dynamic typing is convenient but requires additional caution when working with libraries to prevent vulnerabilities.</p>
+</li>
+<li>
+<p><em>JavaScript</em> is particularly vulnerable to XSS attacks, so developers must ensure proper escaping of user input and avoid unsafe constructs that allow the execution of untrusted code.</p>
+</li></ul>
+<h2 id="section-9">Review Questions</h2>
+<ol>
+<li>
+<p>What are the main security issues when working with C and <em>C++</em>?</p>
+</li>
+<li>
+<p>How does Java handle memory, and what security methods should be considered?</p>
+</li>
+<li>
+<p>Why is using <code>eval</code> in Python dangerous, and how can it be avoided?</p>
+</li>
+<li>
+<p>What are <em>XSS</em> attacks in <em>JavaScript</em>, and how can they be prevented?</p>
+</li>
+<li>
+<p>How can parameterized queries help avoid <em>SQL injection</em>?</p>
+</li>
+<li>
+<p>How can serialization in Java lead to vulnerabilities, and how can this be avoided?</p>
+</li>
+<li>
+<p>Why is memory management important in C and <em>C++</em>, and what methods can be used to prevent memory leaks?</p>
+</li>
+<li>
+<p>What are the advantages and disadvantages of using automatic garbage collection in <em>Java</em>?</p>
+</li>
+<li>
+<p>How can security be ensured when working with user input in <em>Python</em>?</p>
+</li>
+<li>
+<p>What authentication and authorization methods can be used to protect cloud applications?</p>
+</li>
+<li>
+<p>What risks arise from using unsafe functions in JavaScript, and how can they be avoided?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-10">Notes</h2><ol>
+<li id="note-1"><a href="https://wiki.sei.cmu.edu/confluence/display/java/IDS00-J.+Prevent+SQL+injection">SEI: IDS00-J. Prevent SQL injection</a> <a href="#note-ref-1">↩</a></li>
+<li id="note-2"><a href="https://github.com/ossf/wg-best-practices-os-developers/tree/main/docs/Secure-Coding-Guide-for-Python/CWE-664/CWE-197">OpenSFF: CWE-197: Numeric Truncation Error</a> <a href="#note-ref-2">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Topic navigation"><a href="06.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span><b>Malware and Social Engineering</b></a><a href="08.html"><span>Next<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Virtualization and Cloud Applications</b></a></nav>
+  <div class="attribution">
+  <p>© V. M. Savchenko, O. V. Mnushka, NTU “KhPI”, 2025. ISBN 978-617-05-0554-5.</p>
+  <p>Web edition prepared from the authors’ files with adapted layout and navigation.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89755">KhPI repository record</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>On this page</p><a href="#section-1">Tasks for Independent Study</a><a href="#section-2">Overview of Specific Secure Programming Methods for Different Languages</a><a href="#section-3">C and C++: Memory Management and Buffer Overflow Protection</a><a href="#section-4">Risk Assessment for MEM53-CPP[20]</a><a href="#section-5">Java</a><a href="#section-6">Python</a><a href="#section-7">JavaScript</a><a href="#section-8">Comparison of Approaches to Ensuring Secure Code</a><a href="#section-9">Review Questions</a><a href="#section-10">Notes</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Back to top</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Department of Computer Engineering and Programming</strong><br>National Technical University “Kharkiv Polytechnic Institute”</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Department website <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Безпека програмного забезпечення мобільних пристроїв | СТБП · НТУ «ХПІ»</title>
+<meta name="description" content="Безпека програмного забезпечення мобільних пристроїв. Тема 11 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/uk/11.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/11.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/11.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/11.html">
+<meta property="og:title" content="Безпека програмного забезпечення мобільних пристроїв | СТБП · НТУ «ХПІ»"><meta property="og:description" content="Безпека програмного забезпечення мобільних пристроїв. Тема 11 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/uk/11.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-uk.png"><meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Безпека програмного забезпечення мобільних пристроїв", "description": "Безпека програмного забезпечення мобільних пристроїв. Тема 11 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».", "url": "https://cep-ntu-khpi.github.io/stbp/uk/11.html", "inLanguage": "uk", "isPartOf": {"@type": "Book", "name": "Сучасні технології безпечного програмування", "url": "https://cep-ntu-khpi.github.io/stbp/", "isbn": "978-617-05-0553-8"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/" class="brand" aria-label="Кафедра КІП НТУ «ХПІ» · На головну"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Зміст посібника</a>
+ <div class="langs" role="group" aria-label="Мова"><span aria-current="page" lang="uk">УКР</span><i></i><a href="../en/11.html" hreflang="en" lang="en" title="English" aria-label="English">EN</a></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-uk.pdf" aria-label="Завантажити PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-uk-11.svg" aria-label="QR-код і посилання · Відкрити на телефоні" title="QR-код і посилання · Відкрити на телефоні"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Відкрити на телефоні</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Зміст посібника<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Передмова</b></a></li>
+<li><a href="01.html"><span>01</span><b>Вступ до курсу</b></a></li>
+<li><a href="02.html"><span>02</span><b>Огляд методів безпечного програмування</b></a></li>
+<li><a href="03.html"><span>03</span><b>Пошкодження пам&#x27;яті та переповнення</b></a></li>
+<li><a href="04.html"><span>04</span><b>Ін&#x27;єкції коду</b></a></li>
+<li><a href="05.html"><span>05</span><b>Проблема конкурентності (перегонів)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Шкідливе програмне забезпечення та соціальна інженерія</b></a></li>
+<li><a href="07.html"><span>07</span><b>Методи безпечного програмування у мовах програмування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Віртуалізація та хмарні застосунки</b></a></li>
+<li><a href="09.html"><span>09</span><b>Загальні питання безпеки вебзастосунків</b></a></li>
+<li><a href="10.html"><span>10</span><b>Безпека вебзастосунків – cookies, сесії та атаки</b></a></li>
+<li><a href="11.html" aria-current="page"><span>11</span><b>Безпека програмного забезпечення мобільних пристроїв</b></a></li>
+<li><a href="12.html"><span>12</span><b>Життєвий цикл безпечної розробки програмного забезпечення</b></a></li>
+<li><a href="13.html"><span>13</span><b>Програмування безпеки на високому рівні</b></a></li>
+<li><a href="14.html"><span>14</span><b>Аналіз програмного забезпечення без доступу до вихідного коду програми</b></a></li>
+<li><a href="15.html"><span>15</span><b>Методи захисту програмного забезпечення та комп&#x27;ютерних ігор</b></a></li>
+<li><a href="16.html"><span>16</span><b>Захист програмного забезпечення на основі HMAC та електронного цифрового підпису</b></a></li>
+<li><a href="17.html"><span>§</span><b>Список використаних джерел</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="../index.html">СТБП</a> / Тема 11 з 16</div>
+  <h1>Безпека програмного забезпечення мобільних пристроїв</h1><div class="prose"><p class="workgoal"><em>Метою є</em> вивчення загроз і особливостей захисту мобільних застосунків, набуття практичних навичок аналізу мобільних застосунків з огляду на принципи безпечного програмування.</p>
+<h2 id="section-1">Завдання для самостійної роботи</h2>
+<ol>
+<li>
+<p><em>Проаналізуйте дозволи Android-застосунку</em> за допомогою <em>adb</em> (перевірте, які дозволи вимагає застосунок і навіщо).</p>
+</li>
+<li>
+<p><em>Напишіть код для безпечного зберігання паролів у iOS-застосунку</em>, використовуючи <em>Keychain</em>.</p>
+</li>
+<li>
+<p><em>Виявіть вразливості в мобільному застосунку</em> за допомогою <em>MobSF</em> (<em>Mobile Security Framework</em>) та надайте рекомендації щодо їх усунення.</p>
+</li>
+<li>
+<p><em>Реалізуйте біометричну аутентифікацію</em> (<em>Face ID</em> або <em>Touch ID</em>) у тестовому мобільному застосунку.</p>
+</li>
+<li>
+<p><em>Порівняйте безпеку нативних застосунків та Progressive Web Apps (PWA)</em>, зосередившись на зберіганні даних та доступі до апаратних ресурсів.</p>
+</li></ol>
+<h3>Короткі теоретичні відомості</h3>
+<ol>
+<li>
+<p>Платформи мобільних операційних систем та архітектура мобільного застосунку.</p>
+</li>
+<li>
+<p>Безпечне програмування для <em>OS Android</em>.</p>
+</li>
+<li>
+<p>Безпечне програмування для <em>iOS</em>.</p>
+</li>
+<li>
+<p>Захист мережевих операцій.</p>
+</li></ol>
+<h2 id="section-2">Платформи мобільних операційних систем та архітектура мобільного застосунку</h2>
+<p>Мобільні пристрої працюють на різних операційних системах (Рис. <a href="11.html#fig-11-1">11.1</a>), серед яких найбільш поширеними є <em>Android</em> та <em>iOS</em>. Ці операційні системи мають різні механізми захисту, такі як контроль дозволів, ізоляція застосунків і шифрування даних. <em>Мобільна платформа</em> – це загальна назва технології, що дозволяє створювати застосунки, які працюють на мобільних пристроях під управлінням операційних систем <em>Android</em> та <em>iOS</em>.<sup id="note-ref-1"><a href="#note-1">1</a></sup></p>
+<figure id="fig-11-1"><img alt="Використання мобільних ОС за даними StatCounter." src="../media/uk-os_usage.png"/><figcaption>Рисунок 11.1. Використання мобільних ОС за даними <a href="https://gs.statcounter.com/os-market-share/mobile-tablet-console/worldwide/#monthly-202408-202409-bar">StatCounter</a>.</figcaption></figure>
+<p>Типова архітектура мобільного застосунку включає кілька шарів:</p>
+<ul>
+<li>
+<p><em>інтерфейс користувача (<em>UI</em>)</em> забезпечує зручну та інтуїтивну взаємодію користувача із застосунком через віджети, анімації та інші візуальні елементи;</p>
+</li>
+<li>
+<p><em>бізнес-логіка</em> відповідає за функціональність застосунку та забезпечує керування основними процесами для розв'язання прикладних задач;</p>
+</li>
+<li>
+<p><em>доступ до даних</em> забезпечує збереження та отримання інформації через локальні бази даних або взаємодіє з віддаленими серверами, використовуючи <em>REST</em>, <em>GraphQL API</em> тощо;</p>
+</li>
+<li>
+<p><em>аутентифікація, безпека та мережеві сервіси</em> забезпечують безпечну комунікацію через шифрування <em>SSL/TLS</em>, а також реалізують механізми аутентифікації, такі як <em>OAuth</em> або <em>JWT</em>.</p>
+</li></ul>
+<p>Існують щонайменше чотири типові архітектури для мобільних застосунків<sup id="note-ref-2"><a href="#note-2">2</a></sup>, а вибір архітектури суттєво залежить від призначення застосунку, досвіду розробника, вибраних технологій тощо:</p>
+<ul>
+<li>
+<p><em>MVC (Model-View-Controller)</em>: Це класична модель, де <em>Model</em> відповідає за дані, <em>View</em> – за інтерфейс, а <em>Controller</em> керує логікою взаємодії між ними. Використовується для чіткого розподілу логіки, інтерфейсу та даних, що полегшує розробку та підтримку коду;</p>
+</li>
+<li>
+<p><em>MVP (Model-View-Presenter)</em>: У цій архітектурі <em>Presenter</em> працює як посередник між <em>Model</em> та <em>View</em>. <em>View</em> лише відображає дані, тоді як <em>Presenter</em> відповідає за всю логіку взаємодії. Це дозволяє тестувати бізнес-логіку незалежно від інтерфейсу;</p>
+</li>
+<li>
+<p><em>MVVM (Model-View-ViewModel)</em>: Тут <em>ViewModel</em> відокремлює бізнес-логіку від інтерфейсу (<em>View</em>), взаємодіючи з <em>Model</em>. Ця архітектура підходить для застосунків із великою кількістю даних і складною логікою відображення;</p>
+</li>
+<li>
+<p><em>Clean Architecture</em>: Базується на принципах відокремлення бізнес-логіки, процесів і технологій. Мета – створити незалежну архітектуру, що не залежить від інтерфейсів, баз даних або зовнішніх сервісів, що робить її гнучкою та легкою для тестування.</p>
+</li></ul>
+<p>Основні питання безпеки мобільних застосунків включають контроль доступу до ресурсів пристрою, захист локально збережених даних та безпечне виконання мережевих операцій.</p>
+<h2 id="section-3">Безпечне програмування для ОС <em>Android</em></h2>
+<p><em>Android</em> є операційною системою з відкритим кодом, яка використовує моделі дозволів для захисту доступу до критичних ресурсів пристрою (камери, мікрофона, контактів тощо). Застосунки на <em>Android</em> працюють у ізольованих середовищах, що запобігає несанкціонованому доступу до даних одного застосунку з боку іншого.</p>
+<p><em>Android</em>-застосунки розробляють кількома мовами, таких як <em>Java</em>, <em>Kotlin</em>, <em>C</em> і <em>C++</em>, а також <em>HTML5</em> (для мобільних вебзастосунків). Застосунки <em>Android</em> можуть використовувати нативний код, написаний на <em>C</em> і <em>C++</em>, для реалізації певних функціональних можливостей, наприклад, при роботі з ядром <em>Linux</em>. Слід зазначити, що взаємодія з такими застосунками через <em>Java Native Interface (JNI)</em> потенційно піддається вразливостям, таким як переповнення буфера та інші проблеми, які можуть бути присутні в реалізації нативного коду та характерні для <em>C</em> і <em>C++</em>.</p>
+<p><em>SEI Android Secure Coding Standard</em> містить правила для безпечного кодування застосунків на платформі <em>Android</em>, основна мета яких полягає в створенні безпечних, надійних і стійких до атак програмних систем. Основний акцент робиться на усунення невизначеної поведінки, яка може призводити до вразливостей у програмному забезпеченні. Відповідність цим правилам необхідна для безпеки систем, але недостатня – також важливий безпечний дизайн системи. Для критичних систем, де безпека є першорядною, передбачені ще суворіші вимоги, наприклад, статичне виділення пам'яті. Стандарт <em>CERT</em> для <em>Android</em> частково інтегрує правила з інших мов програмування, таких як <em>C</em> і <em>Java</em>, але з урахуванням специфіки платформи <em>Android</em> [<a href="17.html#ref-35">35</a>].</p>
+<p>У цьому стандарті розрізняють правила та рекомендації в чотирьох категоріях:</p>
+<ul>
+<li>
+<p>правила, специфічні лише для <em>Android</em>;</p>
+</li>
+<li>
+<p>правила та рекомендації для <em>C</em> і <em>C++</em> (<em>NDK</em>);</p>
+</li>
+<li>
+<p>найкращі практики (рекомендації) безпечного програмування на <em>Java</em>;</p>
+</li>
+<li>
+<p>правила для <em>Java</em>.</p>
+</li></ul>
+<h3>Приклад верифікації сертифікатів <em>SSL/TLS</em> у <em>Android</em>-застосунках</h3>
+<p><em>Rule 04. Network – SSL/TLS (NET). DRD19. Properly verify server certificate on SSL/TLS</em>.</p>
+<p><em>Android</em>-застосунки, які використовують протоколи <em>SSL/TLS</em> для безпечної комунікації, повинні правильно верифікувати серверні сертифікати. Основна перевірка включає:</p>
+<ul>
+<li>
+<p>перевірку, що суб'єкт (<em>CN</em>) сертифіката <em>X.509</em> відповідає <em>URL</em>;</p>
+</li>
+<li>
+<p>перевірку, що сертифікат підписаний довіреним центром сертифікації (<em>CA</em>);</p>
+</li>
+<li>
+<p>перевірку правильності підпису;</p>
+</li>
+<li>
+<p>перевірку, що термін дії сертифіката не закінчився.</p>
+</li></ul>
+<p>Існують також стандарти для розробників <em>Android</em> від <em>Japan Smartphone Security Association (JSSEC)</em> [<a href="17.html#ref-36">36</a>, <a href="17.html#ref-37">37</a>].</p>
+<p><em>Android Application Secure Design/Secure Coding Guidebook</em>, як і розглянута вище <em>SEI Android Secure Coding Standard</em>, містить правила, рекомендації та найкращі практики для безпечного дизайну та кодування, спеціально розроблену для розробників застосунків на платформі <em>Android</em>.</p>
+<p>З огляду на стрімке зростання ринку смартфонів та відкритість мобільних платформ, таких як <em>Android</em>, розробники мають доступ до функцій, які раніше були обмеженими. Однак така відкритість приносить із собою підвищену відповідальність для розробників, оскільки неправильно розроблені або закодовані застосунки можуть призвести до витоку особистої інформації або створити вразливості в системі безпеки. З огляду на відкритий характер Android, розробники повинні бути особливо пильними щодо питань безпеки, оскільки існує менше обмежень на випуск застосунків порівняно з iOS.</p>
+<p><em>Android Application Secure Design/Secure Coding Guidebook</em> містить велику кількість прикладів коректного дизайну саме застосунків <em>Android</em> з докладними прикладами. Уся інформація розбита на чотири великих групи:</p>
+<ul>
+<li>
+<p>базові знання з безпечного проєктування та безпечного програмування;</p>
+</li>
+<li>
+<p>безпечне використання технологій;</p>
+</li>
+<li>
+<p>як користуватися функціями безпеки;</p>
+</li>
+<li>
+<p>складні проблеми.</p>
+</li></ul>
+<h3>Контроль дозволів в <em>Android</em></h3>
+<p>Починаючи з <em>Android</em> 6.0 (<em>API level 23</em>), користувачі можуть дозволяти або забороняти доступ до певних функцій застосунку під час його використання. Це дозволяє користувачам краще контролювати, які дані доступні застосунку.</p>
+<h3>Приклад запиту дозволу на доступ до камери.</h3>
+<pre tabindex="0"><code class="language-text">    if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+    != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this,
+            new String[] { Manifest.permission.CAMERA }, REQUEST_CAMERA);
+        }
+</code></pre>
+<p>Цей код перевіряє, чи має застосунок дозвіл на доступ до камери, і, якщо ні, запитує його у користувача.</p>
+<h3>Шифрування локальних даних в <em>Android</em></h3>
+<p>Для захисту конфіденційних даних, що зберігаються на пристрої, застосунки можуть використовувати <em>Android Keystore</em> для безпечного збереження ключів шифрування.</p>
+<pre tabindex="0"><code class="language-text">    KeyGenerator keyGenerator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
+    keyGenerator.init(new KeyGenParameterSpec.Builder("myKeyAlias",
+    KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
+    .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+    .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+    .build());
+    SecretKey key = keyGenerator.generateKey();
+</code></pre>
+<p>Цей приклад показує, як створити ключ у Keystore для шифрування та розшифрування даних.</p>
+<h3>Приклад використання <em>HTTPS</em> у <em>Android</em> з <code>HttpURLConnection</code></h3>
+<pre tabindex="0"><code class="language-text">    URL url = new URL("https://example.com/api");
+    HttpsURLConnection connection = (HttpsURLConnection) url.openConnection();
+    connection.setRequestMethod("GET");
+    InputStream inputStream = connection.getInputStream();
+    // Обробка відповіді
+</code></pre>
+<h2 id="section-4">Безпечне програмування для <em>iOS</em></h2>
+<p><em>iOS</em> – це операційна система закритого типу з високим рівнем контролю доступу до системних ресурсів. <em>Apple</em> надає розробникам суворі вказівки щодо захисту даних користувачів і використовує моделі ізоляції застосунків для забезпечення безпеки.</p>
+<p><em>Контроль дозволів в <em>iOS</em></em>. Як і <em>Android</em>, <em>iOS</em> вимагає від застосунків запитувати дозволи на доступ до конфіденційних ресурсів, таких як камера або геолокація. Запити дозволів виконуються через файл конфігурації <em>Info.plist</em>, де вказується пояснення для користувача, навіщо застосунку потрібен доступ.</p>
+<h3>Приклад конфігурації дозволу на доступ до геолокації.</h3>
+<pre tabindex="0"><code class="language-text">    &lt;key&gt;NSLocationWhenInUseUsageDescription&lt;/key&gt;
+    &lt;string&gt;We need access to your location for navigation purposes.&lt;/string&gt;
+</code></pre>
+<h3>Шифрування даних в <em>iOS</em></h3>
+<p><em>Apple</em> забезпечує шифрування даних, що зберігаються у застосунках, за допомогою механізму <em>Data Protection</em>. Крім того, розробники можуть використовувати <em>Keychain</em> для збереження конфіденційної інформації, такої як паролі.</p>
+<h3>Приклад збереження даних у <em>Keychain</em></h3>
+<pre tabindex="0"><code class="language-text">    let keychain = Keychain(service: "com.example.myapp")
+    keychain["password"] = "supersecretpassword"
+</code></pre>
+<p>Цей код зберігає пароль у <em>Keychain</em>, який використовує шифрування для захисту конфіденційної інформації.</p>
+<h2 id="section-5">Захист мережевих операцій</h2>
+<p>Обидві платформи, <em>Android</em> та <em>iOS</em>, підтримують використання <em>HTTPS</em> для забезпечення безпеки передачі даних через мережу. Використання <em>HTTPS</em> запобігає перехопленню даних зловмисниками під час їх передачі між застосунком і сервером.</p>
+<h3>Приклад використання <em>HTTPS</em> у <em>iOS</em> з <em>URLSession</em></h3>
+<pre tabindex="0"><code class="language-text">    let url = URL(string: "https://example.com/api")!
+    let task = URLSession.shared.dataTask(with: url) { data, response, error in
+            // Обробка відповіді
+        }
+    task.resume()
+</code></pre>
+<h3>Прямий і непрямий потік геолокації</h3>
+<p>Нехай домівка в синтетичному прикладі має координати 50.4500, 30.5230, а точка пристрою — 50.4510, 30.5230. Різниця широти становить приблизно 111 м; точка потрапляє в геозону радіусом 200 м. Журнал помилок отримує повну координату, а аналітика — лише <code>at_home=true</code>. Перше передавання є прямим, друге розкриває похідну ознаку близькості до домівки. Повторювані часові мітки можуть додатково показати режим присутності.</p>
+<p>Назвіть джерело даних і обох одержувачів. Перевірте тестовий журнал і запит аналітики: які поля передані, куди й коли? Висновок стосується лише перевіреного сценарію та спостережених каналів.</p>
+<h2 id="section-6">Контрольні запитання</h2>
+<ol>
+<li>
+<p>Яка основна архітектура мобільного застосунку і які її основні рівні?</p>
+</li>
+<li>
+<p>Які методи контролю дозволів використовуються в <em>Android</em> та <em>iOS</em>?</p>
+</li>
+<li>
+<p>Як можна забезпечити захист даних, що зберігаються локально на пристрої <em>Android</em>?</p>
+</li>
+<li>
+<p>Що таке <em>Android Keystore</em> і як він допомагає у забезпеченні безпеки?</p>
+</li>
+<li>
+<p>Як вs <em>iOS</em> можна використовувати <em>Keychain</em> для безпечного збереження конфіденційної інформації?</p>
+</li>
+<li>
+<p>Як можна забезпечити безпеку мережевих операцій у мобільних застосунках?</p>
+</li>
+<li>
+<p>Які переваги і недоліки надає ізоляція застосунків у <em>Android</em> та <em>iOS</em>?</p>
+</li>
+<li>
+<p>Як захистити дані під час передачі між мобільним застосунком і сервером?</p>
+</li>
+<li>
+<p>Як працює система дозволів в <em>Android</em> 6.0 і вище?</p>
+</li>
+<li>
+<p>Які основні механізми захисту мобільних платформ <em>Android</em> та <em>iOS</em> від несанкціонованого доступу?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-7">Примітки</h2><ol>
+<li id="note-1"><a href="https://oneservice.in.ua/decision/mobilna-platforma/">One Service (oneservice.in.ua)</a> <a href="#note-ref-1">↩</a></li>
+<li id="note-2"><a href="https://wezom.com.ua/ua/blog/arhitektura-mobilnogo-prilozheniya">IT-компанія WEZOM (wezom.com.ua)</a> <a href="#note-ref-2">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Навігація між темами"><a href="10.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Попередня</span><b>Безпека вебзастосунків – cookies, сесії та атаки</b></a><a href="12.html"><span>Наступна<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Життєвий цикл безпечної розробки програмного забезпечення</b></a></nav>
+  <div class="attribution">
+  <p>© В. М. Савченко, О. В. Мнушка, НТУ «ХПІ», 2025. ISBN 978-617-05-0553-8.</p>
+  <p>Вебверсія з авторських файлів зі зміненою версткою та навігацією.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89754">Запис у репозитарії ХПІ</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Завдання для самостійної роботи</a><a href="#section-2">Платформи мобільних операційних систем та архітектура мобільного застосунку</a><a href="#section-3">Безпечне програмування для ОС Android</a><a href="#section-4">Безпечне програмування для iOS</a><a href="#section-5">Захист мережевих операцій</a><a href="#section-6">Контрольні запитання</a><a href="#section-7">Примітки</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Угору</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br>Національний технічний університет «Харківський політехнічний інститут»</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Угору"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

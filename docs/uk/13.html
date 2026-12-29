@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Програмування безпеки на високому рівні | СТБП · НТУ «ХПІ»</title>
+<meta name="description" content="Програмування безпеки на високому рівні. Тема 13 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/uk/13.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/13.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/13.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/13.html">
+<meta property="og:title" content="Програмування безпеки на високому рівні | СТБП · НТУ «ХПІ»"><meta property="og:description" content="Програмування безпеки на високому рівні. Тема 13 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/uk/13.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-uk.png"><meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Програмування безпеки на високому рівні", "description": "Програмування безпеки на високому рівні. Тема 13 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».", "url": "https://cep-ntu-khpi.github.io/stbp/uk/13.html", "inLanguage": "uk", "isPartOf": {"@type": "Book", "name": "Сучасні технології безпечного програмування", "url": "https://cep-ntu-khpi.github.io/stbp/", "isbn": "978-617-05-0553-8"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/" class="brand" aria-label="Кафедра КІП НТУ «ХПІ» · На головну"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Зміст посібника</a>
+ <div class="langs" role="group" aria-label="Мова"><span aria-current="page" lang="uk">УКР</span><i></i><a href="../en/13.html" hreflang="en" lang="en" title="English" aria-label="English">EN</a></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-uk.pdf" aria-label="Завантажити PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-uk-13.svg" aria-label="QR-код і посилання · Відкрити на телефоні" title="QR-код і посилання · Відкрити на телефоні"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Відкрити на телефоні</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Зміст посібника<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Передмова</b></a></li>
+<li><a href="01.html"><span>01</span><b>Вступ до курсу</b></a></li>
+<li><a href="02.html"><span>02</span><b>Огляд методів безпечного програмування</b></a></li>
+<li><a href="03.html"><span>03</span><b>Пошкодження пам&#x27;яті та переповнення</b></a></li>
+<li><a href="04.html"><span>04</span><b>Ін&#x27;єкції коду</b></a></li>
+<li><a href="05.html"><span>05</span><b>Проблема конкурентності (перегонів)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Шкідливе програмне забезпечення та соціальна інженерія</b></a></li>
+<li><a href="07.html"><span>07</span><b>Методи безпечного програмування у мовах програмування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Віртуалізація та хмарні застосунки</b></a></li>
+<li><a href="09.html"><span>09</span><b>Загальні питання безпеки вебзастосунків</b></a></li>
+<li><a href="10.html"><span>10</span><b>Безпека вебзастосунків – cookies, сесії та атаки</b></a></li>
+<li><a href="11.html"><span>11</span><b>Безпека програмного забезпечення мобільних пристроїв</b></a></li>
+<li><a href="12.html"><span>12</span><b>Життєвий цикл безпечної розробки програмного забезпечення</b></a></li>
+<li><a href="13.html" aria-current="page"><span>13</span><b>Програмування безпеки на високому рівні</b></a></li>
+<li><a href="14.html"><span>14</span><b>Аналіз програмного забезпечення без доступу до вихідного коду програми</b></a></li>
+<li><a href="15.html"><span>15</span><b>Методи захисту програмного забезпечення та комп&#x27;ютерних ігор</b></a></li>
+<li><a href="16.html"><span>16</span><b>Захист програмного забезпечення на основі HMAC та електронного цифрового підпису</b></a></li>
+<li><a href="17.html"><span>§</span><b>Список використаних джерел</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="../index.html">СТБП</a> / Тема 13 з 16</div>
+  <h1>Програмування безпеки на високому рівні</h1><div class="prose"><p class="workgoal"><em>Метою є</em> вивчення методів інтеграції безпеки на рівні архітектури програмного забезпечення, набуття навичок роботи з протоколами шифрування.</p>
+<h2 id="section-1">Завдання для самостійної роботи</h2>
+<ol>
+<li>
+<p><em>Напишіть модуль шифрування даних з використанням AES-256</em> (наприклад, на <em>Python</em> з бібліотекою <em>PyCryptodome</em>).</p>
+</li>
+<li>
+<p><em>Дослідіть реалізацію протоколу OAuth 2.0</em> у вебзастосунку (як працює потік авторизації, які токени видаються).</p>
+</li>
+<li>
+<p><em>Реалізуйте систему ролей та прав доступу (Role-Based Access Control(RBAC))</em> у застосунку (визначте ролі, дозволи та механізми перевірки).</p>
+</li>
+<li>
+<p><em>Порівняйте алгоритми хешування паролів</em>: <em>bcrypt</em>, <em>scrypt</em>, <em>Argon2</em> (продуктивність, безпека, налаштування).</p>
+</li>
+<li>
+<p><em>Створіть схему багатофакторної аутентифікації</em> для <em>API</em> (наприклад, паролі + <em>OTP</em> або апаратні ключі).</p>
+</li></ol>
+<h3>Короткі теоретичні відомості</h3>
+<ol>
+<li>
+<p>Методи забезпечення безпеки на високому рівні.</p>
+</li>
+<li>
+<p>Хешування та криптографія за допомогою криптографічних бібліотек.</p>
+</li>
+<li>
+<p>Автентифікація через <em>GSSAPI</em>.</p>
+</li>
+<li>
+<p>Використання цифрових підписів.</p>
+</li></ol>
+<h2 id="section-2">Методи забезпечення безпеки на високому рівні</h2>
+<p>Безпека на високому рівні в корпоративних системах передбачає використання складних засобів захисту, які забезпечують цілісність, конфіденційність і автентичність даних. Це включає використання хешування, шифрування, цифрових підписів, а також протоколів для автентифікації та авторизації.</p>
+<p>Основні методи забезпечення безпеки включають:</p>
+<ul>
+<li>
+<p><em>хешування</em> – односторонній процес перетворення даних у фіксовану довжину, який використовується для перевірки цілісності даних;</p>
+</li>
+<li>
+<p><em>шифрування</em> – процес перетворення даних у зашифрований вигляд для забезпечення конфіденційності;</p>
+</li>
+<li>
+<p><em>цифрові підписи</em> – використання криптографічних алгоритмів для забезпечення автентичності даних та їх цілісності;</p>
+</li>
+<li>
+<p><em>автентифікацію</em> – перевірку автентичності користувача або сервісу, зокрема за допомогою таких протоколів, як <em>GSSAPI</em>.</p>
+</li></ul>
+<h2 id="section-3">Хешування та криптографія за допомогою криптографічних бібліотек</h2>
+<p>Хешування є критично важливим для забезпечення цілісності даних. Одним із найбільш поширених алгоритмів хешування є <em>SHA-256</em>, який забезпечує високий рівень безпеки. Криптографічні бібліотеки, такі як <em>OpenSSL</em>, надають інструменти для використання різних алгоритмів хешування та шифрування.</p>
+<h3>Приклад хешування з використанням <em>OpenSSL</em> (<em>SHA-256</em>).</h3>
+<pre tabindex="0"><code class="language-c">    #include &lt;openssl/evp.h&gt;
+    #include &lt;string.h&gt;
+
+    unsigned char hash[EVP_MAX_MD_SIZE];
+    unsigned int hash_len;
+
+    EVP_MD_CTX *mdctx = EVP_MD_CTX_new();
+    EVP_DigestInit_ex(mdctx, EVP_sha256(), NULL);
+    EVP_DigestUpdate(mdctx, data, strlen(data));
+    EVP_DigestFinal_ex(mdctx, hash, &amp;hash_len);
+    EVP_MD_CTX_free(mdctx);
+</code></pre>
+<p>Цей код показує, як за допомогою <em>OpenSSL</em> можна створити хеш для масиву даних з використанням алгоритму <em>SHA-256</em>.</p>
+<p>Шифрування є ще одним важливим інструментом для забезпечення конфіденційності даних. Криптографічні алгоритми, такі як AES (Advanced Encryption Standard), широко використовуються для захисту даних у корпоративних системах.</p>
+<h3>Приклад шифрування з використанням <em>AES</em>.</h3>
+<pre tabindex="0"><code class="language-c">    EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
+    EVP_EncryptInit_ex(ctx, EVP_aes_256_cbc(), NULL, key, iv);
+    EVP_EncryptUpdate(ctx, ciphertext, &amp;len, plaintext, plaintext_len);
+    EVP_EncryptFinal_ex(ctx, ciphertext + len, &amp;len);
+    EVP_CIPHER_CTX_free(ctx);
+</code></pre>
+<p>Цей приклад використовує <em>AES-256</em> для шифрування даних у режимі <em>CBC</em>, забезпечуючи високий рівень захисту.</p>
+<h2 id="section-4">Автентифікація через <em>GSSAPI</em></h2>
+<p><em>GSSAPI</em> (<em>Generic Security Services Application Programming Interface</em>) є стандартом для автентифікації та встановлення захищених сеансів між користувачами та сервісами. Це <em>API</em> широко використовується у корпоративних мережах для підтримки безпечної автентифікації за допомогою таких протоколів, як <em>Kerberos</em>.</p>
+<p><em>GSSAPI</em> дозволяє програмам використовувати різні механізми безпеки для автентифікації без необхідності детального налаштування криптографічних параметрів. Наприклад, за допомогою <em>GSSAPI</em> можна реалізувати автентифікацію користувачів через <em>Kerberos</em>, що дозволяє надійно ідентифікувати користувачів у корпоративних мережах.</p>
+<h3>Приклад автентифікації через <em>GSSAPI</em> (<em>Kerberos</em>).</h3>
+<pre tabindex="0"><code class="language-text">    OM_uint32 major_status, minor_status;
+    gss_name_t server_name;
+    gss_buffer_desc name_buf;
+    gss_ctx_id_t context = GSS_C_NO_CONTEXT;
+
+    name_buf.value = "service@hostname";
+    name_buf.length = strlen((char *)name_buf.value);
+    major_status = gss_import_name(&amp;minor_status, &amp;name_buf,
+    GSS_C_NT_HOSTBASED_SERVICE, &amp;server_name);
+
+    major_status = gss_init_sec_context(&amp;minor_status, GSS_C_NO_CREDENTIAL,
+    &amp;context, server_name, GSS_C_NO_OID,
+    GSS_C_MUTUAL_FLAG | GSS_C_REPLAY_FLAG,
+    0, NULL, GSS_C_NO_BUFFER, NULL, NULL, NULL);
+</code></pre>
+<p>Цей приклад демонструє процес ініціалізації контексту автентифікації за допомогою <em>GSSAPI</em> для встановлення захищеного сеансу.</p>
+<h2 id="section-5">Використання цифрових підписів</h2>
+<p>Цифрові підписи забезпечують автентичність і цілісність даних. Вони використовують асиметричне шифрування для перевірки джерела даних і гарантують, що дані не були змінені під час передачі. У корпоративних системах цифрові підписи широко використовуються для підпису електронних документів або захисту програмного забезпечення.</p>
+<h3>Приклад створення цифрового підпису з використанням <em>OpenSSL</em>.</h3>
+<pre tabindex="0"><code class="language-c">    EVP_PKEY *private_key = load_private_key();
+    EVP_MD_CTX *mdctx = EVP_MD_CTX_new();
+    EVP_SignInit(mdctx, EVP_sha256());
+    EVP_SignUpdate(mdctx, message, message_len);
+    EVP_SignFinal(mdctx, signature, &amp;sig_len, private_key);
+    EVP_MD_CTX_free(mdctx);
+</code></pre>
+<p>Цей код показує, як можна створити цифровий підпис для повідомлення за допомогою алгоритму <em>SHA-256</em> і приватного ключа.</p>
+<h2 id="section-6">Контрольні запитання</h2>
+<ol>
+<li>
+<p>Що таке хешування і яке його основне призначення у системах безпеки?</p>
+</li>
+<li>
+<p>Які криптографічні алгоритми використовуються для шифрування даних у корпоративних системах?</p>
+</li>
+<li>
+<p>Як працює <em>GSSAPI</em> і яке його значення у процесі автентифікації?</p>
+</li>
+<li>
+<p>Яку роль відіграють цифрові підписи в забезпеченні безпеки даних?</p>
+</li>
+<li>
+<p>Як використовувати криптографічні бібліотеки для реалізації шифрування і хешування?</p>
+</li>
+<li>
+<p>Які ризики можуть виникнути при неправильному використанні шифрування?</p>
+</li>
+<li>
+<p>Що таке <em>AES</em> і чому цей алгоритм широко використовується для захисту даних?</p>
+</li>
+<li>
+<p>Як можна використовувати <em>GSSAPI</em> для захисту корпоративних мереж?</p>
+</li>
+<li>
+<p>Які типи цифрових підписів використовуються в корпоративних системах і як вони допомагають гарантувати цілісність даних?</p>
+</li>
+<li>
+<p>Як <em>OpenSSL</em> допомагає реалізувати криптографічні рішення в програмному забезпеченні?</p>
+</li></ol></div></article>
+  <nav class="step" aria-label="Навігація між темами"><a href="12.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Попередня</span><b>Життєвий цикл безпечної розробки програмного забезпечення</b></a><a href="14.html"><span>Наступна<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Аналіз програмного забезпечення без доступу до вихідного коду програми</b></a></nav>
+  <div class="attribution">
+  <p>© В. М. Савченко, О. В. Мнушка, НТУ «ХПІ», 2025. ISBN 978-617-05-0553-8.</p>
+  <p>Вебверсія з авторських файлів зі зміненою версткою та навігацією.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89754">Запис у репозитарії ХПІ</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Завдання для самостійної роботи</a><a href="#section-2">Методи забезпечення безпеки на високому рівні</a><a href="#section-3">Хешування та криптографія за допомогою криптографічних бібліотек</a><a href="#section-4">Автентифікація через GSSAPI</a><a href="#section-5">Використання цифрових підписів</a><a href="#section-6">Контрольні запитання</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Угору</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br>Національний технічний університет «Харківський політехнічний інститут»</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Угору"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

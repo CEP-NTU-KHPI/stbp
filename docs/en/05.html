@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concurrency Issues (Race Conditions) | MSPT · NTU KhPI</title>
+<meta name="description" content="Concurrency Issues (Race Conditions). Topic 5 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/en/05.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/05.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/05.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/05.html">
+<meta property="og:title" content="Concurrency Issues (Race Conditions) | MSPT · NTU KhPI"><meta property="og:description" content="Concurrency Issues (Race Conditions). Topic 5 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/en/05.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-en.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Concurrency Issues (Race Conditions)", "description": "Concurrency Issues (Race Conditions). Topic 5 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.", "url": "https://cep-ntu-khpi.github.io/stbp/en/05.html", "inLanguage": "en", "isPartOf": {"@type": "Book", "name": "Modern Technologies of Secure Programming", "url": "https://cep-ntu-khpi.github.io/stbp/en/", "isbn": "978-617-05-0554-5"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/en/" class="brand" aria-label="CEP Department, NTU “KhPI” · Home"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>CEP Department<small>NTU “KhPI”</small></span></a> <a class="crumb" href="index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Guide contents</a>
+ <div class="langs" role="group" aria-label="Language"><a href="../uk/05.html" hreflang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</a><i></i><span aria-current="page" lang="en">EN</span></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-en.pdf" aria-label="Download PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-en-05.svg" aria-label="QR code and link · Open on your phone" title="QR code and link · Open on your phone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Open on your phone</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Contents<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Contents"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Introduction</b></a></li>
+<li><a href="01.html"><span>01</span><b>Introduction to the Course</b></a></li>
+<li><a href="02.html"><span>02</span><b>Overview of Secure Programming Methods</b></a></li>
+<li><a href="03.html"><span>03</span><b>Memory Corruption and Buffer Overflows</b></a></li>
+<li><a href="04.html"><span>04</span><b>Code Injections</b></a></li>
+<li><a href="05.html" aria-current="page"><span>05</span><b>Concurrency Issues (Race Conditions)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Malware and Social Engineering</b></a></li>
+<li><a href="07.html"><span>07</span><b>Secure Programming Methods in Programming Languages</b></a></li>
+<li><a href="08.html"><span>08</span><b>Virtualization and Cloud Applications</b></a></li>
+<li><a href="09.html"><span>09</span><b>General Issues in Web Application Security</b></a></li>
+<li><a href="10.html"><span>10</span><b>Web Application Security: Cookies, Sessions, and Attacks</b></a></li>
+<li><a href="11.html"><span>11</span><b>Mobile Application Security</b></a></li>
+<li><a href="12.html"><span>12</span><b>Secure Software Development Lifecycle (SSDLC)</b></a></li>
+<li><a href="13.html"><span>13</span><b>High-Level Security Programming</b></a></li>
+<li><a href="14.html"><span>14</span><b>Analyzing Software Without Access to Source Code</b></a></li>
+<li><a href="15.html"><span>15</span><b>Software and Video Game Protection Methods</b></a></li>
+<li><a href="16.html"><span>16</span><b>Software Protection Based on HMAC and Digital Signatures</b></a></li>
+<li><a href="17.html"><span>§</span><b>List of References</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="index.html">MSPT</a> / Topic 5 of 16</div>
+  <h1>Concurrency Issues (Race Conditions)</h1><div class="prose"><p class="workgoal"><em>The objective is</em> to study threats related to race conditions and ways to prevent them in multithreaded programs, and to gain practical skills in analyzing concurrent applications.</p>
+<h2 id="section-1">Tasks for Independent Study</h2>
+<ol>
+<li>
+<p><em>Find a race condition in Java code</em> and fix it using the <code>synchronized</code> keyword or other synchronization mechanisms.</p>
+</li>
+<li>
+<p><em>Write an example using mutexes</em> in <em>C</em>, <em>C++</em>, or <em>Python</em> to control access to a shared resource.</p>
+</li>
+<li>
+<p><em>Test a multithreaded application</em> (written in <em>C</em>, <em>C++</em>, or <em>Java</em>) using <em>ThreadSanitizer</em><sup id="note-ref-1"><a href="#note-1">1</a></sup> and analyze the results.</p>
+</li>
+<li>
+<p><em>Compare race condition prevention approaches in C++ and Python</em>, explaining key differences (e.g., synchronization primitives, <em>GIL</em> in <em>Python</em>, etc.).</p>
+</li>
+<li>
+<p><em>Create a thread interaction diagram</em> for a complex multithreaded scenario (e.g., task queue and worker thread coordination).</p>
+</li></ol>
+<h3>Brief Theoretical Background</h3>
+<ol>
+<li>
+<p>General overview of concurrency issues.</p>
+</li>
+<li>
+<p>Methods for preventing race conditions.</p>
+</li>
+<li>
+<p>Consequences of concurrency-related problems.</p>
+</li></ol>
+<h2 id="section-2">General Overview of Concurrency Issues</h2>
+<p><em>Concurrency</em> issues arise when multiple threads or processes simultaneously access the same resource (e.g., memory or a file) without proper synchronization. This can lead to incorrect program behavior and serious vulnerabilities, such as data corruption or leakage of sensitive information (Table <a href="05.html#tab-5-1">5.1</a>).</p>
+<div aria-label="Table 5.1. Main Vulnerabilities Related to Concurrency Issues" class="wide" role="region" tabindex="0"><table id="tab-5-1"><caption>Table 5.1. Main Vulnerabilities Related to Concurrency Issues</caption><thead><tr><th>Vulnerability Type</th><th>Description</th><th>CWE</th></tr></thead><tbody><tr><td><em>Race Conditions</em></td><td>Two or more threads or processes try to modify or access a shared resource (memory, files, variables) without proper synchronization.</td><td><em>CWE-362</em></td></tr><tr><td><em>Data Races</em></td><td>Two or more threads modify the same variable or memory region simultaneously without proper synchronization, leading to unpredictable results.</td><td><em>CWE-367</em></td></tr><tr><td><em>Deadlocks</em></td><td>Two or more threads or processes block resources that they are waiting for from each other, leading to a complete halt of their operations.</td><td><em>CWE-833</em></td></tr><tr><td><em>Live Locks</em></td><td>A situation where processes continue performing actions that block each other without being able to complete their tasks.</td><td><em>CWE-667</em></td></tr><tr><td><em>Priority Inversion</em></td><td>A lower-priority process holds a resource needed by a higher-priority process, causing delays in the system's performance.</td><td><em>CWE-410</em></td></tr><tr><td><em>Double-Fetch</em></td><td>Data from a resource is read twice, and an attacker can modify the data between the operations, leading to unpredictable results.</td><td><em>CWE-367</em></td></tr><tr><td><em>Lock Contention</em></td><td>Lock contention occurs when multiple threads compete for the same resource, causing delays and reduced performance.</td><td><em>CWE-667</em></td></tr><tr><td><em>Permission Races</em></td><td>Two or more processes attempt to modify or use resources without proper access rights.</td><td><em>CWE-275</em></td></tr><tr><td><em>Races with Temporary Files</em></td><td>Vulnerabilities arise when temporary files are created and used without proper synchronization.</td><td><em>CWE-377</em></td></tr><tr><td><em>Directory Position Race</em></td><td>A race occurs when directories are changed between the time of checking and use.</td><td><em>CWE-346</em></td></tr></tbody></table></div>
+<h3>TOCTOU (Time-of-Check to Time-of-Use) Attack</h3>
+<p><em>TOCTOU (Time-of-Check to Time-of-Use)</em> is a class of vulnerabilities that arise in multitasking and multithreaded systems due to a window of time between the resource check (time of check) and its use (time of use). This allows an attacker to change the state of a resource between the check and use, which can lead to undesirable consequences.</p>
+<h3>TOCTOU Concept:</h3>
+<p><em>Time of Check</em>  –  the moment when a program checks the availability or state of a resource (file, memory, network connection, etc.) and makes a decision based on this check.
+<em>Time of Use</em>  –  the moment when the program performs an operation on the resource, assuming that its state has not changed since the check.
+<em>The Problem</em>  –  between these two moments, another process or thread can change the state of the resource, leading to unintended or dangerous actions.</p>
+<p>Imagine a program that checks if a file exists and then opens it for writing:</p>
+<pre tabindex="0"><code class="language-text">    if (access("somefile.txt", W_OK) == 0) {
+        // file exists and is writable
+    }
+    fd = open("somefile.txt", O_WRONLY);
+</code></pre>
+<p>Between these operations (the check and the open), another process may replace the file with a symbolic link to another file that the program should not have access to, which can lead to incorrect data writing.</p>
+<p>TOCTOU vulnerabilities can lead to:</p>
+<ul>
+<li>
+<p>Incorrect access to data;</p>
+</li>
+<li>
+<p>Exploiting the system by altering resource states;</p>
+</li>
+<li>
+<p>Potential privilege escalation.</p>
+</li></ul>
+<h3>Methods for Preventing TOCTOU</h3>
+<ol>
+<li>
+<p><em>Atomic Operations</em>. Use system calls that perform both the check and the use of the resource in a single operation. For example, you can ensure that a file is created only if it does not exist, avoiding a TOCTOU attack:</p>
+<pre tabindex="0"><code class="language-text">        fd = open("somefile.txt", O_WRONLY | O_CREAT | O_EXCL);
+    </code></pre>
+</li>
+<li>
+<p><em>Principle of Least Privilege</em> by restricting access to files and resources.</p>
+</li>
+<li>
+<p><em>Inter-process Synchronization</em> by locking resources to prevent improper access between processes or threads.</p>
+</li>
+<li>
+<p><em>Path Fixation</em> by directly defining file paths (<code>fdstat()</code> is safer than <code>stat()</code>).</p>
+</li></ol>
+<p>This group of vulnerabilities also includes <em>Permission Races</em>, <em>Races with temporary files</em>, <em>Directory position race</em>, and others (Table <a href="05.html#tab-5-2">5.2</a>).</p>
+<div aria-label="Table 5.2. Main Vulnerabilities Related to Concurrency Issues" class="wide" role="region" tabindex="0"><table id="tab-5-2"><caption>Table 5.2. Main Vulnerabilities Related to Concurrency Issues</caption><thead><tr><th>Vulnerability</th><th>Description</th></tr></thead><tbody><tr><td><em>CWE-367: Time-of-check Time-of-use (TOCTOU)</em></td><td>A file or resource is checked before being used, but is changed before the use operation.</td></tr><tr><td><em>CWE-362: Concurrent Execution using Shared Resource</em></td><td>Resources are used simultaneously by multiple threads without proper synchronization.</td></tr><tr><td><em>CWE-364: Signal Handler Race Condition</em></td><td>A signal handler is called while a global state is being modified, potentially causing data corruption or crashes.</td></tr><tr><td><em>CWE-363: Race Condition Enabling Link Following</em></td><td>A file or directory state is checked before access, but the resource can be replaced with a link before it is used.</td></tr><tr><td><em>CWE-368: Context Switching Race Condition</em></td><td>Occurs during context switching between threads, enabling attacks on data integrity or confidentiality.</td></tr></tbody></table></div>
+<h3>Data Races</h3>
+<p>One of the most common concurrency scenarios is a <em>race condition</em>. It occurs when two or more threads modify a shared resource simultaneously, and the result depends on the order in which the threads execute. Since the order is not always predictable, this can lead to unpredictable results.</p>
+<p>Access to a shared variable by multiple threads may lead to a data race if:</p>
+<ol>
+<li>
+<p>Access occurs (potentially) simultaneously;</p>
+</li>
+<li>
+<p>At least one access is a write operation.</p>
+</li></ol>
+<p>A <em>data race</em> is a memory-level race condition involving atomic operations. It is the root cause of many complex bugs in multithreaded programs.</p>
+<p>Data races are typically sporadic errors:</p>
+<ul>
+<li>
+<p>They lead to nondeterministic behavior.</p>
+</li>
+<li>
+<p>The incorrect behavior may be very rare.</p>
+</li>
+<li>
+<p>Reproducing the error can be challenging.</p>
+</li></ul>
+<p>These approaches are usually applied only in expert library code or OS kernel development. Ordinary application developers should strive to write race-free programs.</p>
+<h3>Race Condition Example</h3>
+<p>Consider a <em>C++</em> example where two functions access the same variable simultaneously:</p>
+<pre tabindex="0"><code class="language-c">    int shared_resource = 0;
+
+    void increment() {
+        shared_resource++;
+    }
+
+    void decrement() {
+        shared_resource -- ;
+    }
+
+    int main() {
+        std::thread t1(increment);
+        std::thread t2(decrement);
+        t1.join();
+        t2.join();
+        printf("%d\n", shared_resource);
+    }
+</code></pre>
+<p>In this example, the threads simultaneously access the <code>shared_resource</code> variable. Due to the lack of synchronization, the result can be unpredictable  –  the value of the variable may be 0, 1, or -1, depending on the order of execution.</p>
+<p>If a race condition occurs in the operating system, attackers can exploit it to cause incorrect calculations or inconsistent values by:</p>
+<ul>
+<li>
+<p>Influencing thread scheduling;</p>
+</li>
+<li>
+<p>Repeatedly executing a specific action.</p>
+</li></ul>
+<h2 id="section-3">Methods for Preventing Race Conditions</h2>
+<p>Various synchronization methods, such as <em>mutexes</em>, <em>semaphores</em>, or locks, are used to prevent race conditions. Mutexes ensure that only one thread can access a resource at a time, while other threads must wait.</p>
+<h3>Example of Using a Mutex to Prevent Race Conditions</h3>
+<p>Let's consider the same example, but with a mutex for synchronizing access to the shared resource:</p>
+<pre tabindex="0"><code class="language-c">    #include &lt;mutex&gt;
+
+    int shared_resource = 0;
+    std::mutex mtx;
+
+    void increment() {
+        mtx.lock();
+        shared_resource++;
+        mtx.unlock();
+    }
+
+    void decrement() {
+        mtx.lock();
+        shared_resource -- ;
+        mtx.unlock();
+    }
+
+    int main() {
+        std::thread t1(increment);
+        std::thread t2(decrement);
+        t1.join();
+        t2.join();
+        printf("%d\n", shared_resource);
+    }
+</code></pre>
+<p>In this example, the mutex (<code>mtx</code>) ensures that only one thread can modify <code>shared_resource</code> at any given time. This prevents race conditions and guarantees the correct result.</p>
+<p>Other methods, such as semaphores and read/write locks, can also be used to address concurrency issues depending on the specific situation. Semaphores provide limited access to resources, while read/write locks allow multiple threads to read data simultaneously but only one thread to write.</p>
+<h2 id="section-4">Consequences of Concurrency Issues</h2>
+<p>If concurrency issues are not addressed properly, they can lead to serious vulnerabilities in software. For example, in multithreaded web servers or databases, the lack of synchronization may result in incorrect request handling, data loss, or leakage of sensitive information. Attackers can exploit these vulnerabilities to launch attacks or gain unauthorized access to resources.</p>
+<h3>Example of an Attack Exploiting a Race Condition</h3>
+<p>An attacker may attempt to exploit a file access vulnerability where two threads simultaneously try to modify the same file:</p>
+<pre tabindex="0"><code class="language-text">    open("/tmp/file", O_CREAT | O_WRONLY, S_IRUSR | S_IWUSR);
+    write(fd, buffer, sizeof(buffer));
+    close(fd);
+</code></pre>
+<p>If the attacker can modify the file during these operations, they can trick the program into working with a different file, potentially leading to data loss or theft.</p>
+<h2 id="section-5">Review Questions</h2>
+<ol>
+<li>
+<p>What are <em>race conditions</em>, and how do they occur in software?</p>
+</li>
+<li>
+<p>How can <em>concurrency issues</em> lead to incorrect program behavior?</p>
+</li>
+<li>
+<p>What methods can be used to prevent <em>race conditions</em>?</p>
+</li>
+<li>
+<p>What are <em>mutexes</em>, and how do they help solve <em>race condition</em> issues?</p>
+</li>
+<li>
+<p>How can <em>semaphores</em> be used to synchronize resource access?</p>
+</li>
+<li>
+<p>What are the security consequences of improper <em>concurrency management</em>?</p>
+</li>
+<li>
+<p>How can <em>race conditions</em> be exploited by attackers to compromise software?</p>
+</li>
+<li>
+<p>What other thread synchronization methods can be used to prevent <em>race conditions</em>?</p>
+</li>
+<li>
+<p>What problems can arise in <em>multithreaded programs</em> due to the lack of proper synchronization?</p>
+</li>
+<li>
+<p>What analysis tools can be used to detect <em>race conditions</em> in software?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-6">Notes</h2><ol>
+<li id="note-1"><a href="https://github.com/google/sanitizers/wiki/threadsanitizercppmanual">https://github.com/google/sanitizers/wiki/threadsanitizercppmanual</a> <a href="#note-ref-1">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Topic navigation"><a href="04.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span><b>Code Injections</b></a><a href="06.html"><span>Next<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Malware and Social Engineering</b></a></nav>
+  <div class="attribution">
+  <p>© V. M. Savchenko, O. V. Mnushka, NTU “KhPI”, 2025. ISBN 978-617-05-0554-5.</p>
+  <p>Web edition prepared from the authors’ files with adapted layout and navigation.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89755">KhPI repository record</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>On this page</p><a href="#section-1">Tasks for Independent Study</a><a href="#section-2">General Overview of Concurrency Issues</a><a href="#section-3">Methods for Preventing Race Conditions</a><a href="#section-4">Consequences of Concurrency Issues</a><a href="#section-5">Review Questions</a><a href="#section-6">Notes</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Back to top</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Department of Computer Engineering and Programming</strong><br>National Technical University “Kharkiv Polytechnic Institute”</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Department website <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

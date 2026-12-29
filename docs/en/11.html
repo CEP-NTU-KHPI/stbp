@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Application Security | MSPT · NTU KhPI</title>
+<meta name="description" content="Mobile Application Security. Topic 11 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/en/11.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/11.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/11.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/11.html">
+<meta property="og:title" content="Mobile Application Security | MSPT · NTU KhPI"><meta property="og:description" content="Mobile Application Security. Topic 11 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/en/11.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-en.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Mobile Application Security", "description": "Mobile Application Security. Topic 11 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.", "url": "https://cep-ntu-khpi.github.io/stbp/en/11.html", "inLanguage": "en", "isPartOf": {"@type": "Book", "name": "Modern Technologies of Secure Programming", "url": "https://cep-ntu-khpi.github.io/stbp/en/", "isbn": "978-617-05-0554-5"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/en/" class="brand" aria-label="CEP Department, NTU “KhPI” · Home"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>CEP Department<small>NTU “KhPI”</small></span></a> <a class="crumb" href="index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Guide contents</a>
+ <div class="langs" role="group" aria-label="Language"><a href="../uk/11.html" hreflang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</a><i></i><span aria-current="page" lang="en">EN</span></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-en.pdf" aria-label="Download PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-en-11.svg" aria-label="QR code and link · Open on your phone" title="QR code and link · Open on your phone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Open on your phone</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Contents<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Contents"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Introduction</b></a></li>
+<li><a href="01.html"><span>01</span><b>Introduction to the Course</b></a></li>
+<li><a href="02.html"><span>02</span><b>Overview of Secure Programming Methods</b></a></li>
+<li><a href="03.html"><span>03</span><b>Memory Corruption and Buffer Overflows</b></a></li>
+<li><a href="04.html"><span>04</span><b>Code Injections</b></a></li>
+<li><a href="05.html"><span>05</span><b>Concurrency Issues (Race Conditions)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Malware and Social Engineering</b></a></li>
+<li><a href="07.html"><span>07</span><b>Secure Programming Methods in Programming Languages</b></a></li>
+<li><a href="08.html"><span>08</span><b>Virtualization and Cloud Applications</b></a></li>
+<li><a href="09.html"><span>09</span><b>General Issues in Web Application Security</b></a></li>
+<li><a href="10.html"><span>10</span><b>Web Application Security: Cookies, Sessions, and Attacks</b></a></li>
+<li><a href="11.html" aria-current="page"><span>11</span><b>Mobile Application Security</b></a></li>
+<li><a href="12.html"><span>12</span><b>Secure Software Development Lifecycle (SSDLC)</b></a></li>
+<li><a href="13.html"><span>13</span><b>High-Level Security Programming</b></a></li>
+<li><a href="14.html"><span>14</span><b>Analyzing Software Without Access to Source Code</b></a></li>
+<li><a href="15.html"><span>15</span><b>Software and Video Game Protection Methods</b></a></li>
+<li><a href="16.html"><span>16</span><b>Software Protection Based on HMAC and Digital Signatures</b></a></li>
+<li><a href="17.html"><span>§</span><b>List of References</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="index.html">MSPT</a> / Topic 11 of 16</div>
+  <h1>Mobile Application Security</h1><div class="prose"><p class="workgoal"><em>The objective is</em> to study mobile application threats and protection mechanisms, and to gain practical skills in analyzing mobile apps based on secure programming principles.</p>
+<h2 id="section-1">Tasks for Independent Study</h2>
+<ol>
+<li>
+<p><em>Analyze the permissions of an <em>Android</em> application</em> using <em>adb</em> (check what permissions the app requests and why).</p>
+</li>
+<li>
+<p><em>Write code to securely store passwords in an <em>iOS</em> application</em> using the <em>Keychain</em>.</p>
+</li>
+<li>
+<p><em>Identify vulnerabilities in a mobile application</em> using <em>MobSF</em> (<em>Mobile Security Framework</em>) and provide recommendations for remediation.</p>
+</li>
+<li>
+<p><em>Implement biometric authentication</em> (<em>Face ID</em> or <em>Touch ID</em>) in a test mobile application.</p>
+</li>
+<li>
+<p><em>Compare the security of native apps and <em>Progressive Web Apps (PWA)</em></em>, focusing on data storage and access to hardware resources.</p>
+</li></ol>
+<h3>Brief Theoretical Background</h3>
+<ol>
+<li>
+<p>Mobile operating system platforms and mobile app architecture.</p>
+</li>
+<li>
+<p>Secure programming for <em>Android OS</em>.</p>
+</li>
+<li>
+<p>Secure programming for <em>iOS</em>.</p>
+</li>
+<li>
+<p>Network operation protectio.</p>
+</li></ol>
+<h2 id="section-2">Mobile Operating System Platforms and Mobile Application Architecture</h2>
+<p>Mobile devices run on various operating systems (Fig. <a href="11.html#fig-11-1">11.1</a>), the most popular being <em>Android</em> and iOS. These operating systems have different security mechanisms, such as permission control, application isolation, and data encryption. A <em>mobile platform</em> is a general term for technology that enables the creation of applications that run on mobile devices under <em>Android</em> and iOS.<sup id="note-ref-1"><a href="#note-1">1</a></sup>.</p>
+<figure id="fig-11-1"><img alt="Mobile OS usage according to StatCounter." src="../media/en-os_usage.png"/><figcaption>Figure 11.1. Mobile OS usage according to <a href="https://gs.statcounter.com/os-market-share/mobile-tablet-console/worldwide/#monthly-202408-202409-bar">StatCounter</a>.</figcaption></figure>
+<p>The typical architecture of a mobile application includes several layers:</p>
+<ul>
+<li>
+<p><em>User Interface (UI)</em> provides a convenient and intuitive interaction with the application through widgets, animations, and other visual elements.</p>
+</li>
+<li>
+<p><em>Business Logic</em> is responsible for the functionality of the application and manages core processes for solving applied tasks.</p>
+</li>
+<li>
+<p><em>Data Access</em> ensures data storage and retrieval through local databases or interacts with remote servers using <em>REST</em>, <em>GraphQL APIs</em>, etc.</p>
+</li>
+<li>
+<p><em>Authentication, Security, and Network Services</em> provide secure communication through <em>SSL/TLS</em> encryption and implement authentication mechanisms such as <em>OAuth</em> or <em>JWT</em>.</p>
+</li></ul>
+<p>There are at least four typical architectures for mobile applications<sup id="note-ref-2"><a href="#note-2">2</a></sup>, and the choice of architecture significantly depends on the purpose of the application, developer experience, chosen technologies, etc.:</p>
+<ul>
+<li>
+<p><em>MVC (Model-View-Controller)</em>: This is a classic model where <em>Model</em> is responsible for data, <em>View</em> for the interface, and <em>Controller</em> manages the interaction logic between them. It is used for clear separation of logic, interface, and data, which facilitates development and code maintenance.</p>
+</li>
+<li>
+<p><em>MVP (Model-View-Presenter)</em>: In this architecture, the <em>Presenter</em> acts as an intermediary between the <em>Model</em> and <em>View</em>. The <em>View</em> only displays data, while the <em>Presenter</em> handles all interaction logic. This allows for testing business logic independently from the interface.</p>
+</li>
+<li>
+<p><em>MVVM (Model-View-ViewModel)</em>: Here, the <em>ViewModel</em> separates business logic from the interface (<em>View</em>) by interacting with the <em>Model</em>. This architecture is suitable for applications with a lot of data and complex display logic.</p>
+</li>
+<li>
+<p><em>Clean Architecture</em>: Based on the principles of separating business logic, processes, and technologies. The goal is to create an independent architecture that does not depend on interfaces, databases, or external services, making it flexible and easy to test.</p>
+</li></ul>
+<p>Key security issues for mobile applications include controlling access to device resources, protecting locally stored data, and securely performing network operations.</p>
+<h2 id="section-3">Secure Programming for Android OS</h2>
+<p><em>Android</em> is an open-source operating system that uses permission models to protect access to critical device resources (camera, microphone, contacts, etc.). <em>Android</em> applications run in isolated environments, preventing unauthorized access to the data of one application by another.</p>
+<p><em>Android</em> applications are developed in several languages, such as <em>Java</em>, <em>Kotlin</em>, <em>C</em>, and <em>C++</em>, as well as <em>HTML5</em> (for mobile web applications). <em>Android</em> apps may use native code written in <em>C</em> and <em>C++</em> to implement specific functionalities, such as working with the Linux kernel. It should be noted that interactions with such applications via the <em>Java Native Interface (JNI)</em> are potentially susceptible to vulnerabilities, such as buffer overflow and other issues that may be present in native code implementation and are common to <em>C</em> and <em>C++</em>.</p>
+<p>The <em>SEI <em>Android</em> Secure Coding Standard</em> provides rules for securely coding applications on the <em>Android</em> platform, aiming to create secure, reliable, and attack-resistant software systems. The primary focus is on eliminating undefined behaviors that may lead to software vulnerabilities. Compliance with these rules is necessary for system security, but not sufficient – secure system design is also crucial. For critical systems where security is a priority, stricter requirements, such as static memory allocation, are stipulated. The <em>CERT standard</em> for <em>Android</em> partially integrates rules from other programming languages, such as <em>C</em> and <em>Java</em>, while considering the specifics of the <em>Android</em> platform [<a href="17.html#ref-34">34</a>].</p>
+<p>The standard distinguishes rules and recommendations in four categories:</p>
+<ul>
+<li>
+<p>Rules specific only to <em>Android</em>.</p>
+</li>
+<li>
+<p>Rules and recommendations for <em>C</em>.</p>
+</li>
+<li>
+<p>Best practices (recommendations) for secure coding in <em>Java</em>.</p>
+</li>
+<li>
+<p>Rules for <em>Java</em>.</p>
+</li></ul>
+<h3>Example of <em>SSL/TLS</em> Certificate Verification in <em>Android</em> Applications</h3>
+<p>Rule 04. Network - <em>SSL/TLS</em> (<em>NET</em>). DRD19. Properly verify server certificate on <em>SSL/TLS</em>.</p>
+<p><em>Android</em> applications that use <em>SSL/TLS</em> protocols for secure communication must properly verify server certificates. Basic verification includes:</p>
+<ul>
+<li>
+<p>Checking that the subject (<em>CN</em>) of the <em>X.509</em> certificate matches the <em>URL</em>.</p>
+</li>
+<li>
+<p>Verifying that the certificate is signed by a trusted <em>Certification Authority</em> (<em>CA</em>).</p>
+</li>
+<li>
+<p>Validating the signature correctness.</p>
+</li>
+<li>
+<p>Ensuring the certificate is not expired.</p>
+</li></ul>
+<p>There are also standards for <em>Android</em> developers by the Japan Smartphone Security Association (JSSEC) [<a href="17.html#ref-35">35</a>, <a href="17.html#ref-36">36</a>].</p>
+<p>The <em>Android Application Secure Design/Secure Coding Guidebook</em>, like the <em>SEI <em>Android</em> Secure Coding Standard</em> mentioned above, contains rules, recommendations, and best practices for secure design and coding specifically for <em>Android</em> application developers.</p>
+<p>Considering the rapid growth of the smartphone market and the increasing openness of mobile platforms like Android, developers now have access to features that were previously restricted. However, such openness brings increased responsibility for developers since improperly designed or coded applications can lead to data leaks or create security vulnerabilities. Given the open nature of Android, developers need to be especially vigilant regarding security issues, as there are fewer restrictions on app releases compared to iOS.</p>
+<p>The <em>Android Application Secure Design/Secure Coding Guidebook</em> contains a significant number of examples for the correct design of <em>Android</em> applications with detailed examples. All information is divided into four major groups:</p>
+<ul>
+<li>
+<p>Basic Knowledge of Secure Design and Secure Coding.</p>
+</li>
+<li>
+<p>Using Technology in a Safe Way.</p>
+</li>
+<li>
+<p>How to Use Security Functions.</p>
+</li>
+<li>
+<p>Difficult Problems.</p>
+</li></ul>
+<h3>Permission Control in Android</h3>
+<p>Starting from <em>Android</em> 6.0 (API level 23), users can allow or deny access to certain application features during its use. This gives users better control over which data the application can access.</p>
+<h3>Example of Requesting Camera Permission</h3>
+<pre tabindex="0"><code class="language-text">    if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+    != PackageManager.PERMISSION_GRANTED) {
+        ActivityCompat.requestPermissions(this,
+        new String[] { Manifest.permission.CAMERA }, REQUEST_CAMERA);
+    }
+</code></pre>
+<p>This code checks if the application has permission to access the camera, and if not, it requests the user's permission.</p>
+<h3>Encryption of Local Data in Android</h3>
+<p>To protect confidential data stored on the device, applications can use the <em>Android</em> Keystore to securely store encryption keys.</p>
+<pre tabindex="0"><code class="language-text">    KeyGenerator keyGenerator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
+    keyGenerator.init(new KeyGenParameterSpec.Builder("myKeyAlias",
+    KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
+    .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+    .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+    .build());
+    SecretKey key = keyGenerator.generateKey();
+</code></pre>
+<p>This example shows how to create a key in the Keystore for encrypting and decrypting data.</p>
+<h3>Example of Using HTTPS in <em>Android</em> with HttpURLConnection</h3>
+<pre tabindex="0"><code class="language-text">    URL url = new URL("https://example.com/api");
+    HttpsURLConnection connection = (HttpsURLConnection) url.openConnection();
+    connection.setRequestMethod("GET");
+    InputStream inputStream = connection.getInputStream();
+    // Process the response
+</code></pre>
+<h2 id="section-4">Secure Programming for iOS</h2>
+<p><em>iOS</em> is a closed-type operating system with a high level of access control to system resources. Apple provides developers with strict guidelines for protecting user data and uses application isolation models to ensure security.</p>
+<p><em>Permission Control in iOS</em>. Like <em>Android</em>, iOS requires applications to request permissions to access sensitive resources, such as the camera or location. Permission requests are made through the <code>Info.plist</code> configuration file, where an explanation is provided for the user as to why the application needs access.</p>
+<h3>Example of Configuring Location Access Permission</h3>
+<pre tabindex="0"><code class="language-text">    &lt;key&gt;NSLocationWhenInUseUsageDescription&lt;/key&gt;
+    &lt;string&gt;We need access to your location for navigation purposes.&lt;/string&gt;
+</code></pre>
+<h3>Data Encryption in iOS</h3>
+<p>Apple provides data encryption for data stored in applications through the <em>Data Protection mechanism</em>. Additionally, developers can use <code>Keychain</code> to store sensitive information such as passwords.</p>
+<h3>Example of Storing Data in Keychain</h3>
+<pre tabindex="0"><code class="language-text">    let keychain = Keychain(service: "com.example.myapp")
+    keychain["password"] = "supersecretpassword"
+</code></pre>
+<p>This code saves a password in the <em>Keychain</em>, which uses <em>encryption</em> to protect sensitive information.</p>
+<h2 id="section-5">Protecting Network Operations</h2>
+<p>Both platforms, <em>Android</em> and <em>iOS</em>, support the use of <em>HTTPS</em> to ensure secure data transmission over the network. Using <em>HTTPS</em> prevents data interception by attackers during transmission between the application and the server.</p>
+<h3>Example of Using HTTPS in iOS with URLSession</h3>
+<pre tabindex="0"><code class="language-text">    let url = URL(string: "https://example.com/api")!
+    let task = URLSession.shared.dataTask(with: url) { data, response, error in
+        // Process the response
+    }
+    task.resume()
+</code></pre>
+<h3>Direct and indirect location flows</h3>
+<p>Suppose a synthetic home location is 50.4500, 30.5230, and the device point is 50.4510, 30.5230. The latitude difference is about 111 m, so the point falls within a 200 m geofence. An error log receives the full coordinate, while analytics receives only <code>at_home=true</code>. The first transfer is direct; the second reveals a derived indication that the device is near home. Repeated timestamps may also reveal a presence routine.</p>
+<p>Identify the source and both recipients. Inspect a test log and the analytics request: which fields are sent, where, and when? The conclusion applies only to the exercised scenario and observed channels.</p>
+<h2 id="section-6">Review Questions</h2>
+<ol>
+<li>
+<p>What is the main architecture of a mobile application, and what are its main levels?</p>
+</li>
+<li>
+<p>What permission control methods are used in <em>Android</em> and <em>iOS</em>?</p>
+</li>
+<li>
+<p>How can you ensure the protection of data stored locally on an <em>Android</em> device?</p>
+</li>
+<li>
+<p>What is the <em>Android</em> Keystore, and how does it help ensure security?</p>
+</li>
+<li>
+<p>How can the <em>Keychain</em> be used in <em>iOS</em> to securely store sensitive information?</p>
+</li>
+<li>
+<p>How can you ensure the security of network operations in mobile applications?</p>
+</li>
+<li>
+<p>What are the advantages and disadvantages of application isolation in <em>Android</em> and <em>iOS</em>?</p>
+</li>
+<li>
+<p>How can you protect data during transmission between a mobile application and the server?</p>
+</li>
+<li>
+<p>How does the permission system work in <em>Android</em> 6.0 and above?</p>
+</li>
+<li>
+<p>What are the main security mechanisms of mobile platforms <em>Android</em> and <em>iOS</em> to prevent unauthorized access?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-7">Notes</h2><ol>
+<li id="note-1"><a href="https://oneservice.in.ua/decision/mobilna-platforma/">One Service (oneservice.in.ua)</a> <a href="#note-ref-1">↩</a></li>
+<li id="note-2"><a href="https://wezom.com.ua/ua/blog/arhitektura-mobilnogo-prilozheniya">IT company WEZOM (wezom.com.ua)</a> <a href="#note-ref-2">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Topic navigation"><a href="10.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span><b>Web Application Security: Cookies, Sessions, and Attacks</b></a><a href="12.html"><span>Next<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Secure Software Development Lifecycle (SSDLC)</b></a></nav>
+  <div class="attribution">
+  <p>© V. M. Savchenko, O. V. Mnushka, NTU “KhPI”, 2025. ISBN 978-617-05-0554-5.</p>
+  <p>Web edition prepared from the authors’ files with adapted layout and navigation.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89755">KhPI repository record</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>On this page</p><a href="#section-1">Tasks for Independent Study</a><a href="#section-2">Mobile Operating System Platforms and Mobile Application Architecture</a><a href="#section-3">Secure Programming for Android OS</a><a href="#section-4">Secure Programming for iOS</a><a href="#section-5">Protecting Network Operations</a><a href="#section-6">Review Questions</a><a href="#section-7">Notes</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Back to top</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Department of Computer Engineering and Programming</strong><br>National Technical University “Kharkiv Polytechnic Institute”</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Department website <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

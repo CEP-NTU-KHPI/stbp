@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пошкодження пам&#x27;яті та переповнення | СТБП · НТУ «ХПІ»</title>
+<meta name="description" content="Пошкодження пам&#x27;яті та переповнення. Тема 3 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/uk/03.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/03.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/03.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/03.html">
+<meta property="og:title" content="Пошкодження пам&#x27;яті та переповнення | СТБП · НТУ «ХПІ»"><meta property="og:description" content="Пошкодження пам&#x27;яті та переповнення. Тема 3 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/uk/03.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-uk.png"><meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Пошкодження пам'яті та переповнення", "description": "Пошкодження пам'яті та переповнення. Тема 3 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».", "url": "https://cep-ntu-khpi.github.io/stbp/uk/03.html", "inLanguage": "uk", "isPartOf": {"@type": "Book", "name": "Сучасні технології безпечного програмування", "url": "https://cep-ntu-khpi.github.io/stbp/", "isbn": "978-617-05-0553-8"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/" class="brand" aria-label="Кафедра КІП НТУ «ХПІ» · На головну"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Зміст посібника</a>
+ <div class="langs" role="group" aria-label="Мова"><span aria-current="page" lang="uk">УКР</span><i></i><a href="../en/03.html" hreflang="en" lang="en" title="English" aria-label="English">EN</a></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-uk.pdf" aria-label="Завантажити PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-uk-03.svg" aria-label="QR-код і посилання · Відкрити на телефоні" title="QR-код і посилання · Відкрити на телефоні"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Відкрити на телефоні</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Зміст посібника<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Передмова</b></a></li>
+<li><a href="01.html"><span>01</span><b>Вступ до курсу</b></a></li>
+<li><a href="02.html"><span>02</span><b>Огляд методів безпечного програмування</b></a></li>
+<li><a href="03.html" aria-current="page"><span>03</span><b>Пошкодження пам&#x27;яті та переповнення</b></a></li>
+<li><a href="04.html"><span>04</span><b>Ін&#x27;єкції коду</b></a></li>
+<li><a href="05.html"><span>05</span><b>Проблема конкурентності (перегонів)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Шкідливе програмне забезпечення та соціальна інженерія</b></a></li>
+<li><a href="07.html"><span>07</span><b>Методи безпечного програмування у мовах програмування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Віртуалізація та хмарні застосунки</b></a></li>
+<li><a href="09.html"><span>09</span><b>Загальні питання безпеки вебзастосунків</b></a></li>
+<li><a href="10.html"><span>10</span><b>Безпека вебзастосунків – cookies, сесії та атаки</b></a></li>
+<li><a href="11.html"><span>11</span><b>Безпека програмного забезпечення мобільних пристроїв</b></a></li>
+<li><a href="12.html"><span>12</span><b>Життєвий цикл безпечної розробки програмного забезпечення</b></a></li>
+<li><a href="13.html"><span>13</span><b>Програмування безпеки на високому рівні</b></a></li>
+<li><a href="14.html"><span>14</span><b>Аналіз програмного забезпечення без доступу до вихідного коду програми</b></a></li>
+<li><a href="15.html"><span>15</span><b>Методи захисту програмного забезпечення та комп&#x27;ютерних ігор</b></a></li>
+<li><a href="16.html"><span>16</span><b>Захист програмного забезпечення на основі HMAC та електронного цифрового підпису</b></a></li>
+<li><a href="17.html"><span>§</span><b>Список використаних джерел</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="../index.html">СТБП</a> / Тема 3 з 16</div>
+  <h1>Пошкодження пам&#x27;яті та переповнення</h1><div class="prose"><p class="workgoal"><em>Метою є</em> дослідження вразливостей, пов’язаних із переповненням буфера та помилками в роботі з пам’яттю, а також набуття практичних навичок аналізу вразливостей програмного коду.</p>
+<h2 id="section-1">Завдання для самостійної роботи</h2>
+<ol>
+<li>
+<p><em>Знайдіть приклад коду з переповненням буфера</em> (на <em>C</em> і <em>C++</em>) та виправте його, пояснивши, де була помилка та як її уникнути.</p>
+</li>
+<li>
+<p><em>Напишіть програму на <em>C</em> і <em>C++</em></em>, яка демонструє контроль меж масивів (використовуйте перевірку індексів під час доступу до елементів масиву).</p>
+</li>
+<li>
+<p><em>Протестуйте написаний код за допомогою Valgrind</em> для виявлення витоків пам’яті та переповнень буфера.</p>
+</li>
+<li>
+<p><em>Дослідіть, як ASLR (Address Space Layout Randomization)</em> допомагає запобігти експлуатації переповнень (поясніть механізм та його переваги).</p>
+</li>
+<li>
+<p><em>Створіть презентацію про найпоширеніші помилки, пов’язані з керуванням пам’яттю</em>, та дайте рекомендації щодо їх уникнення.</p>
+</li></ol>
+<h3>Короткі теоретичні відомості</h3>
+<ol>
+<li>
+<p>Пошкодження пам'яті.</p>
+</li>
+<li>
+<p>Переповнення буфера, стека та купи.</p>
+</li>
+<li>
+<p>Методи статичного та динамічного аналізу.</p>
+</li></ol>
+<h2 id="section-2">Пошкодження пам'яті</h2>
+<p>Пошкодження пам'яті є однією з найсерйозніших вразливостей безпеки, що виникає через некоректне управління пам'яттю в програмному забезпеченні. Така вразливість може призводити до непередбачуваних збоїв у роботі програм або надавати зловмисникам можливість виконувати атаки, включно з виконанням довільного коду або ескалацією привілеїв. Найчастіше пошкодження пам'яті виникає внаслідок доступу до пам'яті, яка не була коректно виділена або вже звільнена. Це призводить до типових вразливостей, таких як переповнення буфера (<em>buffer overflow</em>), стека (<em>stack overflow</em>) та купи (<em>heap overflow</em>).</p>
+<p>Ці вразливості можуть бути експлуатовані через недоліки бібліотек програмування або бібліотек часу виконання операційних систем, таких як <em>libc</em> або <em>libc++</em>. Наприклад, класичні атаки типу переповнення буфера дозволяють зловмисникам переписати дані в пам'яті, що може призвести до виконання шкідливого коду на рівні операційної системи. Такі атаки, як <em>Return-Oriented Programming (ROP)</em> або <em>Jump-Oriented Programming (JOP)</em>, маніпулюють послідовністю інструкцій програми для виконання шкідливих дій, що може призвести до повного контролю над системою.</p>
+<p>Атаки на пошкодження пам'яті є одними з найнебезпечніших, оскільки дозволяють зловмисникам маніпулювати критичними даними або змінювати потік виконання програми. Це робить систему вразливою до експлойтів, які можуть використовуватись для виконання привілейованого коду або витоку конфіденційних даних. Багато сучасних систем безпеки, таких як <em>Data Execution Prevention (DEP)</em> і <em>Address Space Layout Randomization (ASLR)</em>, були розроблені, щоб запобігати подібним атакам, але їх обхід можливий у випадку складних експлойтів, які комбінують кілька вразливостей.</p>
+<h2 id="section-3">Переповнення буфера, стека та купи</h2>
+<p>При виклику функції стек використовується для збереження додаткових аргументів, які не вміщаються у виділені регістри (Рис. <a href="03.html#fig-3-1">3.1</a><sup id="note-ref-1"><a href="#note-1">1</a></sup>). Також у стеку завжди зберігається адреса повернення (<code>return address</code>), яка дозволяє функції після завершення повернутися до місця виклику. Стек вирівнюється на 16 байтів, щоб забезпечити коректність викликів і доступ до даних.</p>
+<figure id="fig-3-1"><img alt="x86_64 стек (Linux)" src="../media/uk-x64_frame_nonleaf.png"/><figcaption>Рисунок 3.1. <em>x86_64</em> стек (<em>Linux</em>)</figcaption></figure>
+<p><em>Calling convention</em> визначає, як передаються аргументи функцій і як функції повертають значення на низькому рівні в програмуванні. У <em>Windows x64</em> (<em>Microsoft ABI</em>) перші 4 аргументи передаються через регістри <code>RCX</code>, <code>RDX</code>, <code>R8</code>, <code>R9</code>, а решта – через стек. Також виділяється 32 байти «<em>shadow space</em>» на стеку для збереження цих регістрів, навіть якщо вони не використовуються. Повернення значень здійснюється через <code>RAX</code> для цілочислових і <code>XMM0</code> для рухомих точок. Стек вирівнюється на 16 байтів перед викликом функції.</p>
+<h3><em>Windows x64</em> (<em>Microsoft ABI</em>)</h3>
+<ul>
+<li>
+<p>перші чотири цілочислові або вказівникові аргументи передаються через <code>RCX</code>, <code>RDX</code>, <code>R8</code>, <code>R9</code>;</p>
+</li>
+<li>
+<p>аргументи після 4-го передаються через стек;</p>
+</li>
+<li>
+<p>виділяється 32 байти «<em>shadow space</em>» на стеку для збереження перших чотирьох аргументів, навіть якщо вони не використовуються;</p>
+</li>
+<li>
+<p>повернення значень: <code>RAX</code> для цілочислових і <code>XMM0</code> для рухомої точки;</p>
+</li>
+<li>
+<p>стек вирівнюється на 16 байтів перед викликом функції.</p>
+</li></ul>
+<h3><em>Linux x64</em> (<em>System V ABI</em>)</h3>
+<ul>
+<li>
+<p>перші шість цілочислових аргументів передаються через <code>RDI</code>, <code>RSI</code>, <code>RDX</code>, <code>RCX</code>, <code>R8</code>, <code>R9</code>;</p>
+</li>
+<li>
+<p>аргументи після шостого передаються через стек;</p>
+</li>
+<li>
+<p>немає «<em>shadow space</em>»;</p>
+</li>
+<li>
+<p>повернення значень: <code>RAX</code> для цілочислових і <code>XMM0</code> для рухомої точки;</p>
+</li>
+<li>
+<p>стек також вирівнюється на 16 байтів;</p>
+</li>
+<li>
+<p>у Linux використовується <em>128-бітна red zone</em>, яка знаходиться під <code>RSP</code> і може бути використана для тимчасових змінних без модифікації <code>RSP</code>. Вона не використовується під час викликів функцій.</p>
+</li></ul>
+<p>Переповнення стека є поширеним типом вразливостей, пов'язаних із неправильним управлінням пам'яттю, але воно не є прямим наслідком переповнення буфера. <em>Переповнення стека</em> відбувається, коли кількість даних або функцій, що зберігаються у стеку, перевищує його розмір, що може призвести до порушення логіки виконання програми або до атак на безпеку, зокрема переписування вказівників на повернення (<em>return pointers</em>). Це може дозволити зловмисникам отримати контроль над потоком виконання програми.</p>
+<p><em>Переповнення буфера</em> – це вразливість, при якій дані, що записуються в буфер, перевищують його розмір, що спричиняє запис за межі відведеної пам'яті (Рис. <a href="03.html#fig-3-2">3.2</a><sup id="note-ref-2"><a href="#note-2">2</a></sup>). Це може призвести до змін у важливих структурах програми, таких як змінні, вказівники або адреси повернення, що може використовуватись для атаки типу <em>виконання довільного коду</em>. Зазвичай такі вразливості призводять до значних загроз безпеці, як-от атаки типу <em>stack smashing</em> або <em>heap corruption</em>.</p>
+<figure id="fig-3-2"><img alt="Переповнення стека" src="../media/uk-stack-overflow.jpg"/><figcaption>Рисунок 3.2. Переповнення стека</figcaption></figure>
+<p><em>Переповнення купи</em> виникає у мовах програмування <em>C</em> і <em>C++</em>, що дозволяють прямий доступ до пам'яті. Купа використовується для динамічного виділення пам'яті під час виконання програми, і якщо пам'ять не управляється правильно (наприклад, через недоліки в коректному виділенні та звільненні динамічної пам'яті), це може призвести до вразливостей, таких як <em>використання не проініціалізованих вказівників</em> або <em>double free</em> (повторне звільнення пам'яті).</p>
+<p><em>Поширені види атак</em>:</p>
+<ul>
+<li>
+<p><em>Stack smashing</em> – це метод атаки, при якому зловмисник змінює вміст стека через переповнення буфера, що може призвести до виконання шкідливого коду;</p>
+</li>
+<li>
+<p><em>Heap corruption</em>  – це порушення цілісності даних у купі, що може виникати через неправильне управління динамічною пам'яттю;</p>
+</li>
+<li>
+<p><em>ASLR</em> (Randomization of memory layout) та <em>Stack Canaries</em> (контроль цілісності стека) є механізмами захисту, які зменшують ризик успішної експлуатації переповнень стека та буфера.</p>
+</li></ul>
+<h3>Приклад переповнення стека</h3>
+<p>Розглянемо простий приклад функції на мові <em>C</em>, яка викликає переповнення стека через те, що всі локальні змінні та адреси повернення під час виклику функції, зазвичай, зберігаються у стеку:</p>
+<pre tabindex="0"><code class="language-c">    void vulnerable_function() {
+            char buffer[10]; // С-рядок
+            gets(buffer);    // небезпечна функція
+        }
+</code></pre>
+<p>Якщо користувач введе більше ніж 10 символів, це призведе до переповнення буфера, що може дозволити зловмиснику перезаписати вказівник на повернення і виконати шкідливий код.</p>
+<h3>Приклад переповнення купи.</h3>
+<p>У випадку переповнення купи, зловмисник може використовувати неправильне виділення динамічної пам'яті для зміни важливих даних у програмі. Наприклад:</p>
+<pre tabindex="0"><code class="language-c">    void vulnerable_heap() {
+            char *buffer1 = (char *)malloc(10);
+            char *buffer2 = (char *)malloc(10);
+            strcpy(buffer1, "123456789012345");  // переповнення буфера buffer1
+            free(buffer1);
+        }
+</code></pre>
+<p>Тут функція <code>strcpy()</code> записує більше даних у <code>buffer1</code>, ніж було виділено, що може призвести до пошкодження інших змінних або вказівників у купі.</p>
+<p>Зазначимо, що стандарти мов <em>C</em> та <em>C++</em> не ігнорують проблему переповнення буфера. Деякі небезпечні функції, такі як <code>gets</code>, були видалені у стандарті <em>C11</em> через їх потенційну небезпеку. Інші функції мають «безпечні» варіанти з контролем розміру буфера. Наприклад, замість <code>strcpy</code> рекомендується використовувати <code>strncpy</code>, а замість <code>sprintf</code>  – <code>snprintf</code>, які дозволяють вказувати максимальний розмір буфера і запобігають переписуванню пам'яті за межами буфера (Табл. <a href="03.html#tab-3-1">3.1</a><sup id="note-ref-3"><a href="#note-3">3</a></sup>).</p>
+<p>Крім того, деякі функції були позначені як <em>deprecated</em> (застарілі). Наприклад, у стандарті <em>C++</em> <code>gets</code> також було позначено як застаріле і видалене через відсутність можливості контролювати розмір введених даних. Такі функції, як <code>strcat</code>, можуть також бути небезпечними й рекомендується використовувати їх «безпечні» варіанти (<code>strncat</code>) для запобігання переповненню буфера.</p>
+<p>Стандарти <em>C11</em> і <em>C++11</em> суттєво підвищили безпеку управління пам'яттю шляхом введення нових безпечних функцій та вилучення старих, небезпечних підходів до обробки рядків.</p>
+<div aria-label="Таблиця 3.1. Небезпечні функції та їх безпечні аналоги уCіC++" class="wide" role="region" tabindex="0"><table id="tab-3-1"><caption>Таблиця 3.1. Небезпечні функції та їх безпечні аналоги у <em><em>C</em> і <em>C++</em></em></caption><thead><tr><th>Небезпечна функція</th><th><em>ANSI <em>C</em> і <em>C++</em></em></th><th><em>Microsoft VS <em>C</em> і <em>C++</em></em></th></tr></thead><tbody><tr><td><code>strcpy</code></td><td><code>strncpy</code></td><td><code>strcpy_s</code>, <code>strlcpy</code></td></tr><tr><td><code>strcat</code></td><td><code>strncat</code></td><td><code>strcat_s</code>, <code>strlcat</code></td></tr><tr><td><code>sprintf</code></td><td><code>snprintf</code></td><td>--</td></tr><tr><td><code>vsprintf</code></td><td><code>vsnprintf</code></td><td>--</td></tr><tr><td><code>gets</code></td><td><code>fgets</code></td><td><code>gets_s</code></td></tr><tr><td><code>makepath</code></td><td>--</td><td><code>_makepath_s</code></td></tr><tr><td><code>_splitpath</code></td><td>--</td><td><code>_splitpath_s</code></td></tr><tr><td><code>scanf</code></td><td>--</td><td><code>sscanf_s</code></td></tr><tr><td><code>sscanf</code></td><td>--</td><td><code>sscanf_s</code></td></tr><tr><td><code>snscanf</code></td><td>--</td><td><code>_snscanf_s</code></td></tr><tr><td><code>strlen</code></td><td>--</td><td><code>strnlen_s</code></td></tr></tbody></table></div>
+<h2 id="section-4">Методи статичного та динамічного аналізу</h2>
+<p>Щоб виявити та запобігти пошкодженню пам'яті й переповненню, використовуються методи статичного та динамічного аналізу. Статичний аналіз передбачає перевірку вихідного коду програми без її виконання. Інструменти статичного аналізу можуть виявити потенційні проблеми, як-от небезпечне управління пам'яттю або використання неперевірених даних. Це дозволяє виправити помилки до того, як вони призведуть до вразливостей у реальному середовищі.</p>
+<p>Динамічний аналіз, на відміну від статичного, проводиться під час виконання програми. Цей метод дозволяє виявляти проблеми в реальному часі, наприклад, неправильне звільнення пам'яті або використання пошкоджених вказівників. Такі інструменти, як <em>Valgrind</em><sup id="note-ref-4"><a href="#note-4">4</a></sup> або <em>AddressSanitizer</em><sup id="note-ref-5"><a href="#note-5">5</a></sup>, активно використовуються для пошуку проблем, пов'язаних із пошкодженням пам'яті, під час тестування програмного забезпечення. Поєднання статичного та динамічного аналізу є ефективним підходом для створення безпечних програм.</p>
+<h2 id="section-5">Контрольні запитання</h2>
+<ol>
+<li>
+<p>Що таке пошкодження пам'яті і які його основні причини?</p>
+</li>
+<li>
+<p>Як пошкодження пам'яті може бути використано зловмисниками для атак на програмне забезпечення?</p>
+</li>
+<li>
+<p>Яка різниця між переповненням стека і переповненням купи?</p>
+</li>
+<li>
+<p>Як переповнення буфера може призвести до порушення безпеки програми?</p>
+</li>
+<li>
+<p>Які безпечні практики управління пам'яттю можуть запобігти пошкодженню пам'яті?</p>
+</li>
+<li>
+<p>Що таке статичний аналіз і як він допомагає виявляти вразливості в програмному забезпеченні?</p>
+</li>
+<li>
+<p>Які інструменти використовуються для статичного аналізу коду?</p>
+</li>
+<li>
+<p>Що таке динамічний аналіз і в яких випадках він є ефективним?</p>
+</li>
+<li>
+<p>Які інструменти динамічного аналізу допомагають виявляти проблеми управління пам'яттю?</p>
+</li>
+<li>
+<p>Як поєднання статичного і динамічного аналізу підвищує безпеку програмного забезпечення?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-6">Примітки</h2><ol>
+<li id="note-1"><a href="https://eli.thegreenplace.net/2011/09/06/stack-frame-layout-on-x86-64">Eli Bendersky. Stack frame layout on x86-64</a> <a href="#note-ref-1">↩</a></li>
+<li id="note-2"><a href="https://www.wallarm.com/what/buffer-overflow-attack-definition-types-use-by-hackers-part-1">Wallarm: What is a Buffer Overflow Attack?</a> <a href="#note-ref-2">↩</a></li>
+<li id="note-3">Список залежить від стандарту та версії компілятора <a href="#note-ref-3">↩</a></li>
+<li id="note-4"><a href="https://valgrind.org/">https://valgrind.org/</a> <a href="#note-ref-4">↩</a></li>
+<li id="note-5"><a href="https://github.com/google/sanitizers/wiki/addresssanitizer">https://github.com/google/sanitizers/wiki/addresssanitizer</a> <a href="#note-ref-5">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Навігація між темами"><a href="02.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Попередня</span><b>Огляд методів безпечного програмування</b></a><a href="04.html"><span>Наступна<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Ін&#x27;єкції коду</b></a></nav>
+  <div class="attribution">
+  <p>© В. М. Савченко, О. В. Мнушка, НТУ «ХПІ», 2025. ISBN 978-617-05-0553-8.</p>
+  <p>Вебверсія з авторських файлів зі зміненою версткою та навігацією.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89754">Запис у репозитарії ХПІ</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Завдання для самостійної роботи</a><a href="#section-2">Пошкодження пам&#x27;яті</a><a href="#section-3">Переповнення буфера, стека та купи</a><a href="#section-4">Методи статичного та динамічного аналізу</a><a href="#section-5">Контрольні запитання</a><a href="#section-6">Примітки</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Угору</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br>Національний технічний університет «Харківський політехнічний інститут»</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Угору"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

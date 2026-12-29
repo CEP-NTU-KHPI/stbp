@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malware and Social Engineering | MSPT · NTU KhPI</title>
+<meta name="description" content="Malware and Social Engineering. Topic 6 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/en/06.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/06.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/06.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/06.html">
+<meta property="og:title" content="Malware and Social Engineering | MSPT · NTU KhPI"><meta property="og:description" content="Malware and Social Engineering. Topic 6 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/en/06.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-en.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Malware and Social Engineering", "description": "Malware and Social Engineering. Topic 6 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.", "url": "https://cep-ntu-khpi.github.io/stbp/en/06.html", "inLanguage": "en", "isPartOf": {"@type": "Book", "name": "Modern Technologies of Secure Programming", "url": "https://cep-ntu-khpi.github.io/stbp/en/", "isbn": "978-617-05-0554-5"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/en/" class="brand" aria-label="CEP Department, NTU “KhPI” · Home"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>CEP Department<small>NTU “KhPI”</small></span></a> <a class="crumb" href="index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Guide contents</a>
+ <div class="langs" role="group" aria-label="Language"><a href="../uk/06.html" hreflang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</a><i></i><span aria-current="page" lang="en">EN</span></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-en.pdf" aria-label="Download PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-en-06.svg" aria-label="QR code and link · Open on your phone" title="QR code and link · Open on your phone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Open on your phone</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Contents<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Contents"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Introduction</b></a></li>
+<li><a href="01.html"><span>01</span><b>Introduction to the Course</b></a></li>
+<li><a href="02.html"><span>02</span><b>Overview of Secure Programming Methods</b></a></li>
+<li><a href="03.html"><span>03</span><b>Memory Corruption and Buffer Overflows</b></a></li>
+<li><a href="04.html"><span>04</span><b>Code Injections</b></a></li>
+<li><a href="05.html"><span>05</span><b>Concurrency Issues (Race Conditions)</b></a></li>
+<li><a href="06.html" aria-current="page"><span>06</span><b>Malware and Social Engineering</b></a></li>
+<li><a href="07.html"><span>07</span><b>Secure Programming Methods in Programming Languages</b></a></li>
+<li><a href="08.html"><span>08</span><b>Virtualization and Cloud Applications</b></a></li>
+<li><a href="09.html"><span>09</span><b>General Issues in Web Application Security</b></a></li>
+<li><a href="10.html"><span>10</span><b>Web Application Security: Cookies, Sessions, and Attacks</b></a></li>
+<li><a href="11.html"><span>11</span><b>Mobile Application Security</b></a></li>
+<li><a href="12.html"><span>12</span><b>Secure Software Development Lifecycle (SSDLC)</b></a></li>
+<li><a href="13.html"><span>13</span><b>High-Level Security Programming</b></a></li>
+<li><a href="14.html"><span>14</span><b>Analyzing Software Without Access to Source Code</b></a></li>
+<li><a href="15.html"><span>15</span><b>Software and Video Game Protection Methods</b></a></li>
+<li><a href="16.html"><span>16</span><b>Software Protection Based on HMAC and Digital Signatures</b></a></li>
+<li><a href="17.html"><span>§</span><b>List of References</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="index.html">MSPT</a> / Topic 6 of 16</div>
+  <h1>Malware and Social Engineering</h1><div class="prose"><p class="workgoal"><em>The objective is</em> to become familiar with types of malicious software and social engineering methods, and to gain practical skills in counteracting these threats.</p>
+<h2 id="section-1">Tasks for Independent Study</h2>
+<ol>
+<li>
+<p><em>Analyze a malware sample</em> using a <em>sandbox</em> (e.g., <em>Any.Run</em>, <em>Cuckoo</em>) and prepare a report on its behavior. Agree the sample, for example from the <em>theZoo</em> collection, with the instructor and run it only in an isolated environment. For a separate check of antivirus detection, use the <em>EICAR test file</em><sup id="note-ref-1"><a href="#note-1">1</a></sup>.</p>
+</li>
+<li>
+<p><em>Write a training scenario for staff on detecting phishing emails</em>, including tips for verifying senders, links, and attachments.</p>
+</li>
+<li>
+<p><em>Explore how antivirus software detects malicious files</em> (e.g., signature-based detection, heuristic analysis, behavioral detection).</p>
+</li>
+<li>
+<p><em>Create an infographic on the main social engineering techniques</em> (<em>phishing</em>, <em>pretexting</em>, <em>baiting</em>, <em>tailgating</em>, etc.).</p>
+</li>
+<li>
+<p><em>Conduct a social engineering attack simulation</em> within your team (with participants’ consent) and analyze the outcomes.</p>
+</li></ol>
+<h3>Brief Theoretical Background</h3>
+<ol>
+<li>
+<p>Malware.</p>
+</li>
+<li>
+<p>Programming techniques for malware resistance.</p>
+</li>
+<li>
+<p>Social engineering and its impact on cybersecurity.</p>
+</li>
+<li>
+<p>Defense mechanisms against social engineering.</p>
+</li></ol>
+<h2 id="section-2">Malware</h2>
+<p><em>Malware</em> is one of the most common tools used by attackers to compromise systems and networks. It includes <em>viruses</em>, <em>worms</em>, <em>trojans</em>, <em>rootkits</em>, <em>adware</em>, and <em>spyware</em>. The primary goal of such programs is to exploit vulnerabilities in computer systems to gain unauthorized access, steal data, or damage resources.</p>
+<p><em>Viruses</em> can spread through infected files or macros in <em>Microsoft Office</em> documents. <em>Trojan programs</em> disguise themselves as regular applications but actually grant attackers access to the system. <em>Rootkits</em> can hide the activity of other malicious programs, providing attackers with prolonged access to the system.</p>
+<p>One of the most dangerous types is <em>ransomware</em>. This type of <em>malware</em> locks access to files or entire systems and demands a ransom for unlocking them. The virus encrypts user data on local drives, after which the computer is locked, and the attackers demand a ransom (usually in cryptocurrency) to provide the decryption key, typically within a limited time frame. If the demands are not met, the data may be lost permanently. These attacks target both individual users and large corporations, governments, and other organizations, leading to significant disruptions.</p>
+<p>One of the most notable ransomware attacks was the <em>WannaCry</em> attack in 2017, which affected over 200,000 computers in 150 countries. This virus exploited a vulnerability in <em>Windows</em> operating systems to spread rapidly through networks, causing significant damage to companies and government institutions. Another example is the <em>NotPetya</em> virus, which attacked corporate networks in Ukraine and spread worldwide, causing billions of dollars in damage.</p>
+<h2 id="section-3">Programming Methods for Resilience Against Malicious Code</h2>
+<p>When designing application architecture, software architects must consider all potential risks, including cybersecurity threats. Secure programming generally involves adhering to common practices such as:</p>
+<ul>
+<li>
+<p>proper error and exception handling;</p>
+</li>
+<li>
+<p>applying the principle of least privilege;</p>
+</li>
+<li>
+<p>using modern and secure libraries and frameworks;</p>
+</li>
+<li>
+<p>maintaining quality documentation and code commenting;</p>
+</li>
+<li>
+<p>conducting thorough code reviews.</p>
+</li></ul>
+<h3>Codebase Analysis and Testing</h3>
+<p>To ensure a high level of cybersecurity for an <em>IT product</em>, the following types of analysis are used:</p>
+<ul>
+<li>
+<p><em>Integration and functional testing</em>, which checks the interaction between different components of the program and allows for identifying problems related to integration and program logic;</p>
+</li>
+<li>
+<p><em>Static code analysis</em>, performed before the program is compiled, to detect common errors like memory leaks, buffer overflows, or failure to follow programming standards. Specialized tools, such as static analyzers, are used for this purpose;</p>
+</li>
+<li>
+<p><em>Dynamic code analysis</em>, which tests the program during execution, allowing for an assessment of its actual performance under load, resource usage, and memory leaks. This analysis also includes code instrumentation and the emulation of cyberattacks to test the program’s resilience against attacks like <em>SQL Injection</em>, <em>XSS</em>, and <em>CSRF</em>.</p>
+</li></ul>
+<p>To prevent, detect, and timely address vulnerabilities in software, it is important to follow certain guidelines and standards:</p>
+<h4>Adhering to Cybersecurity Standards</h4>
+<p>The development and maintenance of IT products must comply with international security standards, including:</p>
+<ul>
+<li>
+<p>Using development technologies such as:</p>
+<ol>
+<li>
+<p><em>Open Web Application Security Project (OWASP)</em> for web application development;</p>
+</li>
+<li>
+<p><em>Payment Card Industry Data Security Standard (PCI DSS)</em> for electronic payment systems.</p>
+</li></ol>
+</li>
+<li>
+<p>Establishing processes with cybersecurity in mind:</p>
+<ol>
+<li>
+<p><em>NIST Cybersecurity Framework</em>, general security guidelines from the U.S. National Institute of Standards and Technology;</p>
+</li>
+<li>
+<p><em>ISO 27001</em>, an international standard for information security management that allows organizations to build secure processes;</p>
+</li>
+<li>
+<p><em>GDPR (General Data Protection Regulation)</em>, which sets out regulations for personal data protection in the European Union.</p>
+</li></ol>
+</li></ul>
+<p>Adhering to these standards helps mitigate risks and ensure code security in the face of modern cyber threats.</p>
+<p>It is also essential to emphasize the importance of <em>testing</em> to ensure product security. Testing must be an ongoing process, regardless of the product's lifecycle stage. Testing based on the use of CI/CD<sup id="note-ref-2"><a href="#note-2">2</a></sup> aims to check for security and fix vulnerabilities both before and after the product's release, as threats constantly evolve, and new vulnerabilities can be found even in well-tested code.</p>
+<h2 id="section-4">Social Engineering and Its Impact on Cybersecurity</h2>
+<p><em>Social engineering</em> is a technique used by attackers to manipulate people into providing access to confidential information or systems. Instead of attacking the technical side of a system, attackers may exploit the human factor as a weak point in security. Common examples of social engineering include <em>phishing</em>, where users are tricked into revealing passwords or other sensitive information through fake websites or emails.</p>
+<h3>Phishing</h3>
+<p>Over the years, <em>phishing</em> attacks have evolved significantly, and cybercriminals have developed various methods to exploit it, continuously improving them<sup id="note-ref-3"><a href="#note-3">3</a></sup>:</p>
+<ol>
+<li>
+<p><em>Email phishing</em>, where attackers disguise links in emails to mimic well-known companies, banks, or the victim’s own company;</p>
+</li>
+<li>
+<p><em>Malware phishing</em>, where malicious software is disguised as safe files, such as resumes or bank statements in email attachments. Opening such files can harm IT systems;</p>
+</li>
+<li>
+<p><em>Spear phishing</em>, which targets specific individuals whose work or personal data has been pre-collected. This attack may bypass security measures as it is highly targeted;</p>
+</li>
+<li>
+<p><em>Whaling</em> targets business executives, celebrities, or others with significant assets. Attackers carefully analyze the victim and wait for the right moment to steal credentials or other confidential information;</p>
+</li>
+<li>
+<p><em>Smishing</em>  –  phishing through <em>SMS messages</em>, where scammers pose as well-known service providers like Amazon, Nova Poshta, or Monobank. These messages often appear very personal, making them especially effective;</p>
+</li>
+<li>
+<p><em>Vishing</em>, an attack through phone calls where attackers pose as customer service representatives to trick victims into revealing personal information.</p>
+</li></ol>
+<h4>Phishing Attack Example</h4>
+<p>A user receives an email pretending to be from a bank:</p>
+<pre tabindex="0"><code class="language-text">    Dear Customer,
+
+    Please click on the link below to verify your account information:
+    http://fakebank.com/login
+
+    Thank you,
+    Your Bank
+</code></pre>
+<p>After following the link, the user lands on a fake website that looks legitimate. If the user enters their login credentials, they will fall into the hands of the attackers.</p>
+<h3>Methods to Protect Against Social Engineering</h3>
+<p>To protect against social engineering, it is crucial to educate users about threats and attack methods. Additionally, implementing multi-factor authentication complicates the attackers' ability to gain access even if they have stolen user credentials.</p>
+<h3>Example of Multi-Factor Authentication</h3>
+<pre tabindex="0"><code class="language-text">    if (user_authenticated &amp;&amp; sms_code_verified) {
+            // Grant access to the system
+        }
+</code></pre>
+<p>Even if an attacker obtains the user's password, they would still need the confirmation code sent to the user's phone.</p>
+<h3>Cyber Kill Chain Framework</h3>
+<p>The <em>Cyber Kill Chain</em> framework (developed by Lockheed Martin<sup id="note-ref-4"><a href="#note-4">4</a></sup>) is a model for detecting and preventing cyber intrusion activities. The model defines the steps an adversary must take to achieve their goal. The main idea is to help better understand the roles of the attack and defense parties (Table <a href="06.html#tab-6-1">6.1</a>).</p>
+<p>The following cybersecurity frameworks and models are worth studying:</p>
+<ol>
+<li>
+<p><em>MITRE ATT&amp;CK</em> (Adversarial Tactics, Techniques, and Common Knowledge)  –  a knowledge base that provides information on the tactics, techniques, and procedures (TTPs) used by cybercriminals. It is used to analyze threats, assess security, and develop defensive measures;</p>
+</li>
+<li>
+<p><em>Diamond Model of Intrusion Analysis</em>  –  a model of cyberattack analysis that describes four main components of any attack: adversary, victim, infrastructure, and methods. The model helps identify connections between these components for better threat response;</p>
+</li>
+<li>
+<p><em>OODA Loop</em> (Observe, Orient, Decide, Act)  –  a decision-making model used in cybersecurity. It describes the process of observing, orienting, deciding, and acting when responding to attacks.</p>
+</li>
+<li>
+<p><em>Purdue Enterprise Reference Architecture</em> (PERA)  –  an architectural model for describing the interactions of various levels in industrial networks. It helps design and secure automation systems at all levels.</p>
+</li>
+<li>
+<p><em>NIST Cybersecurity Framework</em>  –  a cybersecurity standard from the <em>National Institute of Standards and Technology</em> (<em>NIST</em>). The framework includes the stages of <em>identifying</em>, <em>protecting</em>, <em>detecting</em>, <em>responding</em>, and <em>recovering</em> to manage <em>cybersecurity risks</em>.</p>
+</li></ol>
+<div aria-label="Table 6.1. Stages of theCyber Kill Chain" class="wide" role="region" tabindex="0"><table id="tab-6-1"><caption>Table 6.1. Stages of the <em>Cyber Kill Chain</em></caption><thead><tr><th>Stage</th><th>Description</th></tr></thead><tbody><tr><td><em>Reconnaissance</em></td><td>Gathering as much information about the target as possible.</td></tr><tr><td><em>Weaponization</em></td><td>Creating a malicious tool, such as a virus or worm.</td></tr><tr><td><em>Delivery</em></td><td>Delivering malware to the victim through system vulnerabilities.</td></tr><tr><td><em>Exploitation</em></td><td>Exploiting vulnerabilities to execute malicious code on the victim's system.</td></tr><tr><td><em>Installation</em></td><td>Installing the malware and spreading it within the environment.</td></tr><tr><td><em>Command and Control (C2)</em></td><td>Creating a back channel to the attacker's server.</td></tr><tr><td><em>Actions on Objectives</em></td><td>Exfiltrating data, destroying or encrypting it for ransom.</td></tr></tbody></table></div>
+<h2 id="section-5">Review Questions</h2>
+<ol>
+<li>
+<p>What is <em>malware</em> and what are its main types?</p>
+</li>
+<li>
+<p>How do <em>viruses</em> or <em>trojan programs</em> work, and how can they exploit vulnerabilities?</p>
+</li>
+<li>
+<p>What programming methods can ensure resilience against malicious code?</p>
+</li>
+<li>
+<p>How can <em>encryption</em> help protect information from attacks?</p>
+</li>
+<li>
+<p>What is <em>social engineering</em> and how is it used in attacks on users?</p>
+</li>
+<li>
+<p>What are the most common examples of <em>social engineering</em> attacks?</p>
+</li>
+<li>
+<p>How can <em>phishing</em> be used to steal confidential information?</p>
+</li>
+<li>
+<p>What methods can be used to protect against <em>social engineering</em>?</p>
+</li>
+<li>
+<p>How does <em>multi-factor authentication</em> work and why is it important for security?</p>
+</li>
+<li>
+<p>How can users be trained to counter <em>social engineering</em> attacks?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-6">Notes</h2><ol>
+<li id="note-1"><a href="https://www.eicar.org/download-anti-malware-testfile/">https://www.eicar.org/download-anti-malware-testfile/</a>. <a href="#note-ref-1">↩</a></li>
+<li id="note-2">Continuous Integration/Continuous Delivery <a href="#note-ref-2">↩</a></li>
+<li id="note-3"><a href="https://www.microsoft.com/uk-ua/security/business/security-101/what-is-phishing">Microsoft: What is phishing?</a> <a href="#note-ref-3">↩</a></li>
+<li id="note-4"><a href="https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html">https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html</a> <a href="#note-ref-4">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Topic navigation"><a href="05.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span><b>Concurrency Issues (Race Conditions)</b></a><a href="07.html"><span>Next<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Secure Programming Methods in Programming Languages</b></a></nav>
+  <div class="attribution">
+  <p>© V. M. Savchenko, O. V. Mnushka, NTU “KhPI”, 2025. ISBN 978-617-05-0554-5.</p>
+  <p>Web edition prepared from the authors’ files with adapted layout and navigation.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89755">KhPI repository record</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>On this page</p><a href="#section-1">Tasks for Independent Study</a><a href="#section-2">Malware</a><a href="#section-3">Programming Methods for Resilience Against Malicious Code</a><a href="#section-4">Social Engineering and Its Impact on Cybersecurity</a><a href="#section-5">Review Questions</a><a href="#section-6">Notes</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Back to top</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Department of Computer Engineering and Programming</strong><br>National Technical University “Kharkiv Polytechnic Institute”</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Department website <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

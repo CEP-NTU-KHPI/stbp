@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Injections | MSPT · NTU KhPI</title>
+<meta name="description" content="Code Injections. Topic 4 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/en/04.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/04.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/04.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/04.html">
+<meta property="og:title" content="Code Injections | MSPT · NTU KhPI"><meta property="og:description" content="Code Injections. Topic 4 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/en/04.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-en.png"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Code Injections", "description": "Code Injections. Topic 4 of 16. Modern Technologies of Secure Programming. Independent study with V. M. Savchenko and O. V. Mnushka at NTU KhPI.", "url": "https://cep-ntu-khpi.github.io/stbp/en/04.html", "inLanguage": "en", "isPartOf": {"@type": "Book", "name": "Modern Technologies of Secure Programming", "url": "https://cep-ntu-khpi.github.io/stbp/en/", "isbn": "978-617-05-0554-5"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/en/" class="brand" aria-label="CEP Department, NTU “KhPI” · Home"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>CEP Department<small>NTU “KhPI”</small></span></a> <a class="crumb" href="index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Guide contents</a>
+ <div class="langs" role="group" aria-label="Language"><a href="../uk/04.html" hreflang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</a><i></i><span aria-current="page" lang="en">EN</span></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-en.pdf" aria-label="Download PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-en-04.svg" aria-label="QR code and link · Open on your phone" title="QR code and link · Open on your phone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Open on your phone</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Contents<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Contents"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Introduction</b></a></li>
+<li><a href="01.html"><span>01</span><b>Introduction to the Course</b></a></li>
+<li><a href="02.html"><span>02</span><b>Overview of Secure Programming Methods</b></a></li>
+<li><a href="03.html"><span>03</span><b>Memory Corruption and Buffer Overflows</b></a></li>
+<li><a href="04.html" aria-current="page"><span>04</span><b>Code Injections</b></a></li>
+<li><a href="05.html"><span>05</span><b>Concurrency Issues (Race Conditions)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Malware and Social Engineering</b></a></li>
+<li><a href="07.html"><span>07</span><b>Secure Programming Methods in Programming Languages</b></a></li>
+<li><a href="08.html"><span>08</span><b>Virtualization and Cloud Applications</b></a></li>
+<li><a href="09.html"><span>09</span><b>General Issues in Web Application Security</b></a></li>
+<li><a href="10.html"><span>10</span><b>Web Application Security: Cookies, Sessions, and Attacks</b></a></li>
+<li><a href="11.html"><span>11</span><b>Mobile Application Security</b></a></li>
+<li><a href="12.html"><span>12</span><b>Secure Software Development Lifecycle (SSDLC)</b></a></li>
+<li><a href="13.html"><span>13</span><b>High-Level Security Programming</b></a></li>
+<li><a href="14.html"><span>14</span><b>Analyzing Software Without Access to Source Code</b></a></li>
+<li><a href="15.html"><span>15</span><b>Software and Video Game Protection Methods</b></a></li>
+<li><a href="16.html"><span>16</span><b>Software Protection Based on HMAC and Digital Signatures</b></a></li>
+<li><a href="17.html"><span>§</span><b>List of References</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="index.html">MSPT</a> / Topic 4 of 16</div>
+  <h1>Code Injections</h1><div class="prose"><p class="workgoal"><em>The objective is</em> to analyze the nature of common code injection attacks (<em>SQL</em>, <em>XSS</em>, etc.) and methods of their prevention, as well as to gain practical skills in detecting code injections.</p>
+<h2 id="section-1">Tasks for Independent Study</h2>
+<ol>
+<li>
+<p><em>Write an SQL query using parameterized inputs (Prepared Statement)</em> to prevent <em>SQL</em> injection attacks.</p>
+</li>
+<li>
+<p><em>Analyze web server logs</em> (e.g., <em>Apache</em> or <em>Nginx</em>) and identify potential <em>SQL</em> injection attempts.</p>
+</li>
+<li>
+<p><em>Fix a vulnerable Python script</em> that is susceptible to command injection (review how system commands are executed and replace with a safer method).</p>
+</li>
+<li>
+<p><em>Demonstrate an XSS attack</em> on a test web application (create a simple page with a form that reflects user input).</p>
+</li>
+<li>
+<p><em>Develop an input validation filter</em> that blocks suspicious characters and checks input for validity before processing (use regular expressions, whitelisting, etc.).</p>
+</li></ol>
+<h3>Brief Theoretical Background</h3>
+<ol>
+<li>
+<p>Overview of code injection.</p>
+</li>
+<li>
+<p><em>SQL</em> injections.</p>
+</li>
+<li>
+<p>Security in scripting languages and shell environments.</p>
+</li></ol>
+<h2 id="section-2">Code Injections  –  General Overview</h2>
+<p>Code injections are one of the most common and dangerous types of attacks on software. These attacks occur when an attacker injects malicious code into an input field that has not been properly secured, and this code is executed by the system. The most common examples of such attacks are operating system <em>command injections</em> and <em>SQL injections</em>.</p>
+<p>Operating system command injections (Fig. <a href="04.html#fig-4-1">4.1</a><sup id="note-ref-1"><a href="#note-1">1</a></sup>) allow an attacker to execute unauthorized commands directly in the operating system, while <em>SQL</em> injections target databases by executing malicious <em>SQL</em> queries.</p>
+<figure id="fig-4-1"><img alt="OS command injection" src="../media/en-CWE-78-Diagram.png"/><figcaption>Figure 4.1. <em>OS command injection</em></figcaption></figure>
+<p>An example of an operating system command injection could be a situation where a web application accepts user input to execute a system command, such as a ping request:</p>
+<pre tabindex="0"><code class="language-bash">    ping 127.0.0.1
+</code></pre>
+<p>If the input is not properly validated, an attacker may append their own malicious code to the command:</p>
+<pre tabindex="0"><code class="language-bash">    ping 127.0.0.1; rm -rf /
+</code></pre>
+<p>This would result in the execution of a file deletion command on the server.</p>
+<h2 id="section-3">SQL Injections</h2>
+<p><em>SQL injection</em> is a technique where an attacker adds or modifies <em>SQL queries</em> via input in web forms or <em>URL parameters</em>, leading to the execution of unauthorized actions on the database (Fig. <a href="04.html#fig-4-2">4.2</a><sup id="note-ref-2"><a href="#note-2">2</a></sup>).</p>
+<figure id="fig-4-2"><img alt="SQL Injection" src="../media/en-exploits_of_a_mom_2x.png"/><figcaption>Figure 4.2. <em>SQL Injection</em></figcaption></figure>
+<p>For example, if an SQL query looks like this:</p>
+<pre tabindex="0"><code class="language-sql">    SELECT * FROM users WHERE username = '$username' AND password = '$password';
+</code></pre>
+<p>An attacker can input the following code into the input field:</p>
+<pre tabindex="0"><code class="language-text">    ' OR '1'='1
+</code></pre>
+<p>This transforms the query into:</p>
+<pre tabindex="0"><code class="language-sql">    SELECT * FROM users WHERE username = '' OR '1'='1' AND password = '';
+</code></pre>
+<p>In this case, the query will return all records from the database because the condition will always be true. This allows the attacker to bypass authentication and gain access to confidential data.</p>
+<p>To prevent <em>SQL</em> injections, it is essential to use parameterized queries and avoid directly embedding user input into <em>SQL</em> queries <sup id="note-ref-3"><a href="#note-3">3</a></sup>. Here is an example of secure SQL usage in PHP with prepared statements:</p>
+<pre tabindex="0"><code class="language-php">    $stmt = $pdo-&gt;prepare('SELECT * FROM users WHERE username = :username AND password = :password');
+    $stmt-&gt;execute(['username' =&gt; $username, 'password' =&gt; $password]);
+</code></pre>
+<p>Now we can consider the example shown in Fig. <a href="04.html#fig-4-2">4.2</a>. Suppose the following command is used to insert data into a table:</p>
+<pre tabindex="0"><code class="language-sql">    INSERT INTO Students (firstname) VALUES ('Elaine');
+</code></pre>
+<p>If the name is <code>name = 'Robert'); DROP TABLE STUDENTS;  -- '</code> as shown in Fig. <a href="04.html#fig-4-2">4.2</a>, the following query will be executed:</p>
+<pre tabindex="0"><code class="language-sql">    INSERT INTO Students (firstname) VALUES ('Robert'); DROP TABLE STUDENTS;  -- '
+</code></pre>
+<p>Which transforms into three SQL commands, resulting in the deletion of the <code>Students</code> table:</p>
+<pre tabindex="0"><code class="language-sql">    INSERT INTO Students (firstname) VALUES ('Robert');
+    DROP TABLE Students;
+     -- ';
+</code></pre>
+<h2 id="section-4">Security of Scripting Languages and Command Shells</h2>
+<p>Scripting languages such as <em>PHP</em>, <em>Python</em>, and <em>JavaScript</em> are often targeted for code injections due to their flexibility and wide use in web applications. The danger lies in the ability to execute malicious code when interacting with external data. For instance, a vulnerability to <em>XSS</em> (<em>Cross-Site Scripting</em>) can arise if unverified user input is displayed on a webpage.</p>
+<p>Command injections through command shells like <em>Bash</em> or <em>PowerShell</em> can also lead to serious consequences. Attackers can gain access to the system by executing dangerous commands through vulnerable scripts. One way to protect against this is to avoid executing external commands directly, use functions to isolate user input, or eliminate command execution on the server side altogether.</p>
+<h2 id="section-5">Review Questions</h2>
+<ol>
+<li>
+<p>What is <em>code injection</em>, and how is it used in attacks on software?</p>
+</li>
+<li>
+<p>How do operating system <em>command injections</em> work? Provide an example.</p>
+</li>
+<li>
+<p>What potential consequences can <em>SQL</em> injections have for databases?</p>
+</li>
+<li>
+<p>How can you protect against <em>SQL</em> injections? What techniques are most effective?</p>
+</li>
+<li>
+<p>What risks arise when working with scripting languages and <em>command shells</em>?</p>
+</li>
+<li>
+<p>What are <em>Cross-Site Scripting (XSS)</em> attacks, and how are they related to <em>code injections</em>?</p>
+</li>
+<li>
+<p>How can prepared statements in <em>SQL</em> prevent <em>code injections</em>?</p>
+</li>
+<li>
+<p>What general approaches to <em>script security</em> should be used when interacting with user input?</p>
+</li>
+<li>
+<p>What methods can be used to protect <em>command shells</em> from <em>injections</em>?</p>
+</li>
+<li>
+<p>How can <em>code injections</em> be detected using <em>static</em> and <em>dynamic analysis</em>?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-6">Notes</h2><ol>
+<li id="note-1"><a href="https://cwe.mitre.org/data/definitions/78.html">MITRE: CWE-78</a> <a href="#note-ref-1">↩</a></li>
+<li id="note-2"><a href="https://xkcd.com/327">xkcd: Exploits of a Mom</a> <a href="#note-ref-2">↩</a></li>
+<li id="note-3"><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">OWASP: SQL Injection Prevention Cheat Sheet</a> <a href="#note-ref-3">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Topic navigation"><a href="03.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</span><b>Memory Corruption and Buffer Overflows</b></a><a href="05.html"><span>Next<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Concurrency Issues (Race Conditions)</b></a></nav>
+  <div class="attribution">
+  <p>© V. M. Savchenko, O. V. Mnushka, NTU “KhPI”, 2025. ISBN 978-617-05-0554-5.</p>
+  <p>Web edition prepared from the authors’ files with adapted layout and navigation.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89755">KhPI repository record</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>On this page</p><a href="#section-1">Tasks for Independent Study</a><a href="#section-2">Code Injections  –  General Overview</a><a href="#section-3">SQL Injections</a><a href="#section-4">Security of Scripting Languages and Command Shells</a><a href="#section-5">Review Questions</a><a href="#section-6">Notes</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Back to top</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Department of Computer Engineering and Programming</strong><br>National Technical University “Kharkiv Polytechnic Institute”</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Department website <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>

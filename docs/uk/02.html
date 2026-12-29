@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Огляд методів безпечного програмування | СТБП · НТУ «ХПІ»</title>
+<meta name="description" content="Огляд методів безпечного програмування. Тема 2 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<link rel="canonical" href="https://cep-ntu-khpi.github.io/stbp/uk/02.html">
+<link rel="alternate" hreflang="uk" href="https://cep-ntu-khpi.github.io/stbp/uk/02.html">
+<link rel="alternate" hreflang="en" href="https://cep-ntu-khpi.github.io/stbp/en/02.html">
+<link rel="alternate" hreflang="x-default" href="https://cep-ntu-khpi.github.io/stbp/uk/02.html">
+<meta property="og:title" content="Огляд методів безпечного програмування | СТБП · НТУ «ХПІ»"><meta property="og:description" content="Огляд методів безпечного програмування. Тема 2 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».">
+<meta property="og:type" content="article"><meta property="og:url" content="https://cep-ntu-khpi.github.io/stbp/uk/02.html">
+<meta property="og:image" content="https://cep-ntu-khpi.github.io/stbp/assets/preview-uk.png"><meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Огляд методів безпечного програмування", "description": "Огляд методів безпечного програмування. Тема 2 з 16. Посібник із сучасних технологій безпечного програмування. В. М. Савченко, О. В. Мнушка, НТУ «ХПІ».", "url": "https://cep-ntu-khpi.github.io/stbp/uk/02.html", "inLanguage": "uk", "isPartOf": {"@type": "Book", "name": "Сучасні технології безпечного програмування", "url": "https://cep-ntu-khpi.github.io/stbp/", "isbn": "978-617-05-0553-8"}}</script>
+<script defer src="../assets/main.js"></script>
+<link rel="stylesheet" href="../assets/qr.css">
+<script defer src="../assets/qr.js"></script>
+</head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a href="https://cep-ntu-khpi.github.io/" class="brand" aria-label="Кафедра КІП НТУ «ХПІ» · На головну"><img src="../assets/cep.svg" width="88" height="34" alt="CEP"><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></svg> Зміст посібника</a>
+ <div class="langs" role="group" aria-label="Мова"><span aria-current="page" lang="uk">УКР</span><i></i><a href="../en/02.html" hreflang="en" lang="en" title="English" aria-label="English">EN</a></div>
+ <a download class="btn secondary quickPDF" href="../pdf/stbp-uk.pdf" aria-label="Завантажити PDF"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> PDF</a>
+ <a class="qr-launch" href="../assets/qr/stbp-uk-02.svg" aria-label="QR-код і посилання · Відкрити на телефоні" title="QR-код і посилання · Відкрити на телефоні"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z"/><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"/></svg><span>Відкрити на телефоні</span></a>
+ </div></header><div class="layout"><aside class="sidebar"><details open><summary><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg> Зміст посібника<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></summary>
+  <nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Передмова</b></a></li>
+<li><a href="01.html"><span>01</span><b>Вступ до курсу</b></a></li>
+<li><a href="02.html" aria-current="page"><span>02</span><b>Огляд методів безпечного програмування</b></a></li>
+<li><a href="03.html"><span>03</span><b>Пошкодження пам&#x27;яті та переповнення</b></a></li>
+<li><a href="04.html"><span>04</span><b>Ін&#x27;єкції коду</b></a></li>
+<li><a href="05.html"><span>05</span><b>Проблема конкурентності (перегонів)</b></a></li>
+<li><a href="06.html"><span>06</span><b>Шкідливе програмне забезпечення та соціальна інженерія</b></a></li>
+<li><a href="07.html"><span>07</span><b>Методи безпечного програмування у мовах програмування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Віртуалізація та хмарні застосунки</b></a></li>
+<li><a href="09.html"><span>09</span><b>Загальні питання безпеки вебзастосунків</b></a></li>
+<li><a href="10.html"><span>10</span><b>Безпека вебзастосунків – cookies, сесії та атаки</b></a></li>
+<li><a href="11.html"><span>11</span><b>Безпека програмного забезпечення мобільних пристроїв</b></a></li>
+<li><a href="12.html"><span>12</span><b>Життєвий цикл безпечної розробки програмного забезпечення</b></a></li>
+<li><a href="13.html"><span>13</span><b>Програмування безпеки на високому рівні</b></a></li>
+<li><a href="14.html"><span>14</span><b>Аналіз програмного забезпечення без доступу до вихідного коду програми</b></a></li>
+<li><a href="15.html"><span>15</span><b>Методи захисту програмного забезпечення та комп&#x27;ютерних ігор</b></a></li>
+<li><a href="16.html"><span>16</span><b>Захист програмного забезпечення на основі HMAC та електронного цифрового підпису</b></a></li>
+<li><a href="17.html"><span>§</span><b>Список використаних джерел</b></a></li></ol></nav></details></aside>
+  <main id="main"><article><div class="kicker"><a href="../index.html">СТБП</a> / Тема 2 з 16</div>
+  <h1>Огляд методів безпечного програмування</h1><div class="prose"><p class="workgoal"><em>Метою є</em> вивчення основних підходів, методів і принципів безпечного програмування, а також набуття навичок аналізу програмного коду.</p>
+<h2 id="section-1">Завдання для самостійної роботи</h2>
+<ol>
+<li>
+<p><em>Проаналізуйте два проєкти з відкритим кодом</em> та визначте, які методи безпечного програмування в них використовуються (скористайтеся <em>GitHub</em>-репозиторіями та зверніть увагу на безпекові практики, що описані у <code>README</code> або <code>CONTRIBUTING</code>).</p>
+</li>
+<li>
+<p><em>Напишіть коротку настанову із безпеки з п’ятьма основними методами безпеки</em> для початківців (наприклад, принцип найменших привілеїв, регулярне оновлення залежностей тощо).</p>
+</li>
+<li>
+<p><em>Порівняйте статичний та динамічний аналіз коду</em> у вигляді зведеної таблиці (розгляньте інструменти, переваги та недоліки обох підходів).</p>
+</li>
+<li>
+<p><em>Розробіть сценарій навчання для команди розробників</em> щодо впровадження методів безпеки (план тренінгу, теми, приклади коду).</p>
+</li>
+<li>
+<p><em>Створіть план для аудиту безпеки програмного коду</em>, який можна використовувати перед кожним релізом (доступність, наявність тестів, використання статичних аналізаторів коду (лінтерів) тощо).</p>
+</li></ol>
+<h3>Короткі теоретичні відомості</h3>
+<ol>
+<li>
+<p>Методи безпечного програмування.</p>
+</li>
+<li>
+<p>Принципи захисту даних і стандарти.</p>
+</li>
+<li>
+<p>Правові та етичні аспекти.</p>
+</li></ol>
+<h2 id="section-2">Методи безпечного програмування</h2>
+<p><em>Безпечне програмування</em> включає кілька підходів та методів, що допомагають знизити ризики вразливостей і атак на програмне забезпечення. Одним із ключових принципів безпечного програмування є перевірка вхідних даних. Усі дані, які отримуються ззовні, повинні бути ретельно перевірені для запобігання ін'єкціям коду, таким як <em>SQL</em>-ін'єкції, або інших видів атак. Важливо враховувати можливість вбудовування коду у команди або запити, особливо для вебзастосунків, де введення даних користувачем може стати джерелом шкідливого коду, а обробка даних відбувається, зокрема, на стороні сервера.</p>
+<p>Інший важливий метод – фільтрація вихідних даних. Коректне кодування даних перед їхнім використанням або відправкою на зовнішні системи знижує ризик <em>XSS</em> (міжсайтових скриптових атак) та інших вразливостей, пов'язаних з небезпечними вихідними даними.</p>
+<p>Використання криптографії також є базовим елементом безпечного програмування. Шифрування даних гарантує їхню конфіденційність та цілісність, особливо під час передачі через мережу, за умови використання сучасних та надійних алгоритмів шифрування, таких як <em>AES</em> або <em>RSA</em> [<a href="17.html#ref-18">18</a>].</p>
+<p>Загалом, можна виділити такі основні методи безпечного програмування, які є важливими для фахівців у галузі комп'ютерної інженерії:</p>
+<ul>
+<li>
+<p>перевірка вхідних даних;</p>
+</li>
+<li>
+<p>кодування вихідних даних;</p>
+</li>
+<li>
+<p>аутентифікація та управління паролями;</p>
+</li>
+<li>
+<p>керування сесіями;</p>
+</li>
+<li>
+<p>контроль та управління доступом до ресурсів;</p>
+</li>
+<li>
+<p>використання криптографічних методів, алгоритмів та протоколів;</p>
+</li>
+<li>
+<p>обробка помилок та логування;</p>
+</li>
+<li>
+<p>захист даних;</p>
+</li>
+<li>
+<p>безпека передавання даних;</p>
+</li>
+<li>
+<p>рецензування коду та статичний аналіз;</p>
+</li>
+<li>
+<p>тестування коду, зокрема на безпеку (<em>pen-testing</em>).</p>
+</li></ul>
+<h2 id="section-3">Принципи захисту даних і стандарти</h2>
+<p>Програмування з урахуванням безпеки повинно слідувати чітко визначеним принципам і стандартам. Наприклад, стандарт <em>OWASP</em> (<em>Open Web Application Security Project</em>) надає розробникам практичні рекомендації для виявлення та усунення найпоширеніших вразливостей у вебзастосунках. Перелік <em>OWASP Top 10</em> (Табл. <a href="02.html#tab-2-1">2.1</a>) містить найбільш поширені загрози, такі як <em>SQL</em>-ін'єкції та <em>XSS</em>, і надає рекомендації для їх запобігання [<a href="17.html#ref-18">18</a>].</p>
+<div aria-label="Таблиця 2.1. ПорівнянняOWASP Top10 за 2017 та 2021 роки" class="wide" role="region" tabindex="0"><table id="tab-2-1"><caption>Таблиця 2.1. Порівняння <em>OWASP Top</em> 10 за 2017 та 2021 роки</caption><thead><tr><th><em>OWASP Top 10</em> (2017)</th><th><em>OWASP Top 10</em> (2021)</th></tr></thead><tbody><tr><td>A01. Ін'єкції</td><td>A01. Недоліки контролю доступу</td></tr><tr><td>A02. Недоліки аутентифікації</td><td>A02. Криптографічні збої</td></tr><tr><td>A03. Розголошення конфіденційних даних</td><td>A03. Ін'єкції</td></tr><tr><td>A04. Зовнішні сутності <em>XML</em> (<em>XXE</em>)</td><td>A04. Небезпечний дизайн</td></tr><tr><td>A05. Недоліки контролю доступу</td><td>A05. Некоректна конфігурація безпеки</td></tr><tr><td>A06. Неправильна конфігурація безпеки</td><td>A06. Вразливі та застарілі компоненти</td></tr><tr><td>A07. Міжсайтове виконання сценаріїв (<em>XSS</em>)</td><td>A07. Помилки ідентифікації та автентифікації</td></tr><tr><td>A08. Небезпечна десеріалізація</td><td>A08. Порушення цілісності програмного забезпечення та даних</td></tr><tr><td>A09. Використання компонентів з відомими вразливостями</td><td>A09. Недоліки ведення журналів безпеки та моніторингу</td></tr><tr><td>A10. Недоліки журналювання та моніторингу</td><td>A10. Підробка запитів на стороні сервера (<em>SSRF</em>)</td></tr></tbody></table></div>
+<p>У версії <em>OWASP Top 10</em> за 2021 рік були внесені певні зміни до категорій (Рис. <a href="02.html#fig-2-1">2.1</a><sup id="note-ref-1"><a href="#note-1">1</a></sup>). Очікується, що нова версія <em>OWASP Top 10</em> за 2025 рік буде опублікована в першій половині 2025 року.</p>
+<figure id="fig-2-1"><img alt="Зіставлення категорій OWASP Top 10 (2021)" src="../media/uk-owasp_10_mapping.png"/><figcaption>Рисунок 2.1. Зіставлення категорій <em>OWASP Top 10</em> (2021)</figcaption></figure>
+<p>Крім <em>OWASP</em>, рекомендації щодо безпечної розробки коду надає <em>SEI CERT</em> (<em>Software Engineering Institute’s Computer Emergency Response Team</em>). <em>SEI CERT</em> розробляє стандарти для безпечного програмування на різних мовах, таких як <em>C</em>, <em>C++</em> та <em>Java</em>, зокрема <em>SEI CERT C Coding Standard</em> [<a href="17.html#ref-19">19</a>], <em>SEI CERT C++ Coding Standard</em> [<a href="17.html#ref-20">20</a>] та <em>SEI CERT Oracle Coding Standard for <em>Java</em></em> [<a href="17.html#ref-21">21</a>], які надають правила та рекомендації розробникам щодо уникнення поширених помилок безпеки під час написання коду. Ці стандарти охоплюють питання управління пам’яттю, уникнення переповнення буфера, роботу з файлами й процесами, обробку виключень тощо. Актуальні версії стандартів можна знайти на сайті <em>SEI</em> [<a href="17.html#ref-22">22</a>].</p>
+<p>Ці правила та рекомендації, разом з іншими стандартами, такими як <em>MITRE</em>, <em>ISO/IEC TS 17961:2013</em>, використовуються в статичних аналізаторах коду, таких як <em>Cppcheck</em><sup id="note-ref-2"><a href="#note-2">2</a></sup> або <em>clang-tidy</em><sup id="note-ref-3"><a href="#note-3">3</a></sup>, що дозволяє виявляти потенційні проблеми на ранніх етапах розробки.</p>
+<p>Впровадження стандартів безпечної розробки підвищує якість коду, безпеку систем та зменшує кількість уразливих місць у програмному забезпеченні [<a href="17.html#ref-23">23</a>].</p>
+<p>До інших важливих стандартів належать <em>ISO/IEC 27001</em>, який встановлює вимоги до систем управління інформаційною безпекою, та <em>PCI DSS</em> (<em>Payment Card Industry Data Security Standard</em>), що регулює безпеку даних платіжних карток [<a href="17.html#ref-24">24</a>].</p>
+<h2 id="section-4">Правові та етичні аспекти</h2>
+<p>Безпечне програмування має також важливі правові та етичні аспекти. Закони різних країн, такі як Загальний регламент про захист даних (<em>GDPR</em>) в Європейському Союзі, вимагають від розробників дотримання жорстких вимог щодо захисту персональних даних користувачів [<a href="17.html#ref-23">23</a>].</p>
+<p>Розробники повинні дотримуватись цих законів і діяти етично. Відповідальна поведінка включає оперативне виправлення вразливостей і відповідальне розкриття інформації про них. Наприклад, етичний хакінг (або <em>white-hat hacking</em>) сприяє покращенню безпеки програмного забезпечення через виявлення вразливостей до їхнього використання злочинцями.</p>
+<h2 id="section-5">Контрольні запитання</h2>
+<ol>
+<li>
+<p>Які основні методи безпечного програмування?</p>
+</li>
+<li>
+<p>Чому потрібно перевіряти вхідні дані та як це впливає на безпеку?</p>
+</li>
+<li>
+<p>Що таке фільтрація вихідних даних і які атаки вона допомагає запобігти?</p>
+</li>
+<li>
+<p>Яке значення має криптографія у забезпеченні безпеки даних?</p>
+</li>
+<li>
+<p>Що таке <em>OWASP Top 10</em> і які загрози вона включає?</p>
+</li>
+<li>
+<p>Які основні рекомендації <em>SEI CERT</em> щодо безпечного програмування?</p>
+</li>
+<li>
+<p>Як правові регламенти, такі як <em>GDPR</em>, впливають на безпечне програмування?</p>
+</li>
+<li>
+<p>Чому важливі етичні принципи у контексті безпечного програмування?</p>
+</li>
+<li>
+<p>Які основні правові вимоги для захисту даних у різних юрисдикціях?</p>
+</li>
+<li>
+<p>Як відповідально розробники повинні діяти у випадку виявлення вразливостей?</p>
+</li></ol>
+<section class="footnotes"><h2 id="section-6">Примітки</h2><ol>
+<li id="note-1"><a href="https://owasp.org/Top10/assets/mapping.png">https://owasp.org/Top10/assets/mapping.png</a> <a href="#note-ref-1">↩</a></li>
+<li id="note-2"><a href="https://cppcheck.sourceforge.io/">https://cppcheck.sourceforge.io/</a> <a href="#note-ref-2">↩</a></li>
+<li id="note-3"><a href="https://clang.llvm.org/extra/clang-tidy/">https://clang.llvm.org/extra/clang-tidy/</a> <a href="#note-ref-3">↩</a></li>
+</ol></section></div></article>
+  <nav class="step" aria-label="Навігація між темами"><a href="01.html"><span><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Попередня</span><b>Вступ до курсу</b></a><a href="03.html"><span>Наступна<svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><b>Пошкодження пам&#x27;яті та переповнення</b></a></nav>
+  <div class="attribution">
+  <p>© В. М. Савченко, О. В. Мнушка, НТУ «ХПІ», 2025. ISBN 978-617-05-0553-8.</p>
+  <p>Вебверсія з авторських файлів зі зміненою версткою та навігацією.
+  <a href="https://repository.kpi.kharkov.ua/handle/KhPI-Press/89754">Запис у репозитарії ХПІ</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Завдання для самостійної роботи</a><a href="#section-2">Методи безпечного програмування</a><a href="#section-3">Принципи захисту даних і стандарти</a><a href="#section-4">Правові та етичні аспекти</a><a href="#section-5">Контрольні запитання</a><a href="#section-6">Примітки</a><a class="lineLink" href="#top"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg> Угору</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br>Національний технічний університет «Харківський політехнічний інститут»</div>
+ <div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a class="toTop" href="#top" aria-label="Угору"><svg class="ic" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></div></div></footer>
+</body></html>
