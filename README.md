@@ -15,10 +15,10 @@ V. M. Savchenko and O. V. Mnushka. A self-study guide for master’s students in
 | Українське | [Зміст](https://cep-ntu-khpi.github.io/stbp/) | [Завантажити](docs/pdf/stbp-uk.pdf) | [ISBN 978-617-05-0553-8](https://repository.kpi.kharkov.ua/handle/KhPI-Press/89754) |
 | English | [Contents](https://cep-ntu-khpi.github.io/stbp/en/) | [Download](docs/pdf/stbp-en.pdf) | [ISBN 978-617-05-0554-5](https://repository.kpi.kharkov.ua/handle/KhPI-Press/89755) |
 
-У PDF для сайту на сторінці 5 оновлено інформаційну вкладку про спеціальність F7. Решту сторінок збережено. Оригінальні видання доступні за посиланнями в колонці «ХПІ / Repository».
+Електронне видання, виправлене та доповнене. Нові авторські матеріали — [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 
-The site PDFs update the F7 information sheet on page 5. All other pages are unchanged. The repository links above lead to the original editions.
+Revised and expanded electronic edition. New original material is licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 
-© В. М. Савченко, О. В. Мнушка, НТУ «ХПІ», 2025. Для видань у репозитарії вказано [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Вебверсію підготовлено з авторських файлів, адаптовано верстку, внутрішні посилання та навігацію. Права на матеріали інших авторів належать відповідним правовласникам.
+© В. М. Савченко, О. В. Мнушка, НТУ «ХПІ», 2025. [Видання в репозитарії ХПІ · Original editions at KhPI — CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
-The web edition adapts the layout, internal links and navigation of the authors’ files. The repository lists [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) for the guides. Third-party material remains subject to its own terms.
+[Умови використання · Terms of use](LICENSE.md)
